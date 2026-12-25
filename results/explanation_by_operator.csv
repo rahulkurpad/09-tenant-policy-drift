@@ -1,0 +1,11 @@
+op,n,hit_top,hit_any,precision,culprits_mean,base_hit,base_precision,base_culprits_mean
+add_cross_pair,75,1,1,1,1,1,1,1
+compound,48,1,1,1,1,1,1,1
+drop_restriction,17,1,1,1,1,1,1,1
+drop_tenant_atom,77,1,1,1,1,1,1,1
+grant_priv,58,1,1,1,1,1,1,1
+narrow_deny,45,1,1,1,1,1,1,1
+remove_deny,62,1,1,1,1,1,1,1
+subtle_cross,73,1,1,1,1,1,1,1
+widen_allow,14,1,1,1,1,1,1,1
+wildcard_allow,105,1,1,1,1,1,1,1

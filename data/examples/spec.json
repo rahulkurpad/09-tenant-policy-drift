@@ -1,0 +1,1 @@
+{"shares": [{"src": "t1", "dst": "t2", "actions": ["read", "list"], "rtypes": ["artifact"]}]}

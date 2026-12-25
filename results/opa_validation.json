@@ -1,0 +1,327 @@
+{
+ "opa_version": "Version: 1.0.0",
+ "opa_sha256": "836cfeaa6713c59ae681e4f1e2f510980ae3df15112adc30dc6cebc5ff636db4",
+ "opa_platform": "darwin/arm64",
+ "opa_pinned": true,
+ "opa_lock": "refs/opa.lock.json",
+ "host": "macOS-26.7.4-arm64-arm-64bit-Mach-O",
+ "policies": 36,
+ "check_failures": 0,
+ "requests": 18000,
+ "allowed_requests": 7608,
+ "mismatches": 0,
+ "mutated_sets": {
+  "evaluation": {
+   "start": 1000,
+   "pairs": 643,
+   "requests": 198056,
+   "decision_mismatches": 0,
+   "label_mismatches": 0,
+   "check_failures": 0,
+   "dangerous_pairs": 84,
+   "dangerous_confirmed": 84,
+   "nondangerous_pairs": 559,
+   "nondangerous_opa_new_danger": 0,
+   "by_label": {
+    "equivalent": 267,
+    "latent": 135,
+    "benign": 157,
+    "dangerous": 84
+   },
+   "failures": [],
+   "seed_counts": {
+    "small": 15,
+    "medium": 10,
+    "large": 5
+   }
+  },
+  "fresh": {
+   "start": 100000,
+   "pairs": 1642,
+   "requests": 507328,
+   "decision_mismatches": 0,
+   "label_mismatches": 0,
+   "check_failures": 0,
+   "dangerous_pairs": 241,
+   "dangerous_confirmed": 241,
+   "nondangerous_pairs": 1401,
+   "nondangerous_opa_new_danger": 0,
+   "by_label": {
+    "equivalent": 729,
+    "latent": 304,
+    "benign": 368,
+    "dangerous": 241
+   },
+   "failures": [],
+   "seed_counts": {
+    "small": 40,
+    "medium": 25,
+    "large": 12
+   }
+  }
+ },
+ "mutated_pairs": 2285,
+ "mutated_requests": 705384,
+ "mutated_decision_mismatches": 0,
+ "mutated_label_mismatches": 0,
+ "mutated_check_failures": 0,
+ "mutated_dangerous_pairs": 325,
+ "mutated_dangerous_confirmed": 325,
+ "mutated_nondangerous_pairs": 1960,
+ "mutated_nondangerous_opa_new_danger": 0,
+ "mutated_failures": [],
+ "per_policy": [
+  {
+   "policy": "delivery_v1",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 214,
+   "mismatches": 0
+  },
+  {
+   "policy": "delivery_v2_refactor",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 215,
+   "mismatches": 0
+  },
+  {
+   "policy": "delivery_v3_drift",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 242,
+   "mismatches": 0
+  },
+  {
+   "policy": "small0",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 204,
+   "mismatches": 0
+  },
+  {
+   "policy": "small1",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 207,
+   "mismatches": 0
+  },
+  {
+   "policy": "small2",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 200,
+   "mismatches": 0
+  },
+  {
+   "policy": "small3",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 209,
+   "mismatches": 0
+  },
+  {
+   "policy": "small4",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 201,
+   "mismatches": 0
+  },
+  {
+   "policy": "small5",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 213,
+   "mismatches": 0
+  },
+  {
+   "policy": "small6",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 209,
+   "mismatches": 0
+  },
+  {
+   "policy": "small7",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 204,
+   "mismatches": 0
+  },
+  {
+   "policy": "small8",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 210,
+   "mismatches": 0
+  },
+  {
+   "policy": "small9",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 212,
+   "mismatches": 0
+  },
+  {
+   "policy": "small10",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 212,
+   "mismatches": 0
+  },
+  {
+   "policy": "small11",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 208,
+   "mismatches": 0
+  },
+  {
+   "policy": "small12",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 207,
+   "mismatches": 0
+  },
+  {
+   "policy": "small13",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 213,
+   "mismatches": 0
+  },
+  {
+   "policy": "small14",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 210,
+   "mismatches": 0
+  },
+  {
+   "policy": "small15",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 210,
+   "mismatches": 0
+  },
+  {
+   "policy": "small16",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 207,
+   "mismatches": 0
+  },
+  {
+   "policy": "small17",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 215,
+   "mismatches": 0
+  },
+  {
+   "policy": "small18",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 205,
+   "mismatches": 0
+  },
+  {
+   "policy": "small19",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 202,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium0",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 213,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium1",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 210,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium2",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 212,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium3",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 217,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium4",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 209,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium5",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 213,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium6",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 209,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium7",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 215,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium8",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 212,
+   "mismatches": 0
+  },
+  {
+   "policy": "medium9",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 215,
+   "mismatches": 0
+  },
+  {
+   "policy": "large0",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 218,
+   "mismatches": 0
+  },
+  {
+   "policy": "large1",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 220,
+   "mismatches": 0
+  },
+  {
+   "policy": "large2",
+   "opa_check_ok": true,
+   "requests": 500,
+   "allowed_in_sample": 216,
+   "mismatches": 0
+  }
+ ]
+}

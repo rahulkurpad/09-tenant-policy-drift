@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Macro recall} & \multicolumn{2}{c}{Macro false alert} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Gate & Evaluation seeds & Fresh seeds & Evaluation seeds & Fresh seeds \\
+\midrule
+Text diff & 100.0 (100--100) & 100.0 (100--100) & 100.0 (100--100) & 100.0 (100--100) \\
+Text diff (no comments) & 100.0 (100--100) & 100.0 (100--100) & 95.0 (94--95) & 94.4 (94--94) \\
+Canonical AST diff & 100.0 (100--100) & 100.0 (100--100) & 79.3 (77--79) & 77.1 (76--78) \\
+Pattern lint & 88.7 (87--90) & 89.7 (88--92) & 32.5 (25--33) & 25.5 (21--26) \\
+Random testing (1k) & 50.2 (46--55) & 49.0 (44--55) & 0.0 (0--0) & 0.0 (0--0) \\
+Random testing (10k) & 79.1 (75--82) & 80.4 (74--85) & 0.0 (0--0) & 0.0 (0--0) \\
+Targeted sampling (1k) & 99.8 (99--100) & 100.0 (100--100) & 0.0 (0--0) & 0.0 (0--0) \\
+Graph-semantic (ours)$^\dagger$ & 100.0 (100--100) & 100.0 (100--100) & 0.0 (0--0) & 0.0 (0--0) \\
+BDD$^\dagger$ & 100.0 (100--100) & 100.0 (100--100) & 0.0 (0--0) & 0.0 (0--0) \\
+SMT (Z3)$^\dagger$ & 100.0 (100--100) & 100.0 (100--100) & 0.0 (0--0) & 0.0 (0--0) \\
+\bottomrule
+\end{tabular}

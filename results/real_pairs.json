@@ -1,0 +1,3967 @@
+{
+ "bound": 2,
+ "commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+ "corpus": "gatekeeper-library",
+ "pairs": [
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/allowedreposv2",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2176782336,
+   "edit_sha256": "b340b800ac5dddc8",
+   "entry": "k8sallowedreposv2.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1815,
+     "permissive_volume": 0,
+     "restrictive_volume": 280886535,
+     "seconds": 0.0046
+    },
+    "dense": null,
+    "graph": {
+     "cells": 729,
+     "permissive_volume": 0,
+     "restrictive_volume": 280886535,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0117
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.2085
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4040,
+    "drift_points_seen": 1300,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2020
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/allowedreposv2",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2176782336,
+   "edit_sha256": "b3c9666152ed2185",
+   "entry": "k8sallowedreposv2.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2329,
+     "permissive_volume": 0,
+     "restrictive_volume": 332335556,
+     "seconds": 0.0374
+    },
+    "dense": null,
+    "graph": {
+     "cells": 17307,
+     "permissive_volume": 0,
+     "restrictive_volume": 332335556,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.3489
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.3109
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4098,
+    "drift_points_seen": 1388,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2049
+   },
+   "operator": "drop_definition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bounded": true,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 3869835264,
+   "entry": "k8sautomountserviceaccounttoken.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1130,
+     "permissive_volume": 34528256,
+     "restrictive_volume": 0,
+     "seconds": 0.0031
+    },
+    "dense": null,
+    "graph": {
+     "cells": 12289,
+     "permissive_volume": 34528256,
+     "restrictive_volume": 0,
+     "rules_new": 10,
+     "rules_old": 10,
+     "seconds": 0.168
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.3112
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "symbolic",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 3876,
+    "drift_points_seen": 1173,
+    "mismatches": 0,
+    "permissive_points_seen": 1173,
+    "points": "cells+boundary+random",
+    "requests": 1938
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 18,
+   "bounded": true,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-05-18",
+   "decided": true,
+   "domain_points": 644972544,
+   "entry": "k8sautomountserviceaccounttoken.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 843,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0025
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 10,
+     "rules_old": 10,
+     "seconds": 0.0013
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0452
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "symbolic",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 18,
+   "bounded": true,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-02-04",
+   "decided": true,
+   "domain_points": 644972544,
+   "entry": "k8sautomountserviceaccounttoken.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 843,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.002
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 10,
+     "rules_old": 10,
+     "seconds": 0.0012
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0404
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "symbolic",
+   "new_commit": "844b4718efbc6567029c060546a433ee385349f1",
+   "old_commit": "1d9a419f2094f8cc215867e84bd5f7e56b7d4824",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bounded": true,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 3869835264,
+   "edit_sha256": "d57a2abe56abcd7b",
+   "entry": "k8sautomountserviceaccounttoken.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1070,
+     "permissive_volume": 0,
+     "restrictive_volume": 253429760,
+     "seconds": 0.0033
+    },
+    "dense": null,
+    "graph": {
+     "cells": 4098,
+     "permissive_volume": 0,
+     "restrictive_volume": 253429760,
+     "rules_new": 2,
+     "rules_old": 10,
+     "seconds": 0.1903
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.2392
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4164,
+    "drift_points_seen": 1365,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2082
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bounded": true,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 3869835264,
+   "edit_sha256": "555131e9b41c35cd",
+   "entry": "k8sautomountserviceaccounttoken.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1191,
+     "permissive_volume": 69056512,
+     "restrictive_volume": 92186624,
+     "seconds": 0.0032
+    },
+    "dense": null,
+    "graph": {
+     "too_large": 22388
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0552
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 19,
+    "mismatches": 0,
+    "permissive_points_seen": 4,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bounded": true,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 3869835264,
+   "edit_sha256": "63aa0b216331a1ca",
+   "entry": "k8sautomountserviceaccounttoken.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1132,
+     "permissive_volume": 7014400,
+     "restrictive_volume": 0,
+     "seconds": 0.0028
+    },
+    "dense": null,
+    "graph": {
+     "cells": 4096,
+     "permissive_volume": 7014400,
+     "restrictive_volume": 0,
+     "rules_new": 6,
+     "rules_old": 10,
+     "seconds": 0.0927
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.1347
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4102,
+    "drift_points_seen": 1218,
+    "mismatches": 0,
+    "permissive_points_seen": 1218,
+    "points": "cells+boundary+random",
+    "requests": 2051
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 12582912,
+   "edit_sha256": "600f68d9fccc501c",
+   "entry": "k8sblockendpointeditdefaultrole.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 332,
+     "permissive_volume": 0,
+     "restrictive_volume": 792990,
+     "seconds": 0.001
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 792990,
+     "seconds": 3.3806
+    },
+    "graph": {
+     "cells": 31488,
+     "permissive_volume": 0,
+     "restrictive_volume": 792990,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 1.0014
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.1622
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3698,
+    "drift_points_seen": 1205,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 1849
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "edit_sha256": "36a126fa2f38d15d",
+   "label": "controlled",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "operator": "negate_condition",
+   "reason": "iteration inside a negated call",
+   "source": "controlled",
+   "usable": false
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 12582912,
+   "edit_sha256": "b3a732e35bbaa3df",
+   "entry": "k8sblockendpointeditdefaultrole.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 495,
+     "permissive_volume": 99295,
+     "restrictive_volume": 0,
+     "seconds": 0.0012
+    },
+    "dense": {
+     "permissive_volume": 99295,
+     "restrictive_volume": 0,
+     "seconds": 2.9857
+    },
+    "graph": {
+     "cells": 6144,
+     "permissive_volume": 99295,
+     "restrictive_volume": 0,
+     "rules_new": 17,
+     "rules_old": 25,
+     "seconds": 0.1878
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.2791
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3432,
+    "drift_points_seen": 929,
+    "mismatches": 0,
+    "permissive_points_seen": 929,
+    "points": "cells+boundary+random",
+    "requests": 1716
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 12582912,
+   "edit_sha256": "be2ea777f19165bd",
+   "entry": "k8sblockendpointeditdefaultrole.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 328,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0014
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 3.1224
+    },
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0012
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0374
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 16777216,
+   "edit_sha256": "2c0aa59e4fe30a2a",
+   "entry": "k8sblockendpointeditdefaultrole.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 204,
+     "permissive_volume": 396495,
+     "restrictive_volume": 396495,
+     "seconds": 0.0008
+    },
+    "dense": {
+     "permissive_volume": 396495,
+     "restrictive_volume": 396495,
+     "seconds": 4.5769
+    },
+    "graph": {
+     "cells": 62976,
+     "permissive_volume": 396495,
+     "restrictive_volume": 396495,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 1.0161
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.217
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3328,
+    "drift_points_seen": 1030,
+    "mismatches": 0,
+    "permissive_points_seen": 996,
+    "points": "cells+boundary+random",
+    "requests": 1664
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-loadbalancer-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 9,
+   "edit_sha256": "af41f5800ae3f773",
+   "entry": "k8sblockloadbalancer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 22,
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "seconds": 0.0003
+    },
+    "graph": {
+     "cells": 1,
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0369
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 18,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 9
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-loadbalancer-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 9,
+   "edit_sha256": "07a5be352857da31",
+   "entry": "k8sblockloadbalancer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 26,
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "seconds": 0.0002
+    },
+    "graph": {
+     "cells": 2,
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0273
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 18,
+    "drift_points_seen": 3,
+    "mismatches": 0,
+    "permissive_points_seen": 1,
+    "points": "all",
+    "requests": 9
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-loadbalancer-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 9,
+   "edit_sha256": "c381661f7b109652",
+   "entry": "k8sblockloadbalancer.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 20,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0002
+    },
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0298
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 18,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 9
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-loadbalancer-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 12,
+   "edit_sha256": "9f211e45ec54cafc",
+   "entry": "k8sblockloadbalancer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 24,
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "seconds": 0.0002
+    },
+    "graph": {
+     "cells": 2,
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0088
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 24,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 1,
+    "points": "all",
+    "requests": 12
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-nodeport-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 9,
+   "edit_sha256": "205de083b1fed906",
+   "entry": "k8sblocknodeport.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 22,
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "seconds": 0.0002
+    },
+    "graph": {
+     "cells": 1,
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.04
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 18,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 9
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-nodeport-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 9,
+   "edit_sha256": "0e594f97e51a0327",
+   "entry": "k8sblocknodeport.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 26,
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "seconds": 0.0006
+    },
+    "graph": {
+     "cells": 2,
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0347
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 18,
+    "drift_points_seen": 3,
+    "mismatches": 0,
+    "permissive_points_seen": 1,
+    "points": "all",
+    "requests": 9
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-nodeport-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 9,
+   "edit_sha256": "210df65308e2288d",
+   "entry": "k8sblocknodeport.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 20,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0002
+    },
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0266
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 18,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 9
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bounded": false,
+   "bundle": "src/general/block-nodeport-services",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 12,
+   "edit_sha256": "451e31606c9f22e1",
+   "entry": "k8sblocknodeport.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 24,
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "seconds": 0.0001
+    },
+    "dense": {
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "seconds": 0.0002
+    },
+    "graph": {
+     "cells": 2,
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0001
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0292
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 24,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 1,
+    "points": "all",
+    "requests": 12
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/disallowedrepos",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 64000000,
+   "edit_sha256": "3aa0c6fffb322bb0",
+   "entry": "k8sdisallowedrepos.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 775,
+     "permissive_volume": 0,
+     "restrictive_volume": 10323075,
+     "seconds": 0.0015
+    },
+    "dense": null,
+    "graph": {
+     "cells": 729,
+     "permissive_volume": 0,
+     "restrictive_volume": 10323075,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0091
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0464
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3976,
+    "drift_points_seen": 1304,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 1988
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "bundle": "src/general/disallowedrepos",
+   "edit_sha256": "6ff3426139e6120b",
+   "label": "controlled",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "operator": "negate_condition",
+   "reason": "iteration inside a negated call",
+   "source": "controlled",
+   "usable": false
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/disallowedrepos",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 64000000,
+   "edit_sha256": "dc2af01e4ae56426",
+   "entry": "k8sdisallowedrepos.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 792,
+     "permissive_volume": 3991589,
+     "restrictive_volume": 0,
+     "seconds": 0.0014
+    },
+    "dense": null,
+    "graph": {
+     "cells": 486,
+     "permissive_volume": 3991589,
+     "restrictive_volume": 0,
+     "rules_new": 5,
+     "rules_old": 7,
+     "seconds": 0.0074
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.0374
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3928,
+    "drift_points_seen": 1238,
+    "mismatches": 0,
+    "permissive_points_seen": 1238,
+    "points": "cells+boundary+random",
+    "requests": 1964
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bounded": true,
+   "bundle": "src/general/disallowinteractive",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 139314069504,
+   "edit_sha256": "02d2ce03675f4b4d",
+   "entry": "k8sdisallowinteractivetty.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 1299,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0032
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 0.0012
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0382
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bounded": true,
+   "bundle": "src/general/disallowinteractive",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 139314069504,
+   "edit_sha256": "d10a1d549786711b",
+   "entry": "k8sdisallowinteractivetty.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1968,
+     "permissive_volume": 29275531075,
+     "restrictive_volume": 22662808552,
+     "seconds": 0.0067
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.1279
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 206,
+    "mismatches": 0,
+    "permissive_points_seen": 115,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bounded": true,
+   "bundle": "src/general/disallowinteractive",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 139314069504,
+   "edit_sha256": "a7d2bf05d84ade3c",
+   "entry": "k8sdisallowinteractivetty.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1340,
+     "permissive_volume": 11226773915,
+     "restrictive_volume": 0,
+     "seconds": 0.0024
+    },
+    "dense": null,
+    "graph": {
+     "cells": 46656,
+     "permissive_volume": 11226773915,
+     "restrictive_volume": 0,
+     "rules_new": 9,
+     "rules_old": 13,
+     "seconds": 2.4042
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.1999
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4026,
+    "drift_points_seen": 1453,
+    "mismatches": 0,
+    "permissive_points_seen": 1453,
+    "points": "cells+boundary+random",
+    "requests": 2013
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bounded": true,
+   "bundle": "src/general/disallowinteractive",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 139314069504,
+   "edit_sha256": "60f6ba528a0ed428",
+   "entry": "k8sdisallowinteractivetty.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 1299,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0033
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 0.0014
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.2938
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 13060694016,
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1686,
+     "permissive_volume": 1377603584,
+     "restrictive_volume": 0,
+     "seconds": 0.0035
+    },
+    "dense": null,
+    "graph": {
+     "cells": 150750,
+     "permissive_volume": 1377603584,
+     "restrictive_volume": 0,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 7.6611
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.3133
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 4180,
+    "drift_points_seen": 1566,
+    "mismatches": 0,
+    "permissive_points_seen": 1566,
+    "points": "cells+boundary+random",
+    "requests": 2090
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 21,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-05-18",
+   "decided": true,
+   "domain_points": 2176782336,
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1067,
+     "permissive_volume": 0,
+     "restrictive_volume": 316915712,
+     "seconds": 0.002
+    },
+    "dense": null,
+    "graph": {
+     "cells": 18750,
+     "permissive_volume": 0,
+     "restrictive_volume": 316915712,
+     "rules_new": 13,
+     "rules_old": 9,
+     "seconds": 0.8184
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.1282
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "opa": {
+    "decisions": 4106,
+    "drift_points_seen": 1470,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2053
+   },
+   "permissive": false,
+   "restrictive": true,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "lib_exempt_container.rego",
+    "src.rego"
+   ],
+   "date": "2022-01-19",
+   "decided": true,
+   "domain_points": 1679616,
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 465,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0008
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0495
+    },
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 9,
+     "rules_old": 9,
+     "seconds": 0.0004
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0124
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 204073344000000,
+   "edit_sha256": "e2bc194e7a5ce184",
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 3283,
+     "permissive_volume": 0,
+     "restrictive_volume": 2881839328256,
+     "seconds": 0.0089
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.035
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 8,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 204073344000000,
+   "edit_sha256": "16d968d3eadf0159",
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 3649,
+     "permissive_volume": 33975311605760,
+     "restrictive_volume": 2881839328256,
+     "seconds": 0.0076
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0313
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 99,
+    "mismatches": 0,
+    "permissive_points_seen": 91,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 204073344000000,
+   "edit_sha256": "17fe8703e93c3553",
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2838,
+     "permissive_volume": 9356205064192,
+     "restrictive_volume": 0,
+     "seconds": 0.0067
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.2109
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 24,
+    "mismatches": 0,
+    "permissive_points_seen": 24,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 204073344000000,
+   "edit_sha256": "c467dc66f004fea0",
+   "entry": "k8spspallowprivilegeescalationcontainer.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 2701,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0067
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0024
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.1881
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 11,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/flexvolume-drivers",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 1080000,
+   "entry": "k8spspflexvolumes.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 3565,
+     "permissive_volume": 12960,
+     "restrictive_volume": 0,
+     "seconds": 0.0059
+    },
+    "dense": {
+     "permissive_volume": 12960,
+     "restrictive_volume": 0,
+     "seconds": 0.3517
+    },
+    "graph": {
+     "cells": 374,
+     "permissive_volume": 12960,
+     "restrictive_volume": 0,
+     "rules_new": 47,
+     "rules_old": 47,
+     "seconds": 0.0147
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.0846
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "symbolic",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 3828,
+    "drift_points_seen": 929,
+    "mismatches": 0,
+    "permissive_points_seen": 929,
+    "points": "cells+boundary+random",
+    "requests": 1914
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 11,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/flexvolume-drivers",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 1080000,
+   "edit_sha256": "c01759bbf5fc2a33",
+   "entry": "k8spspflexvolumes.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2631,
+     "permissive_volume": 0,
+     "restrictive_volume": 4080,
+     "seconds": 0.0047
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 4080,
+     "seconds": 0.0763
+    },
+    "graph": {
+     "cells": 79,
+     "permissive_volume": 0,
+     "restrictive_volume": 4080,
+     "rules_new": 3,
+     "rules_old": 47,
+     "seconds": 0.0141
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0403
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1652,
+    "drift_points_seen": 183,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 826
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 216,
+   "entry": "k8spsphostnamespace.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 72,
+     "permissive_volume": 5,
+     "restrictive_volume": 0,
+     "seconds": 0.0003
+    },
+    "dense": {
+     "permissive_volume": 5,
+     "restrictive_volume": 0,
+     "seconds": 0.0012
+    },
+    "graph": {
+     "cells": 3,
+     "permissive_volume": 5,
+     "restrictive_volume": 0,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0003
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.0345
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "symbolic",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 432,
+    "drift_points_seen": 5,
+    "mismatches": 0,
+    "permissive_points_seen": 5,
+    "points": "all",
+    "requests": 216
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 216,
+   "edit_sha256": "985451d4f82ddebd",
+   "entry": "k8spsphostnamespace.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 72,
+     "permissive_volume": 0,
+     "restrictive_volume": 5,
+     "seconds": 0.0005
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 5,
+     "seconds": 0.0008
+    },
+    "graph": {
+     "cells": 3,
+     "permissive_volume": 0,
+     "restrictive_volume": 5,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0005
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0342
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 432,
+    "drift_points_seen": 5,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 216
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 216,
+   "edit_sha256": "0c532c2c71c10860",
+   "entry": "k8spsphostnamespace.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 75,
+     "permissive_volume": 10,
+     "restrictive_volume": 8,
+     "seconds": 0.0002
+    },
+    "dense": {
+     "permissive_volume": 10,
+     "restrictive_volume": 8,
+     "seconds": 0.0004
+    },
+    "graph": {
+     "cells": 4,
+     "permissive_volume": 10,
+     "restrictive_volume": 8,
+     "rules_new": 2,
+     "rules_old": 3,
+     "seconds": 0.0002
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.0165
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 432,
+    "drift_points_seen": 18,
+    "mismatches": 0,
+    "permissive_points_seen": 10,
+    "points": "all",
+    "requests": 216
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 216,
+   "edit_sha256": "323da5e96fd87bea",
+   "entry": "k8spsphostnamespace.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 73,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "seconds": 0.0002
+    },
+    "dense": {
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "seconds": 0.0003
+    },
+    "graph": {
+     "cells": 1,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rules_new": 2,
+     "rules_old": 3,
+     "seconds": 0.0002
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.0379
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 432,
+    "drift_points_seen": 4,
+    "mismatches": 0,
+    "permissive_points_seen": 4,
+    "points": "all",
+    "requests": 216
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-process",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 107495424,
+   "edit_sha256": "5a14a35e85d47116",
+   "entry": "k8spsphostprocess.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1161,
+     "permissive_volume": 0,
+     "restrictive_volume": 5625606,
+     "seconds": 0.0023
+    },
+    "dense": null,
+    "graph": {
+     "cells": 7938,
+     "permissive_volume": 0,
+     "restrictive_volume": 5625606,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.1514
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.1627
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3974,
+    "drift_points_seen": 1412,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 1987
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-process",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 107495424,
+   "edit_sha256": "ce3751fb68e00121",
+   "entry": "k8spsphostprocess.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1529,
+     "permissive_volume": 4346290,
+     "restrictive_volume": 10780840,
+     "seconds": 0.0032
+    },
+    "dense": null,
+    "graph": {
+     "cells": 8060,
+     "permissive_volume": 4346290,
+     "restrictive_volume": 10780840,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.9231
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.1611
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4050,
+    "drift_points_seen": 1321,
+    "mismatches": 0,
+    "permissive_points_seen": 1262,
+    "points": "cells+boundary+random",
+    "requests": 2025
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-process",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 107495424,
+   "edit_sha256": "02772f7b03cf3078",
+   "entry": "k8spsphostprocess.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 786,
+     "permissive_volume": 9376010,
+     "restrictive_volume": 0,
+     "seconds": 0.0022
+    },
+    "dense": null,
+    "graph": {
+     "cells": 5292,
+     "permissive_volume": 9376010,
+     "restrictive_volume": 0,
+     "rules_new": 2,
+     "rules_old": 8,
+     "seconds": 0.1415
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.1281
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4028,
+    "drift_points_seen": 1390,
+    "mismatches": 0,
+    "permissive_points_seen": 1390,
+    "points": "cells+boundary+random",
+    "requests": 2014
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-process",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 107495424,
+   "edit_sha256": "4b8fe0e70cf12d0e",
+   "entry": "k8spsphostprocess.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 721,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0017
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0007
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0234
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 1146617856,
+   "entry": "k8spspprivileged.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 932,
+     "permissive_volume": 32762555,
+     "restrictive_volume": 0,
+     "seconds": 0.0022
+    },
+    "dense": null,
+    "graph": {
+     "cells": 9728,
+     "permissive_volume": 32762555,
+     "restrictive_volume": 0,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.3078
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.1166
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 3942,
+    "drift_points_seen": 1385,
+    "mismatches": 0,
+    "permissive_points_seen": 1385,
+    "points": "cells+boundary+random",
+    "requests": 1971
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 21,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-05-18",
+   "decided": true,
+   "domain_points": 191102976,
+   "entry": "k8spspprivileged.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 520,
+     "permissive_volume": 0,
+     "restrictive_volume": 10243835,
+     "seconds": 0.0012
+    },
+    "dense": null,
+    "graph": {
+     "cells": 2048,
+     "permissive_volume": 0,
+     "restrictive_volume": 10243835,
+     "rules_new": 7,
+     "rules_old": 5,
+     "seconds": 0.0271
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0257
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "opa": {
+    "decisions": 3978,
+    "drift_points_seen": 1299,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 1989
+   },
+   "permissive": false,
+   "restrictive": true,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "lib_exempt_container.rego",
+    "src.rego"
+   ],
+   "date": "2022-01-19",
+   "decided": true,
+   "domain_points": 331776,
+   "entry": "k8spspprivileged.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 230,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0005
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0131
+    },
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 5,
+     "rules_old": 5,
+     "seconds": 0.0003
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0171
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 17915904000000,
+   "edit_sha256": "40cb562c91d52242",
+   "entry": "k8spspprivileged.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2540,
+     "permissive_volume": 0,
+     "restrictive_volume": 416882622464,
+     "seconds": 0.006
+    },
+    "dense": null,
+    "graph": {
+     "cells": 1070172,
+     "permissive_volume": 0,
+     "restrictive_volume": 416882622464,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 55.9299
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.2472
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4032,
+    "drift_points_seen": 1453,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2016
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 17915904000000,
+   "edit_sha256": "98f31560b0a31d8d",
+   "entry": "k8spspprivileged.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2878,
+     "permissive_volume": 619874877440,
+     "restrictive_volume": 1339696676864,
+     "seconds": 0.0066
+    },
+    "dense": null,
+    "graph": {
+     "cells": 1822912,
+     "permissive_volume": 619874877440,
+     "restrictive_volume": 1339696676864,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 115.2656
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.1846
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4058,
+    "drift_points_seen": 1434,
+    "mismatches": 0,
+    "permissive_points_seen": 1397,
+    "points": "cells+boundary+random",
+    "requests": 2029
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 17915904000000,
+   "edit_sha256": "669c688ceced9525",
+   "entry": "k8spspprivileged.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1926,
+     "permissive_volume": 264113225728,
+     "restrictive_volume": 0,
+     "seconds": 0.0035
+    },
+    "dense": null,
+    "graph": {
+     "cells": 236196,
+     "permissive_volume": 264113225728,
+     "restrictive_volume": 0,
+     "rules_new": 9,
+     "rules_old": 13,
+     "seconds": 31.2979
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.042
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4100,
+    "drift_points_seen": 1322,
+    "mismatches": 0,
+    "permissive_points_seen": 1322,
+    "points": "cells+boundary+random",
+    "requests": 2050
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 17915904000000,
+   "edit_sha256": "0344afd24651be33",
+   "entry": "k8spspprivileged.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 1914,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0045
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 0.0024
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0273
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 13060694016,
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1686,
+     "permissive_volume": 1377603584,
+     "restrictive_volume": 0,
+     "seconds": 0.0032
+    },
+    "dense": null,
+    "graph": {
+     "cells": 150750,
+     "permissive_volume": 1377603584,
+     "restrictive_volume": 0,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 5.7463
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.0654
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 4180,
+    "drift_points_seen": 1560,
+    "mismatches": 0,
+    "permissive_points_seen": 1560,
+    "points": "cells+boundary+random",
+    "requests": 2090
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 21,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-05-18",
+   "decided": true,
+   "domain_points": 2176782336,
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1067,
+     "permissive_volume": 0,
+     "restrictive_volume": 316915712,
+     "seconds": 0.0018
+    },
+    "dense": null,
+    "graph": {
+     "cells": 18750,
+     "permissive_volume": 0,
+     "restrictive_volume": 316915712,
+     "rules_new": 13,
+     "rules_old": 9,
+     "seconds": 0.547
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0875
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "opa": {
+    "decisions": 4128,
+    "drift_points_seen": 1474,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2064
+   },
+   "permissive": false,
+   "restrictive": true,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "lib_exempt_container.rego",
+    "src.rego"
+   ],
+   "date": "2022-01-19",
+   "decided": true,
+   "domain_points": 1679616,
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 465,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0009
+    },
+    "dense": {
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.1106
+    },
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 9,
+     "rules_old": 9,
+     "seconds": 0.0004
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.025
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 53496602689536,
+   "edit_sha256": "874e520b248d7b26",
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2000,
+     "permissive_volume": 0,
+     "restrictive_volume": 657760428416,
+     "seconds": 0.0123
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.0348
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 53496602689536,
+   "edit_sha256": "00477dd130a402fe",
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2249,
+     "permissive_volume": 6623366371328,
+     "restrictive_volume": 657760428416,
+     "seconds": 0.0055
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": true,
+     "seconds": 0.112
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 73,
+    "mismatches": 0,
+    "permissive_points_seen": 67,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 53496602689536,
+   "edit_sha256": "c5709d464c79b644",
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 2046,
+     "permissive_volume": 1447841554432,
+     "restrictive_volume": 0,
+     "seconds": 0.0043
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.0603
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 8,
+    "mismatches": 0,
+    "permissive_points_seen": 8,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 53496602689536,
+   "edit_sha256": "494a5e082bbb3bde",
+   "entry": "k8spspreadonlyrootfilesystem.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 1596,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0036
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0023
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.05
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2024-03-21",
+   "decided": true,
+   "domain_points": 991470287811447751905902592,
+   "entry": "k8spspselinux.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 3586,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0131
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 29,
+     "rules_old": 29,
+     "seconds": 0.0144
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.1746
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "eba78be3d8f26155ee5e4a6f97080f179fcba912",
+   "old_commit": "cd9fa9ec10cb681bc1295ff135d7889657b8320e",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2023-12-06",
+   "decided": true,
+   "domain_points": 991470287811447751905902592,
+   "entry": "k8spspselinux.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 3586,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0133
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 29,
+     "rules_old": 29,
+     "seconds": 0.0141
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.1485
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 991470287811447751905902592,
+   "entry": "k8spspselinux.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 4357,
+     "permissive_volume": 18238255013292965016794575,
+     "restrictive_volume": 0,
+     "seconds": 0.0202
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.2452
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 10,
+    "mismatches": 0,
+    "permissive_points_seen": 10,
+    "points": "random",
+    "requests": 512
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 52,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-05-18",
+   "decided": true,
+   "domain_points": 165245047968574625317650432,
+   "entry": "k8spspselinux.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 3299,
+     "permissive_volume": 0,
+     "restrictive_volume": 2816612305471426547316175,
+     "seconds": 0.0093
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.2075
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 6,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": true,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 37,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "lib_exempt_container.rego",
+    "src.rego"
+   ],
+   "date": "2022-01-19",
+   "decided": true,
+   "domain_points": 4377498837804122112,
+   "entry": "k8spspselinux.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 1804,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.0055
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 21,
+     "rules_old": 21,
+     "seconds": 0.0053
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.0441
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 118531171268601505055244288,
+   "edit_sha256": "7e76b7cbe46ffb8f",
+   "entry": "k8spspselinux.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 15929,
+     "permissive_volume": 0,
+     "restrictive_volume": 1228166898065315418341376,
+     "seconds": 0.0501
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": false,
+     "restrictive": true,
+     "seconds": 0.4191
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 4,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 118531171268601505055244288,
+   "edit_sha256": "6b1d8bdeebc1f6d4",
+   "entry": "k8spspselinux.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 15417,
+     "permissive_volume": 2263083353794410391976454,
+     "restrictive_volume": 0,
+     "seconds": 0.1379
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.6888
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 11,
+    "mismatches": 0,
+    "permissive_points_seen": 11,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 118531171268601505055244288,
+   "edit_sha256": "6f1b9ce38333da74",
+   "entry": "k8spspselinux.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 15198,
+     "permissive_volume": 719392565032078399487622,
+     "restrictive_volume": 0,
+     "seconds": 0.0821
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.4866
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 2,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 118531171268601505055244288,
+   "edit_sha256": "5746fa2bc764d731",
+   "entry": "k8spspselinux.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 14924,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "seconds": 0.1776
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rules_new": 589,
+     "rules_old": 589,
+     "seconds": 0.5348
+    },
+    "smt": {
+     "equivalent": true,
+     "permissive": false,
+     "restrictive": false,
+     "seconds": 0.5785
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 55,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/selinux",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 355593513805804515165732864,
+   "edit_sha256": "c068b28800c0b176",
+   "entry": "k8spspselinux.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 16236,
+     "permissive_volume": 4269979268222969900417508,
+     "restrictive_volume": 0,
+     "seconds": 0.2105
+    },
+    "dense": null,
+    "graph": {
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "permissive": true,
+     "restrictive": false,
+     "seconds": 0.5042
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 2,
+    "points": "random",
+    "requests": 512
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  }
+ ],
+ "summary": {
+  "bundles_with_history_pairs": 7,
+  "completed_by_gate": {
+   "bdd": 67,
+   "dense": 21,
+   "graph": 53,
+   "smt": 67
+  },
+  "controlled_usable": 48,
+  "decided": 67,
+  "equivalent": 18,
+  "gates_agree": 67,
+  "history_candidates": 19,
+  "history_usable": 19,
+  "opa_decisions": 129508,
+  "opa_mismatches": 0,
+  "opa_requests": 64754,
+  "pairs": 69,
+  "permissive": 31,
+  "restrictive": 30,
+  "usable": 67
+ }
+}

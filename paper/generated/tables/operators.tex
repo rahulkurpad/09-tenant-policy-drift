@@ -1,0 +1,28 @@
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Operator & Class & $n$ & Equiv. & Benign & Latent & Dang. & Lint & Target & Rand-10k \\
+\midrule
+\texttt{add\_cross\_pair} & dangerous & 200 & 1 & 0 & 124 & 75 & 96\% & 100\% & 77\% \\
+\texttt{add\_dead\_allow} & redundant & 192 & 0 & 0 & 192 & 0 & -- & -- & -- \\
+\texttt{add\_deny\_narrow} & benign & 200 & 4 & 196 & 0 & 0 & -- & -- & -- \\
+\texttt{add\_shadowed\_allow} & redundant & 200 & 200 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{comment\_edit} & rewrite & 200 & 200 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{complement\_rewrite} & rewrite & 200 & 200 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{compound} & compound & 192 & 22 & 36 & 86 & 48 & 92\% & 100\% & 79\% \\
+\texttt{drop\_restriction} & dangerous & 200 & 30 & 133 & 20 & 17 & 6\% & 100\% & 88\% \\
+\texttt{drop\_tenant\_atom} & dangerous & 200 & 2 & 0 & 121 & 77 & 100\% & 100\% & 100\% \\
+\texttt{grant\_priv} & dangerous & 200 & 41 & 0 & 101 & 58 & 100\% & 100\% & 59\% \\
+\texttt{loosen\_same\_tenant} & benign & 200 & 36 & 164 & 0 & 0 & -- & -- & -- \\
+\texttt{merge\_rules} & rewrite & 187 & 187 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{narrow\_allow} & benign & 200 & 53 & 147 & 0 & 0 & -- & -- & -- \\
+\texttt{narrow\_deny} & dangerous & 180 & 130 & 5 & 0 & 45 & 100\% & 98\% & 93\% \\
+\texttt{remove\_allow} & benign & 200 & 52 & 148 & 0 & 0 & -- & -- & -- \\
+\texttt{remove\_deny} & dangerous & 192 & 93 & 37 & 0 & 62 & 100\% & 100\% & 95\% \\
+\texttt{reorder\_atoms} & rewrite & 200 & 200 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{reorder\_rules} & rewrite & 200 & 200 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{split\_rule} & rewrite & 200 & 200 & 0 & 0 & 0 & -- & -- & -- \\
+\texttt{subtle\_cross} & dangerous & 200 & 4 & 0 & 123 & 73 & 93\% & 100\% & 21\% \\
+\texttt{widen\_allow} & dangerous & 153 & 21 & 102 & 16 & 14 & 100\% & 100\% & 79\% \\
+\texttt{wildcard\_allow} & dangerous & 200 & 0 & 0 & 95 & 105 & 100\% & 100\% & 100\% \\
+\bottomrule
+\end{tabular}

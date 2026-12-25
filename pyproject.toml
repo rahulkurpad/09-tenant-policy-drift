@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tpdrift"
+version = "1.0.0"
+description = "Graph-based semantic drift detection for multi-tenant Rego-style policies"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "matplotlib", "z3-solver"]
+license = { text = "Apache-2.0" }
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

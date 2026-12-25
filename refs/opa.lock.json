@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "build_commit": "00cc7ae2757b456f60e211ea55319175ae669556",
+  "source_page": "https://github.com/open-policy-agent/opa/releases/tag/v1.0.0",
+  "download_base": "https://github.com/open-policy-agent/opa/releases/download/v1.0.0/",
+  "note": "SHA-256 values are the ones published beside each release asset (<asset>.sha256). The darwin/arm64 value was also checked against the binary used for results/opa_validation.json.",
+  "assets": {
+    "darwin/arm64": {"file": "opa_darwin_arm64_static", "sha256": "836cfeaa6713c59ae681e4f1e2f510980ae3df15112adc30dc6cebc5ff636db4"},
+    "darwin/amd64": {"file": "opa_darwin_amd64", "sha256": "859acbab43124a43dd6d454de57e2f3c867d451afa289562b872f35ccedfe1f2"},
+    "linux/amd64": {"file": "opa_linux_amd64_static", "sha256": "3985fb4814b3860511beac516f59c5509eee9fdc83dbe910b67f3999f743b901"},
+    "linux/arm64": {"file": "opa_linux_arm64_static", "sha256": "e1a35b18fc7778534f17ad599378373d43e026aa677d9a7f388cdea83a008c51"}
+  }
+}

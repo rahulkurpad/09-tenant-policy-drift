@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Recall (pooled)} & \multicolumn{4}{c}{False alert, clean (pooled)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Gate & \multicolumn{2}{c}{Backstop} & \multicolumn{2}{c}{Priv.\ deny} & \multicolumn{2}{c}{Backstop} & \multicolumn{2}{c}{Priv.\ deny} \\
+ & no & yes & no & yes & no & yes & no & yes \\
+\midrule
+Canonical AST diff & 100 & 100 & 100 & 100 & 71 & 71 & 71 & 71 \\
+Pattern lint & 97 & 92 & 92 & 98 & 12 & 13 & 11 & 14 \\
+Random testing (1k) & 56 & 53 & 43 & 66 & 0 & 0 & 0 & 0 \\
+Random testing (10k) & 76 & 87 & 77 & 81 & 0 & 0 & 0 & 0 \\
+Targeted sampling (1k) & 100 & 99 & 100 & 100 & 0 & 0 & 0 & 0 \\
+Graph-semantic (ours)$^\dagger$ & 100 & 100 & 100 & 100 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}

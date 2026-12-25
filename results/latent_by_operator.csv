@@ -1,0 +1,10 @@
+op,n_latent,n_decision_equivalent,median_exposure
+add_cross_pair,124,124,30
+add_dead_allow,192,192,8100
+compound,86,77,15
+drop_restriction,20,1,189
+drop_tenant_atom,121,104,672
+grant_priv,101,101,15
+subtle_cross,123,123,3
+widen_allow,16,4,48
+wildcard_allow,95,0,24282

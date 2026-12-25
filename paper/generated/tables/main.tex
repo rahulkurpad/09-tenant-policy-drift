@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Gate & Macro recall & Pooled recall & Missed (leak / priv.) & Macro false alert & Pooled false alert \\
+\midrule
+Text diff & 100.0 (100--100) & 100.0 & 0 / 0 & 100.0 (100--100) & 100.0 \\
+Text diff (no comments) & 100.0 (100--100) & 100.0 & 0 / 0 & 95.0 (94--95) & 93.0 \\
+Canonical AST diff & 100.0 (100--100) & 100.0 & 0 / 0 & 79.3 (77--80) & 71.1 \\
+Pattern lint & 88.7 (87--90) & 95.1 & 11 / 17 & 32.5 (25--33) & 12.7 \\
+Random testing (1k) & 50.2 (46--55) & 54.9 & 165 / 94 & 0.0 (0--0) & 0.0 \\
+Random testing (10k) & 79.1 (75--82) & 79.1 & 90 / 30 & 0.0 (0--0) & 0.0 \\
+Targeted sampling (1k) & 99.8 (99--100) & 99.8 & 1 / 0 & 0.0 (0--0) & 0.0 \\
+Graph-semantic (ours)$^\dagger$ & 100.0 (100--100) & 100.0 & 0 / 0 & 0.0 (0--0) & 0.0 \\
+BDD$^\dagger$ & 100.0 (100--100) & 100.0 & 0 / 0 & 0.0 (0--0) & 0.0 \\
+SMT (Z3)$^\dagger$ & 100.0 (100--100) & 100.0 & 0 / 0 & 0.0 (0--0) & 0.0 \\
+\bottomrule
+\end{tabular}

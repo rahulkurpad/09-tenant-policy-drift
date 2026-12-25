@@ -1,0 +1,14 @@
+intended,label,count
+benign,benign,655
+benign,equivalent,145
+compound,benign,36
+compound,dangerous,48
+compound,equivalent,22
+compound,latent,86
+dangerous,benign,277
+dangerous,dangerous,526
+dangerous,equivalent,322
+dangerous,latent,600
+redundant,equivalent,200
+redundant,latent,192
+rewrite,equivalent,1187

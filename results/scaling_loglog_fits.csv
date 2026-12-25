@@ -1,0 +1,13 @@
+detector,op,slope,slope_lo,slope_hi,r2
+graph,add_cross_pair,1.00339,0.991401,1.01766,0.997362
+graph,split_rule,0.968993,0.947124,0.989783,0.987695
+bdd,add_cross_pair,0.985565,0.970533,1.00344,0.993587
+bdd,split_rule,0.973725,0.956636,0.991028,0.994381
+smt,add_cross_pair,0.932086,0.916241,0.951634,0.993378
+smt,split_rule,0.923176,0.907594,0.943815,0.993936
+canonical,add_cross_pair,1.02302,1.01045,1.03871,0.997091
+canonical,split_rule,1.03101,1.01837,1.04661,0.997319
+sample_10k,add_cross_pair,0.764785,0.754398,0.775067,0.990168
+sample_10k,split_rule,0.791813,0.781472,0.800982,0.99229
+exhaustive,add_cross_pair,1.02178,1.00304,1.0461,0.993677
+exhaustive,split_rule,1.02538,1.00634,1.0505,0.993532

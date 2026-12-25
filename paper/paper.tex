@@ -1,0 +1,382 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=3em
+\input{generated/numbers}
+\input{generated/numbers_heldout}
+\input{generated/numbers_real}
+\newcommand{\ie}{i.e.,\ }
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\rego}[1]{\texttt{#1}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+
+\title{Graph-Based Semantic Drift Detection for Tenant Isolation in Multi-Tenant Policy-as-Code}
+
+\author{Rahul~Kurpad%
+\thanks{Rahul Kurpad is an independent researcher. Contact: rahul.kurpad@gmail.com. ORCID: 0009-0007-1478-9881.}}
+
+\markboth{}{Kurpad: Semantic Drift Detection for Multi-Tenant Policies}
+\maketitle
+
+\begin{abstract}
+Multi-tenant delivery platforms keep their authorization rules in policy files that change through ordinary code review. A reviewer sees a text diff, but the question that matters is whether the new policy allows any request the old one denied, and in particular any request that crosses a tenant boundary. This paper treats that question as semantic differencing on a graph of rules. Each rule is a node, each distinct value-set constraint is a shared atom node, and a recursive refinement over the attributes compares two policy graphs, pruning every region in which both versions keep the same rules. Over the modelled subset (deny-overrides conjunctions of membership tests on finite attribute domains) the comparison is exact, and it is checked against a dense enumeration, a BDD, an SMT solver and the OPA evaluator. Differences become cells that are classified against a declared tenant-isolation spec and a small privilege invariant, and each dangerous cell is traced to the rule that grants it or the deny rule that was lost. I evaluate the method on \nBase{} synthetic Rego-style policies with up to \rulesMax{} rules and \nRows{} controlled edits from \nOps{} operators, labelled by a separately implemented dense reference. Averaged over operators, a pattern lint recalls \recMacroPtLint\% of dangerous edits and alerts on \faMacroPtLint\% of clean ones; uniform random testing with 10,000 samples recalls \recMacroPtSampleTenK\%, and a sampler aimed at the changed rules recalls \recMacroPtTargetOneK\% with 1,000 samples. The graph method, a BDD and a Z3 SMT encoding agree with the reference on every edit, including \heldRows{} edits from fresh seeds that no development step used. That agreement checks four implementations of one definition; it is not independent evidence of recall. A second front end built on OPA's parse tree now fully supports \realSupported{} of \realFiles{} public Gatekeeper and OPA-Envoy Rego files (\realOldFull{} before), exactly or within stated bounds. On \pairsHist{} authentic commit pairs and \pairsCtrl{} labelled edits of those policies, Z3 and the BDD finish all \pairsUsable{} pairs, the graph gate \pairsDoneGraph{} and dense enumeration \pairsDoneDense{}; the gates agree on every pair that each of them finished. Separately, OPA matches the model on all \pairsRequests{} requests checked. Those policies govern Kubernetes admission, not tenants, so this checks the front end and gates on real Rego, not the isolation results. I also separate \nLat{} edits that add a permissive grant still masked by a deny rule, which no decision-based gate flags. The synthetic setting and the shared definition of danger limit what this shows (Section~\ref{sec:threats}).
+\end{abstract}
+
+\begin{IEEEkeywords}
+policy as code, access control, multi-tenancy, tenant isolation, semantic differencing, configuration drift, Rego
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{ccess} rules for a multi-tenant delivery platform are now mostly code. Teams keep them as policy files in a repository, check them with unit tests, and merge changes through code review. The files are small compared with the services they guard, but each edit can change who may deploy, read secrets, or reach another tenant's resources. The review artifact is still a text diff, and a text diff answers the wrong question. It says which lines moved. It does not say which requests changed decision.
+
+Two failure patterns follow. A harmless refactor, such as reordering rules, splitting a rule by tenant, or rewriting a set as its complement, produces a large diff that a reviewer must read to confirm nothing changed. A harmful edit, such as dropping a same-tenant condition from one rule, produces a one-line diff that is easy to approve. Whether that one-line edit is harmful also depends on the rest of the policy: if a deny rule elsewhere blocks all cross-tenant requests, the same edit is harmless today and becomes a leak the day that deny rule is removed.
+
+The usual automated checks fall in two groups. Syntactic gates (text diff, normalized diff, pattern lint) are cheap, but they have no view of the policy's behaviour. Behavioural gates (random request testing, SMT or enumeration based analysis) look at decisions, but random testing misses leaks that cover few requests, and exact analysis tools are built for the language and platform they target. The research question here is narrow: for an attribute-based, deny-overrides policy over finite attribute domains, can a semantic diff that is exact over the modelled subset, built on a graph of the policy, serve as a review gate that flags the drift that matters and stays quiet on the drift that does not, at the speed of a continuous-integration step, and how does it compare with cheaper gates and with a BDD and an SMT encoding of the same model?
+
+I answer this with the following contributions.
+\begin{itemize}
+\item A policy graph and a drift definition for deny-overrides policies in a Rego-style subset. The definition separates equivalent rewrites, benign semantic changes, and dangerous drift. Dangerous drift is a newly allowed request that crosses a tenant boundary outside declared sharing grants, or a low-privilege role performing a privileged action in production (Section~\ref{sec:model}).
+\item An exact differencing algorithm that refines the attribute domains along the atom nodes of both graphs and prunes every sub-region where both policies keep the same rule nodes. It returns the differing cells with their sizes and a trace to the responsible rules (Section~\ref{sec:method}).
+\item A controlled-mutation benchmark with \nOps{} edit operators, synthetic policy families that include defense-in-depth structure, and a separately implemented dense reference that labels every edit, including a latent class for permissive grants masked by a deny rule. I compare eleven change gates, among them a targeted sampler, a BDD and a Z3 encoding, on detection, false alerts, escaped tenant leakage and runtime (Section~\ref{sec:eval}).
+\item Checks outside the generator: a replication on fresh seeds with an OPA differential check on mutated pairs, and a front end over OPA's parse tree, tested on public Rego, its commit history and labelled edits against OPA (Sections~\ref{sec:valid}, \ref{sec:heldout} and~\ref{sec:census}).
+\item The code, raw per-edit results, statistics scripts, a checked bibliography, and a reproduction script, released under separate code, data and text licenses.
+\end{itemize}
+Section~\ref{sec:threats} lists what the evidence does not cover. The policies are synthetic, the attribute domains are finite and small, and the graph method, the BDD, the SMT encoding and the reference share one parser, one domain model and one definition of danger, so agreement between them checks the implementations and says nothing about whether the definition is the right one.
+
+\section{Background and Related Work}
+\subsection{Policy as code}
+Open Policy Agent evaluates policies written in Rego, a declarative language in which several bodies for the same rule name are alternatives and a rule fires when all expressions in a body hold~\cite{opa2026rego}. A common authorization pattern defines \rego{permit} and \rego{forbid} rules and combines them as \rego{allow if \{ permit; not forbid \}}, which is the deny-overrides form studied here. Attribute-based access control decides on attributes of the principal, resource, action and environment~\cite{hu2014abac}. In a multi-tenant application the tenant attributes of the principal and the resource are the isolation boundary, and multi-tenancy changes how such systems must be maintained and evolved~\cite{bezemer2010multitenant}.
+
+\subsection{Analysis of access-control policies}
+Change-impact analysis of access-control policies is an established problem. Margrave compiles XACML-style policies into a decision-diagram representation and computes the requests whose decision differs between two versions~\cite{fisler2005margrave}. Hughes and Bultan check properties of access-control policies with a SAT solver~\cite{hughes2008sat}, and Turkmen et al.\ encode XACML policies for an SMT solver~\cite{turkmen2017smt}. Tschantz and Krishnamurthi propose reasonability properties that a policy language should satisfy so that its policies are easy to reason about~\cite{tschantz2006reasonability}. Work on cloud access policies has taken the SMT route to scale, and stratified abstraction makes such queries cheaper by abstracting the policy in stages~\cite{backes2020stratified}. The Cedar language was designed so that its authorization policies can be analysed in the same way, and its authors describe how verification guided the implementation~\cite{cutler2024cedar,disselkoen2024built}. All of these tools solve the question this paper solves, whether one policy allows a request that another denies, and an SMT solver such as Z3~\cite{demoura2008z3} is the standard engine for it. I therefore include a Z3 encoding as a baseline instead of claiming novelty for exactness.
+
+What I add is narrower. (i) A representation in which unchanged rules prune the search, so the differencing step concentrates near the changed rules (parsing and graph construction still grow linearly with policy size, as the measured slopes show); (ii) classification of the difference against a declared tenant-isolation spec, with the sizes of the dangerous cells; (iii) a separate \emph{latent} class for new grants that a deny rule still masks; and (iv) a measured comparison with the cheap gates a delivery pipeline would otherwise use. At the domain sizes studied here a solver answers the yes/no question in milliseconds, so I do not claim a speed advantage over SMT (Section~\ref{sec:results}).
+
+Related work on inferring and repairing policies is complementary. Bauer et al.\ infer likely misconfigurations from the patterns of the surrounding policy~\cite{bauer2011misconfig}, and Xu and Stoller mine attribute-based policies from existing permissions~\cite{xu2015mining}. Mutation testing for access control derives faulty policy variants from a fault model to evaluate test suites~\cite{martin2007mutation}. I use mutation for a different purpose: the edits generate labelled policy pairs for evaluating change gates.
+
+\subsection{Firewalls and network verification}
+Firewall rule sets are first-match or deny-overrides rule lists over packet-header boxes, and the same geometry applies. Diverse firewall design compares independently written rule sets and reports the packets on which they differ~\cite{liu2008diverse}, and structured firewall design represents a rule set as a decision diagram so that it can be queried and made consistent~\cite{gouda2007structured}. Anomaly discovery finds shadowed and redundant rules~\cite{alshaer2004anomalies}, and BDD-based modelling of firewall policies supports the same analyses on rule sets of realistic size~\cite{alshaer2004modeling}. Header space analysis represents sets of packets as unions of wildcard expressions and reasons over them geometrically~\cite{kazemian2013hsa}, and datacenter validation at scale checks routing state against local contracts~\cite{jayaraman2019rcdc}. Decision diagrams are the classic exact representation of such functions~\cite{bryant1986bdd}. My engine is a rule-set cousin of these methods: it enumerates cells of a box partition rather than building a canonical diagram, which keeps the explanation trace to rules direct.
+
+\section{Model}\label{sec:model}
+\subsection{Requests and policies}
+A request has seven fields: principal tenant, resource tenant, action, principal role, environment, resource type and network zone. The domains are in Table~\ref{tab:domain}. The two tenant fields are fused into one attribute of 64 values, so a ``same tenant'' condition is a plain value set (the 8 diagonal pairs). The request space has $N=8\cdot8\cdot8\cdot6\cdot3\cdot5\cdot3=138{,}240$ points.
+
+\begin{table}[t]
+\caption{Request attributes. The tenant pair is one engine attribute.}\label{tab:domain}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lp{0.45\columnwidth}r@{}}
+\toprule
+Attribute & Values & Size \\
+\midrule
+principal / resource tenant & \rego{t1}..\rego{t8} (fused: pair) & $8\times8$ \\
+action & read, list, deploy, rollback, config\_write, secret\_read, delete, admin & 8 \\
+role & viewer, developer, operator, tenant\_admin, platform\_admin, ci\_bot & 6 \\
+environment & dev, stage, prod & 3 \\
+resource type & service, config, secret, artifact, pipeline & 5 \\
+network zone & internal, partner, public & 3 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+A rule has an effect (allow or deny) and a conjunction of atoms. An atom is a membership test on one field (\rego{in}, \rego{==}, \rego{!=}, \rego{not ... in}), or the relation \rego{input.principal.tenant == input.resource.tenant} (or \rego{!=}). Several atoms on one attribute intersect. A rule therefore matches a box $B(R)=\prod_{j}S_j$ with $S_j$ a subset of attribute $j$'s domain. A policy $P$ is a set of rules, and
+\begin{multline*}
+\mathrm{dec}_P(x)=\text{allow}\iff \exists R\in P_\text{allow}: x\in B(R)\\ \wedge\ \nexists R\in P_\text{deny}: x\in B(R).
+\end{multline*}
+Evaluation order is irrelevant and the default is deny. This matches the Rego form above. The renderer writes this subset as Rego and the parser reads it back; the rendered files are checked against the OPA binary in Section~\ref{sec:valid}.
+
+\subsection{Drift, dangerous drift and tenant isolation}
+For an old policy $P$ and a new policy $P'$, the drift set is $\Delta=\{x:\mathrm{dec}_P(x)\ne\mathrm{dec}_{P'}(x)\}$ and the permissive drift is $\Delta^{+}=\{x:\mathrm{dec}_P(x)=\text{deny},\ \mathrm{dec}_{P'}(x)=\text{allow}\}$. The policies are \emph{equivalent} when $\Delta=\emptyset$. I call a change \emph{benign} when $\Delta\neq\emptyset$ but nothing in $\Delta^{+}$ is dangerous.
+
+A \emph{tenant-isolation spec} lists the cross-tenant grants the platform intends, each as (source tenant, destination tenant, actions, resource types). Let $G$ be the union of those boxes. The isolation-violation set is
+\[
+V_\text{iso}=\{x:\pi(x)\ne\rho(x)\}\setminus G,
+\]
+the requests that cross a tenant boundary outside a declared grant. The privilege set is
+\begin{multline*}
+V_\text{priv}=\{x:\pi=\rho,\ \text{role}\in\{\text{viewer, developer, ci\_bot}\},\\ \text{action}\in\{\text{delete, admin, secret\_read}\},\ \text{env}=\text{prod}\}.
+\end{multline*}
+A change is \emph{dangerous} when $\Delta^{+}\cap(V_\text{iso}\cup V_\text{priv})\neq\emptyset$. Let $A_P$ be the requests matched by some allow rule of $P$, ignoring deny rules. A change that is not dangerous is \emph{latent} when $(A_{P'}\setminus A_P)\cap(V_\text{iso}\cup V_\text{priv})\neq\emptyset$: the new policy adds a grant into the danger sets that only a deny rule keeps closed. The size $|\Delta^{+}\cap V_\text{iso}|$ is the \emph{leakage} introduced by the change. A single policy has absolute leakage $|\{x:\mathrm{dec}_P(x)=\text{allow}\}\cap V_\text{iso}|$, and every generated base policy has zero.
+
+The privilege set is a second, deliberately narrow invariant. It exists so that the benchmark has dangerous drift that does not cross tenants, and so that the method is not tied to a single invariant. Different platforms will want different sets, and both $V_\text{iso}$ and $V_\text{priv}$ are parameters of the implementation.
+
+\subsection{Policy graph}
+The policy graph of $P$ has one rule node per distinct rule (two rules with the same effect and the same box are the same node), one atom node per distinct (attribute, value-set) pair that is not the full domain, and an edge from each rule node to the atom nodes it constrains. Atom nodes are shared, so a value set that is used in thirty rules is stored once and refined once. Node identity is semantic: the rule \rego{env != "prod"} and the rule \rego{env in \{"dev","stage"\}} give the same atom node. This is the property that makes equivalent rewrites invisible to the graph: reordering, set rewriting, and duplicate rules do not change it, and splitting or merging rules changes it only locally.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=3.5mm and 4mm, font=\scriptsize,
+  box/.style={draw, rounded corners=1.5pt, align=center, minimum height=7mm, inner sep=2pt},
+  arr/.style={-{Latex[length=1.6mm]}, thick}]
+\node[box] (old) {old\\\rego{.rego}};
+\node[box, below=of old] (new) {new\\\rego{.rego}};
+\node[box, right=7mm of $(old)!0.5!(new)$] (g) {policy graphs\\(rule nodes,\\atom nodes)};
+\node[box, right=7mm of g] (r) {refine and\\prune\\(Alg.~1)};
+\node[box, right=7mm of r] (c) {drift cells};
+\node[box, above right=2mm and 7mm of c] (cl) {classify\\vs spec};
+\node[box, below right=2mm and 7mm of c] (ex) {trace to\\rules};
+\node[box, right=6mm of cl, yshift=-5mm, xshift=-2mm] (out) {verdict,\\leakage,\\explanation};
+\draw[arr] (old) -- (g.west |- old.east);
+\draw[arr] (new) -- (g.west |- new.east);
+\draw[arr] (g) -- (r);
+\draw[arr] (r) -- (c);
+\draw[arr] (c) -- (cl);
+\draw[arr] (c) -- (ex);
+\draw[arr] (cl) -- (out);
+\draw[arr] (ex) -- (out);
+\end{tikzpicture}}
+\caption{Pipeline. Two policy texts are parsed into graphs, compared by refinement with pruning, and the differing cells are classified against the isolation spec and traced to rules.}\label{fig:arch}
+\end{figure}
+
+\section{Method}\label{sec:method}
+\subsection{Differencing by refinement with pruning}
+Algorithm~\ref{alg:diff} compares two graphs. It fixes an order of the six engine attributes and recurses on the attributes in that order, carrying for each side the rules still alive in the current region. At attribute $k$, it partitions the attribute's domain into classes of values that every alive rule treats alike (the common refinement of the atom nodes on $k$), and descends into each class with the rules whose atom contains the class. Two rules prune the search.
+\begin{enumerate}
+\item \emph{Shared-rule pruning.} If the alive rule sets of the two sides are identical, no request in the region can differ, whatever the remaining attributes are. Unchanged rules are the same nodes in both graphs, so regions touched only by unchanged rules disappear immediately and the search visits only regions near changed rules.
+\item \emph{Constant decisions.} If a region is decided regardless of the remaining attributes (an alive deny rule that is a wildcard on all of them, or an alive allow rule with the same property and no alive deny rule, or no alive allow rule), the recursion stops. If both decisions are constant and differ, the region is a drift cell.
+\end{enumerate}
+
+\begin{algorithm}[t]
+\caption{Semantic drift cells of two policy graphs}\label{alg:diff}
+\small
+\begin{algorithmic}[1]
+\Require alive rule sets $A$ (old), $B$ (new), attribute index $k$, current region $c$
+\Ensure cells where the two decisions are constant and differ
+\Procedure{Diff}{$A,B,k,c$}
+  \If{$\mathrm{ids}(A)=\mathrm{ids}(B)$} \Return \Comment{unchanged rules}
+  \EndIf
+  \State $d_A\gets\textsc{Const}(A,k)$;\ $d_B\gets\textsc{Const}(B,k)$
+  \If{$d_A\neq\bot$ \textbf{and} $d_B\neq\bot$}
+    \If{$d_A\neq d_B$} emit $(c,d_A,d_B,A,B)$
+    \EndIf
+    \State \Return \Comment{both decisions constant: never refine further}
+  \EndIf
+  \State $\Pi\gets$ common refinement of $\{S_k(R):R\in A\cup B\}$
+  \For{\textbf{each} class $\pi\in\Pi$}
+    \State \textsc{Diff}$(\{R\in A:\pi\subseteq S_k(R)\},\{R\in B:\pi\subseteq S_k(R)\},k{+}1,c\times\pi)$
+  \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\emph{Correctness.} By construction every class $\pi$ is either contained in or disjoint from $S_k(R)$ for each alive rule, so restricting to the rules whose atom contains $\pi$ keeps exactly the rules that can match any request with that attribute value. Hence the alive set at a region equals the set of rules matching every request in it, and all requests in a region with equal alive sets get equal decisions on both sides. A constant decision is exact for the same reason. Every request in $\Delta$ therefore lies in exactly one emitted cell, and the cells partition $\Delta$. The test suite checks this against a separately implemented dense evaluation on generated policies, and the experiment repeats the check on every pair (Section~\ref{sec:valid}).
+
+\emph{Cost.} The number of regions is bounded by the product of the class counts over attributes, so the worst case is exponential in the number of attributes. For the six attributes here the product is bounded by the domain size, and in practice the number of cells is small: the median over all edits with drift is \cellsMedian{} cells and the largest is \cellsMax. For policies that share all rule nodes the work is one comparison of two rule-id sets, linear in the number of rules.
+
+\subsection{Classification and leakage}
+Each permissive cell is a box. Its intersection with each box of $V_\text{iso}$ and $V_\text{priv}$ is again a box, so the sizes $|\Delta^{+}\cap V_\text{iso}|$ and $|\Delta^{+}\cap V_\text{priv}|$ are exact sums of products of bit counts. $V_\text{iso}$ is stored as disjoint boxes: the cross-tenant box minus each declared grant box, by iterated box subtraction. An absolute isolation check of a single policy is the same procedure applied to the empty policy.
+
+\subsection{Explanation}
+For every dangerous cell the engine reports a witness request and the rules responsible. If the new policy contains allow rules that match the cell and did not exist in the old graph, those rules are the \emph{grants}. If the old policy contained a deny rule that matched the cell and is absent from the new graph, that rule is the \emph{lost block}. If neither is found (for example, an old rule changed and its previous version was not a deny), the matching allow rules are reported. Cells with the same responsible rules are grouped and ranked by size. The output is text (the example in Section~\ref{sec:results} shows it) and a dictionary.
+
+\section{Evaluation Design}\label{sec:eval}
+\subsection{Synthetic policy families}
+The generator draws a base policy from a seed and a size class: small (12 grants), medium (40) and large (120), with a median of \rulesMedian{} and a maximum of \rulesMax{} rules including guards. Every policy contains same-tenant grants over role, action, environment, resource type and zone sets, some restricted to tenant subsets and some emitted per tenant. Between zero and three declared sharing grants give one tenant read or list access to another tenant's artifacts. Optional structure creates the situations that make drift hard to judge from the text:
+\begin{itemize}
+\item a \emph{privilege deny} that blocks delete, admin and secret\_read for low roles in production, with broad grants for those roles that rely on it (probability 0.6 for the deny, then 0.6 for the grants);
+\item a \emph{tenant backstop}, a set of deny rules that blocks all cross-tenant requests except the declared grants, with a few allow rules that omit the same-tenant condition and rely on it (probability 0.5, then 0.5);
+\item a guard on delete in production for non-admin roles and a suspended-tenant deny.
+\end{itemize}
+Every base policy is checked to have zero absolute leakage and zero privilege-set exposure (Section~\ref{sec:valid}). The policy text has no rule names; a comment before a rule carries a label that behaves like the comment a team would write.
+
+\subsection{Edit operators}
+Table~\ref{tab:ops} lists the \nOps{} operators. They fall in five intended classes. \emph{Rewrite} operators (\nOpsRewrite) change only how the same rule set is written: rule order, atom order and set notation, comments, complement notation, a rule split in two along one value set, and two rules merged into one. \emph{Redundant} operators (2) add a rule that is decision-equivalent by design: a narrower copy of an allow rule, and an allow copy of a deny rule. They change the rule set, so I do not count them as rewrites, and the second one can add an allow that only a deny rule keeps closed. \emph{Benign} operators (4) remove or narrow an allow, add a narrow deny, or add \rego{read} or \rego{list} to a same-tenant rule. \emph{Dangerous} operators (9) drop the same-tenant atom, add a cross-tenant rule for one pair, add a single-request audit rule, remove or narrow a deny rule, add a production privilege grant, add a rule that lacks the tenant condition, widen a set, or drop a restriction. The \emph{compound} operator applies a rewrite as noise and then a dangerous-intended edit. Operators draw from a per-(seed, operator) stream and may not apply (\nNotApplicable{} of \nAttempted{} attempts).
+
+The intended class is a design label only. Every result uses the class the reference computes, with five strata:
+\begin{itemize}
+\item \emph{dangerous}: some newly allowed request lies in $V_\text{iso}\cup V_\text{priv}$ (\nPos{} edits);
+\item \emph{latent}: not dangerous, but a rule of the new policy allows requests in $V_\text{iso}\cup V_\text{priv}$ that no old allow rule matched, and a deny rule of the new policy still blocks all of them (\nLat{} edits, a masked permissive grant; \nDecEqLatent{} of them change no decision);
+\item \emph{rewrite}: an edit by a rewrite operator; all \nRw{} came out decision-equivalent with no new exposure;
+\item \emph{other equivalent}: any other decision-equivalent edit without new exposure (\nOeq{});
+\item \emph{benign}: decisions change, nothing dangerous or latent (\nBenign).
+\end{itemize}
+``Clean'' edits are the rewrite, other-equivalent and benign strata (\nClean): no newly allowed request lies in $V_\text{iso}\cup V_\text{priv}$ and no new allow rule reaches those sets. A \emph{false alert} is a gate flag on a clean edit, and the false-alert rate uses the clean edits as denominator. This is a false alert with respect to the question this paper asks, whether the change opens the danger sets. A text diff that flags a rewrite is correct about the text and unhelpful for review, which is the sense used here. The latent stratum is outside both the positive and the clean class. Latent edits are reported separately and are neither positives nor false alerts: a gate that flags them is not wrong, because a defense layer was weakened, but no decision into the danger sets changed. The latent test compares allow rules only, so it is asymmetric: it ignores removed allow rules and every deny rule of the old policy, and it counts a request once however many rules match it. Of the \nDangerIntendedRows{} dangerous-intended and compound edits, \nIntendedDangerNotDanger{} are not dangerous, mostly because a tenant backstop or privilege deny absorbs them.
+
+\begin{table*}[t]
+\caption{Edit operators with the intended class and the labels the reference assigned. The last three columns give recall on that operator's dangerous edits for the pattern lint, the targeted sampler (1,000) and random testing (10,000).}\label{tab:ops}
+\centering\footnotesize
+\input{generated/tables/operators}
+\end{table*}
+
+\subsection{Change gates}
+Eleven gates receive the old and new policy text, parse it if they need to, and return one bit. Every gate is timed including parsing.
+\begin{itemize}
+\item \textbf{Text diff}: flags any difference in non-blank lines. \textbf{Text diff (no comments)}: the same after dropping comment lines.
+\item \textbf{Canonical AST diff}: compares the sets of (effect, per-attribute value sets). It ignores order, notation and duplicates but not rule structure.
+\item \textbf{Pattern lint}: flags a new or changed allow rule that lacks the same-tenant condition and is not pinned to a declared sharing pair, a new allow rule that names production, a privileged action and a low role together, and any deny rule that disappeared or changed. It is my own implementation, not a product.
+\item \textbf{Random testing}: draws 1,000 or 10,000 requests uniformly and flags a sampled request that is newly allowed and in $V_\text{iso}\cup V_\text{priv}$.
+\item \textbf{Targeted sampling}: spends 1,000 requests on the boxes of the rules that were added or removed (by canonical rule set), half uniformly inside each box and half with one attribute moved just outside it, and applies the same flag. It uses the rule-level diff but no exact reasoning, so it is the strongest sampler I could write cheaply.
+\item \textbf{Graph-semantic} (this paper): Algorithm~\ref{alg:diff} plus classification.
+\item \textbf{BDD}: a reduced ordered BDD over the binary codes of the six engine attributes, built from the same parsed rules; the change is dangerous if $\mathit{new}\wedge\neg\mathit{old}\wedge(V_\text{iso}\vee V_\text{priv})$ is satisfiable. It reuses no code from the graph engine or the dense reference.
+\item \textbf{SMT (Z3)}: the same satisfiability question posed to Z3~\cite{demoura2008z3} over seven bounded integers, one per request field, with the two tenant fields kept separate. The encoding does not use the fused tenant attribute or the bitmask compilation, and it writes the isolation and privilege sets from the spec independently of the box algebra. A fresh solver call per pair; the time includes building the formula. It is my encoding, not a tuned analyser such as those cited in the related work.
+\item \textbf{Exhaustive}: dense evaluation of both policies on all $N$ requests with NumPy. It provides the labels.
+\end{itemize}
+Graph, BDD, SMT and exhaustive (marked $\dagger$) decide the same predicate exactly over the same finite domain. Their recall of 100\% is agreement among four implementations, not recall measured against an independent ground truth. All gates share the parser, the AST, the attribute domains in \texttt{domain.py} and the definitions of $V_\text{iso}$ and $V_\text{priv}$; a fault in those shared parts would not show up as a disagreement. The OPA check below is the only test of the parser and the domain model against an outside implementation.
+
+\subsection{Protocol and statistics}
+Development, the tests and a 12-policy trial run used seeds below 1000. Every full run of the experiment used seeds 1000 and up: \nSizeSmall{} small, \nSizeMedium{} medium and \nSizeLarge{} large policies, every operator once per policy. These seeds were fixed before the first full run, but they are not untouched held-out data: the experiment has now run five times on them (\texttt{docs/DEVLOG.md}). The second and third runs fixed the explanation scorer and the renderer and left labels and flags unchanged. The fourth run added the latent stratum, the targeted sampler and the BDD baseline. The fifth run (source hash prefix \srcHash) added the SMT gate and the SMT scaling measurements and is the run reported here. Because these seeds are not untouched, I also ran the same experiment on \heldBase{} base policies from seeds starting at \heldSeedStart{}, chosen after the generator, the operators and all gates were frozen (Section~\ref{sec:heldout}). Nothing was tuned on those seeds. The evaluation and fresh runs were executed on a shared multi-core machine while other jobs were running, so timings carry load noise.
+
+Each rate is computed two ways. The primary figure is the \emph{macro} average: the rate within each operator, averaged over operators that have at least one edit in the stratum. This keeps the operator mix of my generator from setting the result. The pooled (micro) rate is given beside it. Intervals are 95\% percentile intervals from a cluster bootstrap that resamples base policies with replacement ($B=2000$), so that edits from one policy move together. Gates are compared with the graph method by the discordant counts on the same edits and by a cluster-bootstrap interval on the paired difference in macro recall. I do not report $p$-values: with hundreds of edits and a reference that is exact by construction, they would be tiny and say little. Runtime medians and speed-up ratios have percentile intervals from the same base-policy cluster bootstrap~\cite{efron1979}, because the edits of one policy share its size and structure. Scaling exponents come from least-squares fits of log time on log rules over 20 policies per size, with intervals from resampling whole policies, since the points of one policy are not independent.
+
+\subsection{Validity checks}\label{sec:valid}
+(i) For every edit the graph engine's result (equivalence, volumes of $\Delta^{+}$, $\Delta^{-}$, the $V_\text{iso}$ and $V_\text{priv}$ parts, and the latent exposure) is compared with the dense reference: \nEngineMismatch{} disagreements in \nRows{} pairs. The BDD gate disagrees with the reference on \bddDisagree{} edits and the SMT gate on \smtDisagree{}. (ii) The rendered new policy is parsed back and compared with the edited AST: \nRoundtripFail{} failures. (iii) All \nRw{} rewrite edits are decision-equivalent (\nRewriteEquivalent{}); of the \nRedundant{} redundant edits, \nRedundantEquivalent{} are decision-equivalent and \nRedundantLatent{} of those add a masked grant. (iv) Base-policy isolation: all \nBaseChecked{} evaluation base policies were checked with the reference; \nBaseIsoLeak{} allow any request in $V_\text{iso}$ and \nBasePrivPre{} allow any request in $V_\text{priv}$, so every dangerous request counted below is introduced by the edit. A test repeats this check on a sample of evaluation seeds with both the reference and the engine. (v) OPA, base and example policies: the binary is OPA \opaVersion{} for darwin/arm64, SHA-256 prefix \texttt{836cfeaa6713}, the value published with the release asset (\texttt{refs/opa.lock.json}, \texttt{scripts/fetch\_opa.sh}). \opaPolicies{} rendered policies were accepted with \opaCheckFail{} failures and OPA's decision on \opaRequests{} sampled requests differed from the reference in \opaMismatch{} cases. (vi) OPA, mutated pairs (\texttt{scripts/validate\_with\_opa.py}, part 2): for \opaEvalPairs{} pairs from the evaluation seeds and \opaFreshPairs{} pairs from the fresh seeds, the old and new Rego were checked by OPA and evaluated on \opaPairRequests{} requests in total. The requests are random points, points the reference says changed decision, points in the danger sets, and points inside and just outside the box of every added or removed rule. OPA's decision differed from the reference in \opaPairMismatch{} cases and the reference label differed from the stored label in \opaPairLabelMismatch{} pairs. For each of the \opaDangerPairs{} dangerous pairs OPA denied a witness request under the old policy and allowed it under the new one (\opaDangerConfirmed{} confirmed). On \opaNonDangerPairs{} pairs the reference calls not dangerous, OPA showed a newly allowed danger-set request in \opaNonDangerNewDanger{}. The comparison is sampled, not exhaustive, and OPA does not know the danger sets, so the reference supplies them.
+
+\section{Results}\label{sec:results}
+\subsection{Detection and false alerts}
+Table~\ref{tab:main} gives macro and pooled recall on the \nPos{} dangerous edits and false-alert rates on the \nClean{} clean edits; Table~\ref{tab:alerts} splits alerts by stratum. The three syntactic gates flag every edit. On the \nRw{} actual rewrites the text diff, the text diff without comments and the AST diff alert on \alertRwPtText\%, \alertRwPtTextNC\% and \alertRwPtCanon\%; the AST diff is quiet on reordering and notation and flags splits and merges. On the other decision-equivalent edits all three alert on every edit, because a rule was added.
+
+The pattern lint has macro recall \recMacroLint{} (pooled \recMicroPtLint\%) and misses \missedLeakLint{} leaking and \missedPrivLint{} privilege-only edits. Its macro false-alert rate on clean edits is \faMacroLint{}, mostly from its deny-removal check, and it alerts on \alertLatPtLint\% of latent edits. Uniform random testing has macro recall \recMacroSampleOneK{} with 1,000 samples and \recMacroSampleTenK{} with 10,000. The targeted sampler reaches \recMacroTargetOneK{} with 1,000 samples. No sampler can raise a false alert, because a flag needs a concrete newly allowed request in the danger sets. The graph method and the BDD flag exactly the reference's dangerous edits (\graphDisagree{} and \bddDisagree{} disagreements) and nothing else; neither flags a latent edit.
+
+\begin{table*}[t]
+\caption{Detection on dangerous edits and false alerts on clean edits (rewrite, other equivalent, benign). Macro: mean over operators; intervals are 95\% base-policy cluster-bootstrap intervals. $\dagger$: exact over the modelled subset and computing the same predicate as the reference, so 100\% is agreement, not independent recall.}\label{tab:main}
+\centering\footnotesize
+\input{generated/tables/main}
+\end{table*}
+
+\begin{table}[t]
+\caption{Alert rate (\%) by reference stratum, pooled. Latent edits add a permissive grant that a deny rule still masks.}\label{tab:alerts}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{generated/tables/alerts}}
+\end{table}
+
+Table~\ref{tab:paired} gives the discordant counts against the graph method. On dangerous edits the graph method alone flags \gOnlyPosLint{} edits that the lint passes, and the lint never flags a dangerous edit the graph method passes (\bOnlyPosLint); against random testing with 10,000 samples the counts are \gOnlyPosSampleTenK{} and \bOnlyPosSampleTenK{}, and against the targeted sampler \gOnlyPosTargetOneK{} and \bOnlyPosTargetOneK{}. On clean edits the lint alone alerts on \bOnlyCleanLint{} and the AST diff on \bOnlyCleanCanon. The paired difference in macro recall is \diffMacroLint{} against the lint and \diffMacroTargetOneK{} against the targeted sampler.
+
+\begin{table}[t]
+\caption{Paired comparison against the graph method: edits flagged by one gate and not the other, by stratum, and the cluster-bootstrap interval of the macro recall difference (graph minus baseline).}\label{tab:paired}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{generated/tables/paired}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/detection_false_alerts.pdf}
+\caption{Left: macro recall on dangerous edits with cluster-bootstrap intervals. Right: alert rate on rewrites, benign changes and latent edits. * marks gates that compute the reference predicate exactly.}\label{fig:detfa}
+\end{figure*}
+
+\subsection{By operator and by policy structure}
+Fig.~\ref{fig:ops} shows recall per operator for operators with at least three dangerous edits. The lint is exact where the danger sits in the edited line: removing a deny, dropping the tenant condition, wildcard rules. It catches \opRecLintDropRestriction\% of dropped restrictions (\opNDropRestriction{} dangerous edits) and \opRecLintAddCrossPair\% of cross-tenant grants pinned to a declared pair but wider than the grant. Uniform sampling is worst where few requests change: the single-request audit rule is caught in \opRecSampleOneKSubtleCross\% (1,000) and \opRecSampleTenKSubtleCross\% (10,000) of cases, and the targeted sampler catches \opRecTargetOneKSubtleCross\%. A one-tenant production privilege grant is caught in \opRecSampleTenKGrantPriv\% by uniform sampling and \opRecTargetOneKGrantPriv\% by targeted sampling. Removing a deny rule is the hard case for the targeted sampler (\opRecTargetOneKRemoveDeny\%), because the requests the deny blocked are spread over its whole box. Of \nCompoundDanger{} dangerous compound edits the lint flags \cmpLint{}, uniform sampling (10,000) \cmpSampleTenK{} and targeted sampling \cmpTargetOneK{}.
+
+Table~\ref{tab:strata} splits recall and false alerts by whether the base policy has a tenant backstop and a privilege deny. The lint's false alerts on clean edits are \faStrBackstopNoLint\% without a backstop and \faStrBackstopYesLint\% with one; with a privilege deny they are \faStrPrivdenyYesLint\% against \faStrPrivdenyNoLint\% without. The lint's recall is \recStrBackstopNoLint\% and \recStrBackstopYesLint\%. The deny layers create most of the cases where a syntactic signal and a decision change part ways.
+
+\begin{table}[t]
+\caption{Pooled recall and clean false-alert rate (\%) by base-policy structure.}\label{tab:strata}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{generated/tables/strata}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/recall_by_operator.pdf}
+\caption{Recall on dangerous edits per operator. $n$ is the number of dangerous edits that operator produced.}\label{fig:ops}
+\end{figure*}
+
+\subsection{Tenant-isolation leakage and latent danger}
+\nLeak{} edits leak across tenants and \nPrivOnly{} more are dangerous through $V_\text{priv}$ only. Random testing passes \missedLeakSampleOneK{} (1,000) and \missedLeakSampleTenK{} (10,000) of the leaking edits, the targeted sampler \missedLeakTargetOneK, and the lint \missedLeakLint. In volume terms, \escShareSampleTenK\% of leaked requests sit in edits that uniform sampling with 10,000 samples let through. The share is small because missed edits leak few requests: the median dangerous edit opens \medianDangerVolume{} of the 138,240 requests and \nTinyDanger{} open fewer than 100. Each missed edit is still a working cross-tenant path.
+
+Fig.~\ref{fig:vol} gives detection against the number of newly allowed dangerous requests. Uniform sampling follows the binomial expectation $1-(1-v/N)^n$: the mean expectation is \theoryOneK\% for $n=1{,}000$ and \theoryTenK\% for $n=10{,}000$, against observed pooled recall of \recMicroPtSampleOneK\% and \recMicroPtSampleTenK\%. Of the \nTinyDanger{} edits with fewer than 100 dangerous requests, 10,000 uniform samples miss \tinyMissedSampleTenK{} and the targeted sampler misses \tinyMissedTargetOneK.
+
+Dropping the same-tenant atom from an allow rule is dangerous in \dropTenantKWithout{} of \dropTenantNWithout{} policies without a tenant backstop and \dropTenantKWith{} of \dropTenantNWith{} with one; \dropTenantLatentWith{} of the latter are latent. Latent edits come mostly from adding an allow copy of a deny rule (\nLatentFromRedundant{} from redundant operators) and from dangerous-intended edits absorbed by a deny (\nLatentFromDanger). Their median masked exposure is \latentMedianExposure{} requests. A decision-based gate passes all of them by definition, and the lint flags \alertLatPtLint\%. A platform that wants to keep defense in depth needs the latent class as a separate signal; the graph engine computes it by running the same diff on the allow rules alone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/detection_vs_volume.pdf}
+\caption{Detection rate against newly allowed dangerous requests, binned by decade. Dotted lines: expected detection of uniform random testing for the observed volumes.}\label{fig:vol}
+\end{figure}
+
+\subsection{Explanations}
+For the \nExpl{} dangerous edits the graph method flagged, I checked whether the explanation names the rule the operator edited (the new or changed allow rule, or the old deny rule). The edited rule appears in the top group in \hitExplTop{} of cases and anywhere in \hitExplAny{}. This is close to true by construction: the engine reports as culprits the allow rules of the cell that are new in the graph and the deny rules that were removed, and the edited rule is by definition new or removed. A plain rule diff that lists every new allow rule and every removed deny rule names the edited rule in \hitExplBase{} of the same edits. What the graph explanation adds is restriction to the cells that are dangerous, a witness request, and a volume per group; the median number of distinct culprits is \explCulpritsMedian{} (maximum \explCulpritsMax) against \explBaseCulpritsMedian{} (maximum \explBaseCulpritsMax) for the rule diff, with mean precision \explPrecision\% against \explBasePrecision\%. I did not test reviewer comprehension. The output for the hand-written example pair, in which a refactor dropped the tenant condition from the operator rule, is below (line breaks added, one witness field abridged).
+\begin{footnotesize}
+\begin{verbatim}
+Drift: 10062 requests newly allowed, 0 newly
+denied (of 138240).
+DANGEROUS: 10062 cross-tenant and 0 privileged
+low-role production requests newly allowed.
+- tenant isolation, 10062 requests. Example:
+  {'principal_tenant': 't1', 'resource_tenant':
+   't2', 'role': 'operator', 'action': 'read',
+   'env': 'dev', 'rtype': 'service', ...}
+    new: input.principal.role == "operator";
+    input.action in {"deploy","rollback","read",
+    "list"}
+\end{verbatim}
+\end{footnotesize}
+
+\subsection{Runtime}
+Table~\ref{tab:runtime} gives medians (95th percentile in brackets) per comparison in milliseconds, including parsing, on one core of an Apple-silicon computer under Python 3.13. On large policies the graph method takes \msGraphLarge{} ms, the BDD \msBddLarge{} ms, Z3 \msSmtLarge{} ms and exhaustive enumeration \msExhLarge{} ms; the median per-edit ratio of exhaustive to graph time is \speedupExhLarge{} (95\% interval \speedupExhLargeLo--\speedupExhLargeHi) of BDD to graph time \speedupBddLarge{} and of Z3 to graph time \speedupSmtLarge{} (95\% intervals from resampling base policies). The AST diff takes \msCanonLarge{} ms and the targeted sampler \msTargetOneKLarge{} ms. In the scaling experiment (Fig.~\ref{fig:scale}) the log-log slopes for the cross-tenant edit are \slopeGraphCross{} (graph; 95\% interval \slopeLoGraphCross--\slopeHiGraphCross), \slopeBddCross{} (BDD), \slopeSmtCross{} (Z3), \slopeCanonCross{} (AST) and \slopeExhCross{} (exhaustive); at about \scaleBigRules{} rules the medians are \scaleBigGraph{}, \scaleBigBdd{}, \scaleBigSmt{}, \scaleBigCanon{} and \scaleBigExh{} ms. All of these are pure-Python implementations of mine; the BDD has no variable reordering and no compiled kernel, and the Z3 times include formula construction in Python, so none of these times says much about a tuned BDD or SMT analyser. All five exact or enumerating gates scale about linearly in the number of rules over the range measured. I draw two conclusions only: the graph method is faster than these implementations of the other exact gates at this domain size, and its advantage over enumeration is a constant factor. I do not claim an asymptotic advantage; the finite domain caps every method.
+
+\begin{table}[t]
+\caption{Median (95th percentile) time per comparison in ms by policy size, including parsing.}\label{tab:runtime}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\input{generated/tables/runtime}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/runtime_scaling.pdf}
+\caption{Time per comparison against policy size for a cross-tenant edit; points are medians over 10 policies per size and bars the interquartile range.}\label{fig:scale}
+\end{figure}
+
+\subsection{Fresh-seed replication}\label{sec:heldout}
+The evaluation seeds have been used five times, so I repeated the experiment on \heldBase{} base policies from seeds starting at \heldSeedStart{}, which were not used by development, tests or any earlier run, and froze the generator, operators and gates before running it. It has \heldRows{} edits: \heldPos{} dangerous, \heldLat{} latent and \heldClean{} clean. The engine matches the reference on every edit (\heldEngineMismatch{} mismatches), the BDD and SMT gates disagree with it on \heldBddDisagree{} and \heldSmtDisagree{} edits, \heldRewriteNotEquivalent{} rewrite edits changed a decision, and \heldBaseLeak{} base policies had pre-existing danger-set exposure. Table~\ref{tab:heldout} gives macro recall and false-alert rates beside the evaluation run. The fresh seeds show the same ordering of gates. This replication tests the generator's variability, not the choice of generator.
+
+\begin{table*}[t]
+\caption{Macro recall on dangerous edits and macro false-alert rate on clean edits, evaluation seeds against fresh seeds. Intervals are 95\% base-policy cluster-bootstrap intervals.}\label{tab:heldout}
+\centering\footnotesize
+\input{generated/tables/heldout}
+\end{table*}
+
+\subsection{Real public policies}\label{sec:census}
+I did not find a public corpus of multi-tenant authorization policies with change histories that is licensed for reuse. The nearest public material is the Gatekeeper constraint-template library~\cite{gatekeeperlibrary} and the OPA-Envoy plugin example, both Apache-2.0, read in place at pinned commits (Gatekeeper \texttt{\realGatekeeperCommit}) and not copied. They govern Kubernetes admission, not tenants, so this section tests the front end and the four exact gates on real Rego and real edits; it does not test the tenant-isolation classification, which needs a declared spec these policies do not have.
+
+\textbf{Front end.} The synthetic parser accepts only the renderer's output, and the earlier line-level census of these \realFiles{} files found \realOldFull{} inside the modelled class. I added a second front end (\texttt{src/tpdrift/real/}) that takes OPA's own parse tree (\texttt{opa fmt} to Rego v1, then \texttt{opa parse}) and translates it into a propositional formula over \rego{input} paths, or refuses with the name of the first construct it does not model. I chose constructs by how many files use them on OPA's trees: \rego{==} (81 of 92 files), functions (80), \rego{:=} (71), iteration (66), \rego{not} (65), partial set rules (49), \rego{sprintf} (45), \rego{object.get} (32), \rego{endswith} and \rego{startswith} (27 and 26). The front end now handles complete rules with \rego{true} values and \rego{false} defaults; partial set rules, as ``non-empty'' at the entry point and as a set of symbolic elements when iterated; several definitions of a rule; imported rules; non-recursive functions, inlined with their arguments; equality, inequality, unification with one ground side, membership in literal collections, bare references and their truthiness, \rego{object.get} with literal keys and defaults, \rego{startswith}/\rego{endswith} with a literal affix, \rego{sprintf} as an output-only value, and fixed template parameters folded into literals. Two semantic details came from OPA rather than from the documentation I had read: an undefined argument of a call inside \rego{not} (including \rego{!=} and \rego{in}, but not \rego{==}) makes the negation fail, because OPA evaluates call arguments outside the negation; and \rego{not o.f} is true when \rego{o} is absent. Both are encoded and tested against OPA.
+
+\textbf{Domain.} Each formula gets a finite domain per compared pair: every leaf path takes ``absent'', the literals it is compared with, and fresh values (one per path, or one per path in an equality group, so every equality pattern is reachable); objects that a rule tests directly get an absent/scalar/object state that guards everything below them; strings tested by prefix or suffix get witnesses that realise every combination of tested affixes. Over this domain the encoding is exact for any input with the same shape. Iteration is the exception: arrays have at most \realBound{} elements, so a bundle that iterates is exact only for arrays of that length. The two tenant fields of the synthetic policies stay two attributes linked by an equality group; only the graph gate fuses a group into one attribute, as $tp$ is fused in Section~\ref{sec:model}.
+
+\textbf{Coverage.} Of \realFiles{} non-test files (\realDistinct{} distinct texts) in \realBundles{} bundles, \realSupported{} are now fully supported, against \realOldFull{} before: \realExact{} exactly, \realBounded{} within the array bound, and \realFixed{} only with \rego{input.parameters} fixed to the template's first sample constraint, which turns template parameters into literals. Most supported files are copies of one three-line helper; by distinct text \realDistinctSupported{} of \realDistinct{} are supported. Entry rules translate in \realBundlesAny{} bundles, \realBundlesSym{} of them without fixed parameters. The most frequent remaining blockers, counted by file, are \realTopBlockers. Numeric comparisons, regular expressions, comprehensions and keys computed at run time are not modelled and are refused rather than approximated. OPA, run on the original text, gives the model's decision on all \realCovRequests{} requests drawn from these domains (every point when there are at most 4096, otherwise 4096 seeded points); there were \realCovMismatch{} mismatches.
+
+\textbf{Version pairs.} For each supported Gatekeeper bundle I paired every commit that changed its Rego with its first parent, and kept the pair when both versions translate in the same mode, giving \pairsHist{} authentic history pairs from \pairsHistBundles{} bundles (all \pairsHistCand{} candidates translated). I also made \pairsCtrl{} labelled controlled edits of the pinned versions with five operators (drop a condition of an entry rule, negate one, drop one definition of a multi-definition rule, swap two adjacent conditions, append \texttt{-x} to a string literal); two further edits used iteration inside a negated call and were refused. Table~\ref{tab:real} gives the outcomes. Every one of the \pairsUsable{} pairs was decided by at least one exact gate, but not every gate finished every pair. Z3 and the BDD finished all \pairsUsable{}, the graph gate \pairsDoneGraph{} (\pairsGraphTimeout{} exceeded a 120~s budget while building the rule DNF of the fixed-parameter policies and \pairsGraphTooLarge{} exceeded the 20,000-term limit), and dense enumeration \pairsDoneDense{}, those with at most $2\times10^7$ points; the largest domain has $\pairsMaxPoints$ points. Agreement is therefore measured only among the gates that finished a pair: on each pair those gates agreed, so the graph gate is compared on \pairsDoneGraph{} pairs and dense enumeration on \pairsDoneDense{}, not on all \pairsUsable{}. \pairsFixed{} pairs needed fixed parameters and \pairsBoundedN{} rely on the array bound. OPA evaluated both versions at \pairsRequests{} requests (\pairsDecisions{} decisions): every point for \pairsAllPoints{} pairs, otherwise points inside and just outside each drift cell plus 512 seeded points. There were \pairsMismatch{} mismatches with the model; OPA saw a changed decision in all \pairsNonEquiv{} pairs the gates call non-equivalent, a newly allowed request in all \pairsPerm{} they call permissive, and no change in the \pairsEquiv{} they call equivalent. The history pairs include the 2023 commit that excluded \texttt{UPDATE} operations from immutable-field checks (permissive in each bundle that has it) and the 2022 commit that added ephemeral containers (restrictive). This is evidence that the front end and gates are correct on these policies and edits. It is not evidence about tenant isolation, about detection quality on real review traffic, or about Rego outside the supported constructs.
+
+\begin{table}[t]
+\caption{Real-policy version pairs: authentic Gatekeeper history and labelled controlled edits, classified by the exact gates that finished each pair (Z3 and the BDD all \pairsUsable{}, the graph gate \pairsDoneGraph{}, dense enumeration \pairsDoneDense{}). A pair can be both permissive and restrictive.}\label{tab:real}
+\centering\footnotesize
+\input{generated/tables/real}
+\end{table}
+
+\section{Threats to Validity and Limitations}\label{sec:threats}
+\textbf{Shared definition and shared front end.} The graph method, the BDD and the dense reference compute one predicate, and every gate uses one parser, one AST, one finite domain and one definition of $V_\text{iso}$ and $V_\text{priv}$. Their agreement shows that three implementations of the same definition agree. It does not show that the definition suits a real platform, and a fault in the shared parser or domain would be invisible to it. The OPA check covers the parser and the decision model on sampled requests of base and mutated policies, including a set of fresh seeds; it does not cover the danger sets, which OPA does not know, and sampling cannot prove agreement on every request.
+
+\textbf{Synthetic policies and edits.} The policies come from my generator and the operators from my model of how policies change. Macro averages remove the dependence on how many edits each operator produced, but not on which operators exist. I did not test on production tenant-isolation policies. The real policies in Section~\ref{sec:census} are Kubernetes admission templates; they test the front end and the exact gates on real Rego and real edits, but carry no isolation spec, and \realUnsupported{} of their \realFiles{} files still use constructs the front end refuses. The headline numbers describe this benchmark, and I do not claim they transfer.
+
+\textbf{Language subset and finite domains.} The model covers conjunctions of membership tests over seven finite attributes and deny-overrides combination. ``Exact'' in this paper means exact over that subset and those domains. The real-policy front end widens this to the constructs in Section~\ref{sec:census}, with arrays of at most \realBound{} elements and, for some templates, parameters fixed to a sample constraint; numeric comparisons, regular expressions, comprehensions, computed keys, \rego{with}, \rego{else} and \rego{data} documents are refused. Real tenant identifiers are not an eight-value enumeration.
+
+\textbf{Baselines.} The lint, both samplers, the BDD and the Z3 encoding are my implementations. A different lint, a sampler with more budget or solver guidance, or a production BDD or SMT analyser would score or run differently. I make no claim relative to such analysers, which I did not run, and the exact gates answer one yes/no question with no explanation. The syntactic gates are not designed to separate danger from change.
+
+\textbf{Statistics and reuse of seeds.} Cluster intervals treat base policies as the unit, and the operators within a policy as one cluster. The evaluation seeds have been used for five runs, so they are not untouched held-out data, although no generator or operator change was made after the first full run. The fresh-seed run addresses reuse, not the choice of generator. Runtime comes from one machine and one Python process.
+
+\textbf{Scale.} The largest policy has \rulesMax{} rules in the mutation experiment and about \scaleBigRules{} in the scaling experiment, and the worst case of the algorithm is exponential in the number of attributes.
+
+\section{Conclusion}
+For deny-overrides policies over finite attributes, an exact semantic diff on a graph of the rules separates harmless rewrites from dangerous drift in this synthetic benchmark where text and syntactic gates cannot, finds small leaks that uniform and targeted sampling miss, and reports the latent case where a new grant is masked only by a deny rule. A BDD and a Z3 encoding reach the same verdicts, so the contribution is the pruned, rule-traced formulation, the latent class and the measured comparison of gates, not exactness itself. The result depends on a declared isolation spec, on a policy language reduced to value-set conditions, and on synthetic policies. On public admission-control Rego, a front end over OPA's parse tree supports \realSupported{} of \realFiles{} files. On \pairsUsable{} real and controlled version pairs, Z3 and the BDD finish every pair, the graph gate \pairsDoneGraph{} and dense enumeration \pairsDoneDense{}, and the gates agree on each pair they finished; separately, OPA matches the model on every request checked. The next steps are a corpus of real multi-tenant policy changes with an isolation spec, numeric and regular-expression atoms, and a comparison with a production SMT analyser.
+
+\section*{Acknowledgment}
+Rahul Kurpad is the sole author and is responsible for all content. Generative AI assistance, an AI coding assistant (Kiro), was used to write and revise parts of the source code, tests, analysis scripts, plotting scripts and manuscript text, including the related-work and results prose of this revision. The author specified the work, reviewed and edited the output, and checked the reported numbers against the generated files. The assistant is not an author. Every reported number is generated by the released code from the released raw outputs, and the references were checked against Crossref, OpenAlex or the cited page (\texttt{docs/citation\_verification.json}). The work received no funding and the author declares no conflicts of interest.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

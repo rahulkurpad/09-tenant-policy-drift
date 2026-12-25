@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "large": 40,
+    "medium": 80,
+    "small": 80
+  },
+  "matplotlib": "3.11.2",
+  "mutation_rows": 4296,
+  "not_applicable": {
+    "large|add_dead_allow|n/a": 3,
+    "large|compound|n/a": 2,
+    "large|narrow_deny|n/a": 5,
+    "large|remove_deny|n/a": 3,
+    "large|widen_allow|n/a": 6,
+    "medium|add_dead_allow|n/a": 3,
+    "medium|compound|n/a": 3,
+    "medium|merge_rules|n/a": 1,
+    "medium|narrow_deny|n/a": 9,
+    "medium|remove_deny|n/a": 3,
+    "medium|widen_allow|n/a": 17,
+    "small|add_dead_allow|n/a": 2,
+    "small|compound|n/a": 3,
+    "small|merge_rules|n/a": 12,
+    "small|narrow_deny|n/a": 6,
+    "small|remove_deny|n/a": 2,
+    "small|widen_allow|n/a": 24
+  },
+  "numpy": "2.5.5",
+  "python": "3.13.13",
+  "scipy": "1.18.1",
+  "seed_start": 1000,
+  "src_sha256": "5674c5cb8ab9b15f0bfeeaaedab6bea50bf6336d3a44f010489188f188b89dc0",
+  "wall_seconds": 1519.1
+}

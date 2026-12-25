@@ -1,0 +1,926 @@
+{
+  "checked_on": "2026-12-24",
+  "entries": {
+    "alshaer2004anomalies": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Al-Shaer",
+            "given": "E.S."
+          },
+          {
+            "family": "Hamed",
+            "given": "H.H."
+          }
+        ],
+        "container": "IEEE INFOCOM 2004",
+        "doi": "10.1109/infcom.2004.1354680",
+        "issue": null,
+        "pages": "2605-2616",
+        "publisher": "IEEE",
+        "source_url": "https://api.crossref.org/works/10.1109/INFCOM.2004.1354680",
+        "status": 200,
+        "title": "Discovery of policy anomalies in distributed firewalls",
+        "type": "proceedings-article",
+        "volume": "4",
+        "year": 2004
+      },
+      "source": "crossref"
+    },
+    "alshaer2004modeling": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Al-Shaer",
+            "given": "Ehab S"
+          },
+          {
+            "family": "Hamed",
+            "given": "Hazem H"
+          }
+        ],
+        "container": "IEEE Transactions on Network and Service Management",
+        "doi": "10.1109/tnsm.2004.4623689",
+        "issue": "1",
+        "pages": "2-10",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "source_url": "https://api.crossref.org/works/10.1109/TNSM.2004.4623689",
+        "status": 200,
+        "title": "Modeling and Management of Firewall Policies",
+        "type": "journal-article",
+        "volume": "1",
+        "year": 2004
+      },
+      "source": "crossref"
+    },
+    "backes2020stratified": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Backes",
+            "given": "John"
+          },
+          {
+            "family": "Berrueco",
+            "given": "Ulises"
+          },
+          {
+            "family": "Bray",
+            "given": "Tyler"
+          },
+          {
+            "family": "Brim",
+            "given": "Daniel"
+          },
+          {
+            "family": "Cook",
+            "given": "Byron"
+          },
+          {
+            "family": "Gacek",
+            "given": "Andrew"
+          },
+          {
+            "family": "Jhala",
+            "given": "Ranjit"
+          },
+          {
+            "family": "Luckow",
+            "given": "Kasper"
+          },
+          {
+            "family": "McLaughlin",
+            "given": "Sean"
+          },
+          {
+            "family": "Menon",
+            "given": "Madhav"
+          },
+          {
+            "family": "Peebles",
+            "given": "Daniel"
+          },
+          {
+            "family": "Pugalia",
+            "given": "Ujjwal"
+          },
+          {
+            "family": "Rungta",
+            "given": "Neha"
+          },
+          {
+            "family": "Schlesinger",
+            "given": "Cole"
+          },
+          {
+            "family": "Schodde",
+            "given": "Adam"
+          },
+          {
+            "family": "Tanuku",
+            "given": "Anvesh"
+          },
+          {
+            "family": "Varming",
+            "given": "Carsten"
+          },
+          {
+            "family": "Viswanathan",
+            "given": "Deepa"
+          }
+        ],
+        "container": "Lecture Notes in Computer Science",
+        "doi": "10.1007/978-3-030-53288-8_9",
+        "issue": null,
+        "pages": "165-176",
+        "publisher": "Springer International Publishing",
+        "source_url": "https://api.crossref.org/works/10.1007/978-3-030-53288-8_9",
+        "status": 200,
+        "title": "Stratified Abstraction of Access Control Policies",
+        "type": "book-chapter",
+        "volume": null,
+        "year": 2020
+      },
+      "source": "crossref"
+    },
+    "bauer2011misconfig": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Bauer",
+            "given": "Lujo"
+          },
+          {
+            "family": "Garriss",
+            "given": "Scott"
+          },
+          {
+            "family": "Reiter",
+            "given": "Michael K."
+          }
+        ],
+        "container": "ACM Transactions on Information and System Security",
+        "doi": "10.1145/1952982.1952984",
+        "issue": "1",
+        "pages": "1-28",
+        "publisher": "Association for Computing Machinery (ACM)",
+        "source_url": "https://api.crossref.org/works/10.1145/1952982.1952984",
+        "status": 200,
+        "title": "Detecting and resolving policy misconfigurations in access-control systems",
+        "type": "journal-article",
+        "volume": "14",
+        "year": 2011
+      },
+      "source": "crossref"
+    },
+    "bezemer2010multitenant": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Bezemer",
+            "given": "Cor-Paul"
+          },
+          {
+            "family": "Zaidman",
+            "given": "Andy"
+          }
+        ],
+        "container": "Proceedings of the Joint ERCIM Workshop on Software Evolution (EVOL) and International Workshop on Principles of Software Evolution (IWPSE)",
+        "doi": "10.1145/1862372.1862393",
+        "issue": null,
+        "pages": "88-92",
+        "publisher": "ACM",
+        "source_url": "https://api.crossref.org/works/10.1145/1862372.1862393",
+        "status": 200,
+        "title": "Multi-tenant SaaS applications",
+        "type": "proceedings-article",
+        "volume": null,
+        "year": 2010
+      },
+      "source": "crossref"
+    },
+    "bryant1986bdd": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Bryant",
+            "given": null
+          }
+        ],
+        "container": "IEEE Transactions on Computers",
+        "doi": "10.1109/tc.1986.1676819",
+        "issue": "8",
+        "pages": "677-691",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "source_url": "https://api.crossref.org/works/10.1109/TC.1986.1676819",
+        "status": 200,
+        "title": "Graph-Based Algorithms for Boolean Function Manipulation",
+        "type": "journal-article",
+        "volume": "C-35",
+        "year": 1986
+      },
+      "source": "crossref"
+    },
+    "cutler2024cedar": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Cutler",
+            "given": "Joseph W."
+          },
+          {
+            "family": "Disselkoen",
+            "given": "Craig"
+          },
+          {
+            "family": "Eline",
+            "given": "Aaron"
+          },
+          {
+            "family": "He",
+            "given": "Shaobo"
+          },
+          {
+            "family": "Headley",
+            "given": "Kyle"
+          },
+          {
+            "family": "Hicks",
+            "given": "Michael"
+          },
+          {
+            "family": "Hietala",
+            "given": "Kesha"
+          },
+          {
+            "family": "Ioannidis",
+            "given": "Eleftherios"
+          },
+          {
+            "family": "Kastner",
+            "given": "John"
+          },
+          {
+            "family": "Mamat",
+            "given": "Anwar"
+          },
+          {
+            "family": "McAdams",
+            "given": "Darin"
+          },
+          {
+            "family": "McCutchen",
+            "given": "Matt"
+          },
+          {
+            "family": "Rungta",
+            "given": "Neha"
+          },
+          {
+            "family": "Torlak",
+            "given": "Emina"
+          },
+          {
+            "family": "Wells",
+            "given": "Andrew M."
+          }
+        ],
+        "container": "Proceedings of the ACM on Programming Languages",
+        "doi": "10.1145/3649835",
+        "issue": "OOPSLA1",
+        "pages": "670-697",
+        "publisher": "Association for Computing Machinery (ACM)",
+        "source_url": "https://api.crossref.org/works/10.1145/3649835",
+        "status": 200,
+        "title": "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization",
+        "type": "journal-article",
+        "volume": "8",
+        "year": 2024
+      },
+      "source": "crossref"
+    },
+    "demoura2008z3": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "de Moura",
+            "given": "Leonardo"
+          },
+          {
+            "family": "Bjørner",
+            "given": "Nikolaj"
+          }
+        ],
+        "container": "Lecture Notes in Computer Science",
+        "doi": "10.1007/978-3-540-78800-3_24",
+        "issue": null,
+        "pages": "337-340",
+        "publisher": "Springer Berlin Heidelberg",
+        "source_url": "https://api.crossref.org/works/10.1007/978-3-540-78800-3_24",
+        "status": 200,
+        "title": "Z3: An Efficient SMT Solver",
+        "type": "book-chapter",
+        "volume": null,
+        "year": 2008
+      },
+      "source": "crossref"
+    },
+    "disselkoen2024built": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Disselkoen",
+            "given": "Craig"
+          },
+          {
+            "family": "Eline",
+            "given": "Aaron"
+          },
+          {
+            "family": "He",
+            "given": "Shaobo"
+          },
+          {
+            "family": "Headley",
+            "given": "Kyle"
+          },
+          {
+            "family": "Hicks",
+            "given": "Michael"
+          },
+          {
+            "family": "Hietala",
+            "given": "Kesha"
+          },
+          {
+            "family": "Kastner",
+            "given": "John"
+          },
+          {
+            "family": "Mamat",
+            "given": "Anwar"
+          },
+          {
+            "family": "McCutchen",
+            "given": "Matt"
+          },
+          {
+            "family": "Rungta",
+            "given": "Neha"
+          },
+          {
+            "family": "Shah",
+            "given": "Bhakti"
+          },
+          {
+            "family": "Torlak",
+            "given": "Emina"
+          },
+          {
+            "family": "Wells",
+            "given": "Andrew"
+          }
+        ],
+        "container": "Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering",
+        "doi": "10.1145/3663529.3663854",
+        "issue": null,
+        "pages": "351-357",
+        "publisher": "ACM",
+        "source_url": "https://api.crossref.org/works/10.1145/3663529.3663854",
+        "status": 200,
+        "title": "How We Built Cedar: A Verification-Guided Approach",
+        "type": "proceedings-article",
+        "volume": null,
+        "year": 2024
+      },
+      "source": "crossref"
+    },
+    "efron1979": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Efron",
+            "given": "B."
+          }
+        ],
+        "container": "The Annals of Statistics",
+        "doi": "10.1214/aos/1176344552",
+        "issue": "1",
+        "pages": "1-26",
+        "publisher": "Institute of Mathematical Statistics",
+        "source_url": "https://api.crossref.org/works/10.1214/aos/1176344552",
+        "status": 200,
+        "title": "Bootstrap Methods: Another Look at the Jackknife",
+        "type": "journal-article",
+        "volume": "7",
+        "year": 1979
+      },
+      "source": "crossref"
+    },
+    "fisler2005margrave": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Fisler",
+            "given": "Kathi"
+          },
+          {
+            "family": "Krishnamurthi",
+            "given": "Shriram"
+          },
+          {
+            "family": "Meyerovich",
+            "given": "Leo A."
+          },
+          {
+            "family": "Tschantz",
+            "given": "Michael Carl"
+          }
+        ],
+        "container": "Proceedings of the 27th international conference on Software engineering  - ICSE '05",
+        "doi": "10.1145/1062455.1062502",
+        "issue": null,
+        "pages": "196",
+        "publisher": "ACM Press",
+        "source_url": "https://api.crossref.org/works/10.1145/1062455.1062502",
+        "status": 200,
+        "title": "Verification and change-impact analysis of access-control policies",
+        "type": "proceedings-article",
+        "volume": null,
+        "year": 2005
+      },
+      "source": "crossref"
+    },
+    "gatekeeperlibrary": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [],
+        "page_contains": "Gatekeeper",
+        "source_url": "https://github.com/open-policy-agent/gatekeeper-library",
+        "status": 200,
+        "title": "Gatekeeper Policy Library",
+        "year": 2026
+      },
+      "source": "web"
+    },
+    "gouda2007structured": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Gouda",
+            "given": "Mohamed G."
+          },
+          {
+            "family": "Liu",
+            "given": "Alex X."
+          }
+        ],
+        "container": "Computer Networks",
+        "doi": "10.1016/j.comnet.2006.06.015",
+        "issue": "4",
+        "pages": "1106-1120",
+        "publisher": "Elsevier BV",
+        "source_url": "https://api.crossref.org/works/10.1016/j.comnet.2006.06.015",
+        "status": 200,
+        "title": "Structured firewall design",
+        "type": "journal-article",
+        "volume": "51",
+        "year": 2007
+      },
+      "source": "crossref"
+    },
+    "holm1979": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Holm",
+            "given": "Sture"
+          }
+        ],
+        "container": "Scandinavian Journal of Statistics",
+        "issue": null,
+        "pages": "65-70",
+        "source_url": "https://openalex.org/W2121044470",
+        "status": 200,
+        "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+        "type": "journal-article",
+        "volume": "6",
+        "year": 1979
+      },
+      "source": "openalex"
+    },
+    "hu2014abac": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Hu",
+            "given": "Vincent C."
+          },
+          {
+            "family": "Ferraiolo",
+            "given": "David"
+          },
+          {
+            "family": "Kuhn",
+            "given": "Rick"
+          },
+          {
+            "family": "Schnitzer",
+            "given": "Adam"
+          },
+          {
+            "family": "Sandlin",
+            "given": "Kenneth"
+          },
+          {
+            "family": "Miller",
+            "given": "Robert"
+          },
+          {
+            "family": "Scarfone",
+            "given": "Karen"
+          }
+        ],
+        "container": "",
+        "doi": "10.6028/nist.sp.800-162",
+        "issue": null,
+        "pages": null,
+        "publisher": "National Institute of Standards and Technology",
+        "source_url": "https://api.crossref.org/works/10.6028/NIST.SP.800-162",
+        "status": 200,
+        "title": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+        "type": "report",
+        "volume": null,
+        "year": 2014
+      },
+      "source": "crossref"
+    },
+    "hughes2008sat": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Hughes",
+            "given": "Graham"
+          },
+          {
+            "family": "Bultan",
+            "given": "Tevfik"
+          }
+        ],
+        "container": "International Journal on Software Tools for Technology Transfer",
+        "doi": "10.1007/s10009-008-0087-9",
+        "issue": "6",
+        "pages": "503-520",
+        "publisher": "Springer Science and Business Media LLC",
+        "source_url": "https://api.crossref.org/works/10.1007/s10009-008-0087-9",
+        "status": 200,
+        "title": "Automated verification of access control policies using a SAT solver",
+        "type": "journal-article",
+        "volume": "10",
+        "year": 2008
+      },
+      "source": "crossref"
+    },
+    "jayaraman2019rcdc": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Jayaraman",
+            "given": "Karthick"
+          },
+          {
+            "family": "Bjørner",
+            "given": "Nikolaj"
+          },
+          {
+            "family": "Padhye",
+            "given": "Jitu"
+          },
+          {
+            "family": "Agrawal",
+            "given": "Amar"
+          },
+          {
+            "family": "Bhargava",
+            "given": "Ashish"
+          },
+          {
+            "family": "Bissonnette",
+            "given": "Paul-Andre C"
+          },
+          {
+            "family": "Foster",
+            "given": "Shane"
+          },
+          {
+            "family": "Helwer",
+            "given": "Andrew"
+          },
+          {
+            "family": "Kasten",
+            "given": "Mark"
+          },
+          {
+            "family": "Lee",
+            "given": "Ivan"
+          },
+          {
+            "family": "Namdhari",
+            "given": "Anup"
+          },
+          {
+            "family": "Niaz",
+            "given": "Haseeb"
+          },
+          {
+            "family": "Parkhi",
+            "given": "Aniruddha"
+          },
+          {
+            "family": "Pinnamraju",
+            "given": "Hanukumar"
+          },
+          {
+            "family": "Power",
+            "given": "Adrian"
+          },
+          {
+            "family": "Raje",
+            "given": "Neha Milind"
+          },
+          {
+            "family": "Sharma",
+            "given": "Parag"
+          }
+        ],
+        "container": "Proceedings of the ACM Special Interest Group on Data Communication",
+        "doi": "10.1145/3341302.3342094",
+        "issue": null,
+        "pages": "200-213",
+        "publisher": "ACM",
+        "source_url": "https://api.crossref.org/works/10.1145/3341302.3342094",
+        "status": 200,
+        "title": "Validating datacenters at scale",
+        "type": "proceedings-article",
+        "volume": null,
+        "year": 2019
+      },
+      "source": "crossref"
+    },
+    "kazemian2013hsa": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [],
+        "page_contains": "Header Space Analysis",
+        "source_url": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/kazemian",
+        "status": 200,
+        "title": "Header Space Analysis: Static Checking for Networks",
+        "year": 2013
+      },
+      "source": "web"
+    },
+    "liu2008diverse": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Liu",
+            "given": "Alex X."
+          },
+          {
+            "family": "Gouda",
+            "given": "Mohamed G."
+          }
+        ],
+        "container": "IEEE Transactions on Parallel and Distributed Systems",
+        "doi": "10.1109/tpds.2007.70802",
+        "issue": "9",
+        "pages": "1237-1251",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "source_url": "https://api.crossref.org/works/10.1109/TPDS.2007.70802",
+        "status": 200,
+        "title": "Diverse Firewall Design",
+        "type": "journal-article",
+        "volume": "19",
+        "year": 2008
+      },
+      "source": "crossref"
+    },
+    "martin2007mutation": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Martin",
+            "given": "Evan"
+          },
+          {
+            "family": "Xie",
+            "given": "Tao"
+          }
+        ],
+        "container": "Proceedings of the 16th international conference on World Wide Web",
+        "doi": "10.1145/1242572.1242663",
+        "issue": null,
+        "pages": "667-676",
+        "publisher": "ACM",
+        "source_url": "https://api.crossref.org/works/10.1145/1242572.1242663",
+        "status": 200,
+        "title": "A fault model and mutation testing of access control policies",
+        "type": "proceedings-article",
+        "volume": null,
+        "year": 2007
+      },
+      "source": "crossref"
+    },
+    "mcnemar1947": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "McNemar",
+            "given": "Quinn"
+          }
+        ],
+        "container": "Psychometrika",
+        "doi": "10.1007/bf02295996",
+        "issue": "2",
+        "pages": "153-157",
+        "publisher": "Cambridge University Press (CUP)",
+        "source_url": "https://api.crossref.org/works/10.1007/BF02295996",
+        "status": 200,
+        "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+        "type": "journal-article",
+        "volume": "12",
+        "year": 1947
+      },
+      "source": "crossref"
+    },
+    "opa2026rego": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [],
+        "page_contains": "Rego",
+        "source_url": "https://www.openpolicyagent.org/docs/policy-language",
+        "status": 200,
+        "title": "Policy Language (Rego)",
+        "year": 2026
+      },
+      "source": "web"
+    },
+    "tschantz2006reasonability": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Tschantz",
+            "given": "Michael Carl"
+          },
+          {
+            "family": "Krishnamurthi",
+            "given": "Shriram"
+          }
+        ],
+        "container": "Proceedings of the eleventh ACM symposium on Access control models and technologies  - SACMAT '06",
+        "doi": "10.1145/1133058.1133081",
+        "issue": null,
+        "pages": "160",
+        "publisher": "ACM Press",
+        "source_url": "https://api.crossref.org/works/10.1145/1133058.1133081",
+        "status": 200,
+        "title": "Towards reasonability properties for access-control policy languages",
+        "type": "proceedings-article",
+        "volume": null,
+        "year": 2006
+      },
+      "source": "crossref"
+    },
+    "turkmen2017smt": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Turkmen",
+            "given": "Fatih"
+          },
+          {
+            "family": "den Hartog",
+            "given": "Jerry"
+          },
+          {
+            "family": "Ranise",
+            "given": "Silvio"
+          },
+          {
+            "family": "Zannone",
+            "given": "Nicola"
+          }
+        ],
+        "container": "Computers & Security",
+        "doi": "10.1016/j.cose.2017.01.009",
+        "issue": null,
+        "pages": "185-203",
+        "publisher": "Elsevier BV",
+        "source_url": "https://api.crossref.org/works/10.1016/j.cose.2017.01.009",
+        "status": 200,
+        "title": "Formal analysis of XACML policies using SMT",
+        "type": "journal-article",
+        "volume": "66",
+        "year": 2017
+      },
+      "source": "crossref"
+    },
+    "wilson1927": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Wilson",
+            "given": "Edwin B."
+          }
+        ],
+        "container": "Journal of the American Statistical Association",
+        "doi": "10.1080/01621459.1927.10502953",
+        "issue": "158",
+        "pages": "209-212",
+        "publisher": "Informa UK Limited",
+        "source_url": "https://api.crossref.org/works/10.1080/01621459.1927.10502953",
+        "status": 200,
+        "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+        "type": "journal-article",
+        "volume": "22",
+        "year": 1927
+      },
+      "source": "crossref"
+    },
+    "xu2015mining": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [
+          {
+            "family": "Xu",
+            "given": "Zhongyuan"
+          },
+          {
+            "family": "Stoller",
+            "given": "Scott D."
+          }
+        ],
+        "container": "IEEE Transactions on Dependable and Secure Computing",
+        "doi": "10.1109/tdsc.2014.2369048",
+        "issue": "5",
+        "pages": "533-545",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "source_url": "https://api.crossref.org/works/10.1109/TDSC.2014.2369048",
+        "status": 200,
+        "title": "Mining Attribute-Based Access Control Policies",
+        "type": "journal-article",
+        "volume": "12",
+        "year": 2015
+      },
+      "source": "crossref"
+    }
+  }
+}

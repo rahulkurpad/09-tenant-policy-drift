@@ -1,0 +1,2716 @@
+{
+ "bound": 2,
+ "bundles": [
+  {
+   "bundle": "src/general/allowedrepos",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin strings.any_prefix_match",
+     "entry": "k8sallowedrepos.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin strings.any_prefix_match",
+     "entry": "k8sallowedrepos.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/allowedrepos/samples/repo-must-be-openpolicyagent/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/allowedreposv2",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8sallowedreposv2.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 2815,
+     "attributes": 15,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "builtin on literals",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "sprintf output",
+      "startswith/endswith with a literal"
+     ],
+     "domain_points": 2176782336,
+     "entry": "k8sallowedreposv2.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/allowedreposv2/samples/repo-must-be-openpolicyagent/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/automount-serviceaccount-token",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "allowed": 4017,
+     "attributes": 20,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "negation",
+      "negation with hoisted call arguments",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 3869835264,
+     "entry": "k8sautomountserviceaccounttoken.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 4096,
+     "supported": true
+    },
+    {
+     "allowed": 4025,
+     "attributes": 20,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "negation",
+      "negation with hoisted call arguments",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 3869835264,
+     "entry": "k8sautomountserviceaccounttoken.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/automount-serviceaccount-token/samples/automount-serviceaccount-token/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "allowed": 3960,
+     "attributes": 14,
+     "bounded": true,
+     "constructs": [
+      "array iteration"
+     ],
+     "domain_points": 12582912,
+     "entry": "k8sblockendpointeditdefaultrole.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 4096,
+     "supported": true
+    },
+    {
+     "allowed": 3972,
+     "attributes": 14,
+     "bounded": true,
+     "constructs": [
+      "array iteration"
+     ],
+     "domain_points": 12582912,
+     "entry": "k8sblockendpointeditdefaultrole.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/block-endpoint-edit-default-role/samples/block-endpoint-edit-default-role/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/block-loadbalancer-services",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "allowed": 8,
+     "attributes": 2,
+     "bounded": false,
+     "constructs": [],
+     "domain_points": 9,
+     "entry": "k8sblockloadbalancer.violation",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 9,
+     "supported": true
+    },
+    {
+     "allowed": 8,
+     "attributes": 2,
+     "bounded": false,
+     "constructs": [],
+     "domain_points": 9,
+     "entry": "k8sblockloadbalancer.violation",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 9,
+     "supported": true
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/block-loadbalancer-services/samples/block-load-balancer/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/block-nodeport-services",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "allowed": 8,
+     "attributes": 2,
+     "bounded": false,
+     "constructs": [],
+     "domain_points": 9,
+     "entry": "k8sblocknodeport.violation",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 9,
+     "supported": true
+    },
+    {
+     "allowed": 8,
+     "attributes": 2,
+     "bounded": false,
+     "constructs": [],
+     "domain_points": 9,
+     "entry": "k8sblocknodeport.violation",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 9,
+     "supported": true
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/block-nodeport-services/samples/block-node-port/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/block-wildcard-ingress",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin contains",
+     "entry": "K8sBlockWildcardIngress.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin contains",
+     "entry": "K8sBlockWildcardIngress.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/block-wildcard-ingress/samples/block-wildcard-ingress/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/containerlimits",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerlimits.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerlimits.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/containerlimits/samples/container-ignore-cpu-limits/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/containerrequests",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerrequests.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerrequests.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/containerrequests/samples/container-must-have-requests/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/containerresourceratios",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerratios.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerratios.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/containerresourceratios/samples/container-must-meet-memory-and-cpu-ratio/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/containerresources",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "ref segment",
+     "entry": "k8srequiredresources.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "ref segment",
+     "entry": "k8srequiredresources.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/containerresources/samples/container-must-have-cpu-requests-memory-limits-and-requests/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/disallowanonymous",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "ref on a non-variable",
+     "entry": "k8sdisallowanonymous.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "ref on a non-variable",
+     "entry": "k8sdisallowanonymous.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/disallowanonymous/samples/no-anonymous-bindings/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/disallowedrepos",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin startswith",
+     "entry": "k8sdisallowedrepos.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3298,
+     "attributes": 15,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "fixed parameters",
+      "iteration over a literal",
+      "sprintf output",
+      "startswith/endswith with a literal"
+     ],
+     "domain_points": 64000000,
+     "entry": "k8sdisallowedrepos.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/disallowedrepos/samples/repo-must-not-be-k8s-gcr-io/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/disallowedtags",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8sdisallowedtags.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8sdisallowedtags.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/disallowedtags/samples/container-image-must-not-have-latest-tag/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/disallowinteractive",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8sdisallowinteractivetty.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3014,
+     "attributes": 27,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "object.get",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 139314069504,
+     "entry": "k8sdisallowinteractivetty.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/disallowinteractive/samples/no-interactive-containers/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/ephemeralstoragelimit",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerephemeralstoragelimit.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "ref segment",
+     "entry": "k8scontainerephemeralstoragelimit.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/general/ephemeralstoragelimit/samples/container-must-have-ephemeral-storage-limit/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/externalip",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "comprehension",
+     "entry": "k8sexternalips.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8sexternalips.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/externalip/samples/allowed-ip/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/horizontalpodautoscaler",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin gt",
+     "entry": "k8shorizontalpodautoscaler.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin gt",
+     "entry": "k8shorizontalpodautoscaler.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/horizontalpodautoscaler/samples/horizontalpodautoscaler/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/httpsonly",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin regex.match",
+     "entry": "k8shttpsonly.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin regex.match",
+     "entry": "k8shttpsonly.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/httpsonly/samples/ingress-https-only/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/imagedigests",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8simagedigests.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin regex.match",
+     "entry": "k8simagedigests.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/imagedigests/samples/container-image-must-have-digest/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/noupdateserviceaccount",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "noupdateserviceaccount.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "noupdateserviceaccount.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/noupdateserviceaccount/samples/noupdateserviceaccount/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/poddisruptionbudget",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin gt",
+     "entry": "k8spoddisruptionbudget.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin gt",
+     "entry": "k8spoddisruptionbudget.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/poddisruptionbudget/samples/poddisruptionbudget/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/replicalimits",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin gt",
+     "entry": "k8sreplicalimits.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin gt",
+     "entry": "k8sreplicalimits.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/replicalimits/samples/replicalimits/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/requiredannotations",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "comprehension",
+     "entry": "k8srequiredannotations.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8srequiredannotations.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/requiredannotations/samples/all-must-have-certain-set-of-annotations/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/requiredlabels",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "comprehension",
+     "entry": "k8srequiredlabels.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8srequiredlabels.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/requiredlabels/samples/all-must-have-owner/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/requiredprobes",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "dynamic key",
+     "entry": "k8srequiredprobes.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8srequiredprobes.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/general/requiredprobes/samples/must-have-probes/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/storageclass",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "data reference",
+     "entry": "k8sstorageclass.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "data reference",
+     "entry": "k8sstorageclass.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/storageclass/samples/storageclass/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/uniqueingresshost",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin regex.match",
+     "entry": "k8suniqueingresshost.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin regex.match",
+     "entry": "k8suniqueingresshost.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/uniqueingresshost/samples/unique-ingress-host/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/uniqueserviceselector",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "comprehension",
+     "entry": "k8suniqueserviceselector.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8suniqueserviceselector.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/uniqueserviceselector/samples/unique-service-selector/constraint.yaml"
+  },
+  {
+   "bundle": "src/general/verifydeprecatedapi",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "verifydeprecatedapi.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "verifydeprecatedapi.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 1,
+   "sample_constraint": "library/general/verifydeprecatedapi/samples/verify-1.16/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspallowprivilegeescalationcontainer.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3348,
+     "attributes": 29,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "builtin on literals",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "object.get",
+      "set-rule iteration",
+      "sprintf output",
+      "startswith/endswith with a literal"
+     ],
+     "domain_points": 204073344000000,
+     "entry": "k8spspallowprivilegeescalationcontainer.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/allow-privilege-escalation/samples/psp-allow-privilege-escalation-container/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/apparmor",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspapparmor.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "k8spspapparmor.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/apparmor/samples/psp-apparmor/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/capabilities",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "capabilities.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "capabilities.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/capabilities/samples/psp-capabilities-baseline/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/flexvolume-drivers",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "allowed": 3994,
+     "attributes": 11,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "negation",
+      "negation with hoisted call arguments",
+      "relational comparison",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 1080000,
+     "entry": "k8spspflexvolumes.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 4096,
+     "supported": true
+    },
+    {
+     "allowed": 4010,
+     "attributes": 8,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 6912,
+     "entry": "k8spspflexvolumes.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/flexvolume-drivers/samples/psp-flexvolume-drivers/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/forbidden-sysctls",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspforbiddensysctls.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "call of a non-function rule",
+     "entry": "k8spspforbiddensysctls.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/forbidden-sysctls/samples/psp-forbidden-sysctls/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/fsgroup",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin gt",
+     "entry": "k8spspfsgroup.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin gt",
+     "entry": "k8spspfsgroup.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/fsgroup/samples/psp-fsgroup/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "k8spsphostfilesystem.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "k8spsphostfilesystem.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/host-filesystem/samples/no-host-paths/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "allowed": 206,
+     "attributes": 6,
+     "bounded": false,
+     "constructs": [
+      "negation",
+      "negation with hoisted call arguments",
+      "sprintf output"
+     ],
+     "domain_points": 216,
+     "entry": "k8spsphostnamespace.violation",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 216,
+     "supported": true
+    },
+    {
+     "allowed": 206,
+     "attributes": 6,
+     "bounded": false,
+     "constructs": [
+      "negation",
+      "negation with hoisted call arguments",
+      "sprintf output"
+     ],
+     "domain_points": 216,
+     "entry": "k8spsphostnamespace.violation",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 216,
+     "supported": true
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/host-namespaces/samples/psp-host-namespace/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spsphostnetworkingports.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "builtin lt",
+     "entry": "k8spsphostnetworkingports.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/host-network-ports/samples/block_host_network/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/host-probes-lifecycle",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spsphostprobeslifecycle.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "k8spsphostprobeslifecycle.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/host-probes-lifecycle/samples/psp-host-probes-lifecycle/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/host-process",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spsphostprocess.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3480,
+     "attributes": 19,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "object.get",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 107495424,
+     "entry": "k8spsphostprocess.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/host-process/samples/psp-host-process/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspprivileged.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3883,
+     "attributes": 29,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "builtin on literals",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "object.get",
+      "set-rule iteration",
+      "sprintf output",
+      "startswith/endswith with a literal"
+     ],
+     "domain_points": 17915904000000,
+     "entry": "k8spspprivileged.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/privileged-containers/samples/psp-privileged-container/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/proc-mount",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspprocmount.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "k8spspprocmount.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/proc-mount/samples/psp-proc-mount/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspreadonlyrootfilesystem.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3571,
+     "attributes": 29,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "builtin on literals",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "object.get",
+      "set-rule iteration",
+      "sprintf output",
+      "startswith/endswith with a literal"
+     ],
+     "domain_points": 53496602689536,
+     "entry": "k8spspreadonlyrootfilesystem.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/read-only-root-filesystem/samples/full_wildcard/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/seccomp",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "multi-segment rule head",
+     "entry": "*",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "multi-segment rule head",
+     "entry": "*",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/seccomp/samples/psp-seccomp/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/seccompv2",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "multi-segment rule head",
+     "entry": "*",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "multi-segment rule head",
+     "entry": "*",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/seccompv2/samples/psp-seccomp-baseline/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/selinux",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspselinux.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "allowed": 3952,
+     "attributes": 54,
+     "bounded": true,
+     "constructs": [
+      "array iteration",
+      "fixed parameters",
+      "iteration over a literal",
+      "negation",
+      "negation with hoisted call arguments",
+      "object.get",
+      "set-rule iteration",
+      "sprintf output"
+     ],
+     "domain_points": 118531171268601505055244288,
+     "entry": "k8spspselinux.violation",
+     "exhaustive": false,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "fixed_parameters",
+     "requests": 4096,
+     "supported": true
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/selinux/samples/psp-selinux-v2/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/users",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "builtin trim_suffix",
+     "entry": "k8spspallowedusers.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "function with several value-producing branches",
+     "entry": "k8spspallowedusers.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 3,
+   "sample_constraint": "library/pod-security-policy/users/samples/psp-pods-allowed-user-ranges/constraint.yaml"
+  },
+  {
+   "bundle": "src/pod-security-policy/volumes",
+   "corpus": "gatekeeper-library",
+   "entries": [
+    {
+     "blocker": "comprehension",
+     "entry": "k8spspvolumetypes.violation",
+     "mode": "symbolic",
+     "supported": false
+    },
+    {
+     "blocker": "comprehension",
+     "entry": "k8spspvolumetypes.violation",
+     "mode": "fixed_parameters",
+     "supported": false
+    }
+   ],
+   "files": 2,
+   "sample_constraint": "library/pod-security-policy/volumes/samples/psp-volume-types/constraint.yaml"
+  },
+  {
+   "bundle": "src/rego/lib_exclude_update",
+   "corpus": "gatekeeper-library",
+   "entries": [],
+   "files": 1,
+   "sample_constraint": null
+  },
+  {
+   "bundle": "src/rego/lib_exempt_container",
+   "corpus": "gatekeeper-library",
+   "entries": [],
+   "files": 1,
+   "sample_constraint": null
+  },
+  {
+   "bundle": "examples/grpc",
+   "corpus": "opa-envoy-plugin",
+   "entries": [
+    {
+     "allowed": 4,
+     "attributes": 2,
+     "bounded": false,
+     "constructs": [],
+     "domain_points": 12,
+     "entry": "envoy.authz.allow",
+     "exhaustive": true,
+     "mismatch_concrete": 0,
+     "mismatch_model": 0,
+     "mode": "symbolic",
+     "requests": 12,
+     "supported": true
+    }
+   ],
+   "files": 1,
+   "sample_constraint": null
+  }
+ ],
+ "construct_frequency": {
+  "call <user function>": {
+   "files": 19,
+   "occurrences": 64
+  },
+  "call and": {
+   "files": 2,
+   "occurrences": 2
+  },
+  "call concat": {
+   "files": 3,
+   "occurrences": 7
+  },
+  "call count": {
+   "files": 19,
+   "occurrences": 63
+  },
+  "call gt": {
+   "files": 1,
+   "occurrences": 1
+  },
+  "call lower": {
+   "files": 1,
+   "occurrences": 4
+  },
+  "call minus": {
+   "files": 13,
+   "occurrences": 34
+  },
+  "call mul": {
+   "files": 4,
+   "occurrences": 17
+  },
+  "call object.get": {
+   "files": 32,
+   "occurrences": 68
+  },
+  "call replace": {
+   "files": 4,
+   "occurrences": 7
+  },
+  "call sort": {
+   "files": 1,
+   "occurrences": 1
+  },
+  "call split": {
+   "files": 2,
+   "occurrences": 2
+  },
+  "call sprintf": {
+   "files": 45,
+   "occurrences": 119
+  },
+  "call substring": {
+   "files": 4,
+   "occurrences": 20
+  },
+  "call to_number": {
+   "files": 4,
+   "occurrences": 17
+  },
+  "call trim": {
+   "files": 1,
+   "occurrences": 1
+  },
+  "call trim_suffix": {
+   "files": 24,
+   "occurrences": 25
+  },
+  "comprehension": {
+   "files": 13,
+   "occurrences": 32
+  },
+  "data reference": {
+   "files": 5,
+   "occurrences": 8
+  },
+  "expr !=": {
+   "files": 12,
+   "occurrences": 22
+  },
+  "expr :=": {
+   "files": 71,
+   "occurrences": 619
+  },
+  "expr <user function>": {
+   "files": 64,
+   "occurrences": 265
+  },
+  "expr =": {
+   "files": 9,
+   "occurrences": 21
+  },
+  "expr ==": {
+   "files": 81,
+   "occurrences": 178
+  },
+  "expr bare boolean": {
+   "files": 11,
+   "occurrences": 70
+  },
+  "expr bare ref": {
+   "files": 26,
+   "occurrences": 71
+  },
+  "expr bare var": {
+   "files": 3,
+   "occurrences": 10
+  },
+  "expr contains": {
+   "files": 3,
+   "occurrences": 3
+  },
+  "expr endswith": {
+   "files": 27,
+   "occurrences": 55
+  },
+  "expr gt": {
+   "files": 16,
+   "occurrences": 36
+  },
+  "expr gte": {
+   "files": 3,
+   "occurrences": 4
+  },
+  "expr is_array": {
+   "files": 1,
+   "occurrences": 2
+  },
+  "expr is_number": {
+   "files": 4,
+   "occurrences": 18
+  },
+  "expr is_string": {
+   "files": 4,
+   "occurrences": 24
+  },
+  "expr lt": {
+   "files": 2,
+   "occurrences": 2
+  },
+  "expr lte": {
+   "files": 4,
+   "occurrences": 4
+  },
+  "expr object.get": {
+   "files": 1,
+   "occurrences": 1
+  },
+  "expr regex.match": {
+   "files": 9,
+   "occurrences": 17
+  },
+  "expr startswith": {
+   "files": 26,
+   "occurrences": 31
+  },
+  "expr strings.any_prefix_match": {
+   "files": 1,
+   "occurrences": 3
+  },
+  "expr strings.any_suffix_match": {
+   "files": 1,
+   "occurrences": 1
+  },
+  "iteration or variable index": {
+   "files": 66,
+   "occurrences": 257
+  },
+  "not": {
+   "files": 65,
+   "occurrences": 273
+  },
+  "rule: complete": {
+   "files": 8,
+   "occurrences": 27
+  },
+  "rule: default": {
+   "files": 1,
+   "occurrences": 1
+  },
+  "rule: else": {
+   "files": 2,
+   "occurrences": 5
+  },
+  "rule: function": {
+   "files": 80,
+   "occurrences": 365
+  },
+  "rule: partial set": {
+   "files": 49,
+   "occurrences": 171
+  }
+ },
+ "corpora": [
+  {
+   "commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "name": "gatekeeper-library"
+  },
+  {
+   "commit": "ec36386b957726aa25fa66e16e1a6e63704c7213",
+   "name": "opa-envoy-plugin"
+  }
+ ],
+ "files": [
+  {
+   "blockers_fixed_parameters": [
+    "builtin strings.any_prefix_match"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin strings.any_prefix_match"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/allowedrepos/src.rego",
+   "sha256": "1ac9d51e622f2e31",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/allowedreposv2/src.rego",
+   "sha256": "f3d4529e510a019f",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/automount-serviceaccount-token/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "bounded"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/automount-serviceaccount-token/src.rego",
+   "sha256": "e141aa4be9233b95",
+   "tier": "bounded"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/block-endpoint-edit-default-role/src.rego",
+   "sha256": "57fadff3882b9730",
+   "tier": "bounded"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/block-loadbalancer-services/src.rego",
+   "sha256": "74bcec08f13879cb",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/block-nodeport-services/src.rego",
+   "sha256": "8527bc613fb85363",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin contains"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin contains"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/block-wildcard-ingress/src.rego",
+   "sha256": "7c26d75ab1331fdb",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerlimits/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "builtin trim_suffix",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerlimits/src.rego",
+   "sha256": "4c02b8b689d7fc6e",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerrequests/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "builtin trim_suffix",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerrequests/src.rego",
+   "sha256": "5cbd020a94df5f8b",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerresourceratios/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "builtin trim_suffix",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerresourceratios/src.rego",
+   "sha256": "80c0a2428a33a9ff",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerresources/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension",
+    "ref segment"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "ref segment"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/containerresources/src.rego",
+   "sha256": "baf09724e0cb7869",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "ref on a non-variable"
+   ],
+   "blockers_symbolic_parameters": [
+    "ref on a non-variable"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/disallowanonymous/src.rego",
+   "sha256": "406b5b5106eaab61",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin startswith"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/disallowedrepos/src.rego",
+   "sha256": "2dd42580e7af14ce",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/disallowedtags/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/disallowedtags/src.rego",
+   "sha256": "e631d2aaaa2f6797",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/disallowinteractive/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "dynamic key"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/disallowinteractive/src.rego",
+   "sha256": "19069bdd8b853da8",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/ephemeralstoragelimit/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/ephemeralstoragelimit/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin is_number",
+    "builtin is_string",
+    "builtin trim_suffix",
+    "dynamic key",
+    "function argument pattern",
+    "ref segment"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/ephemeralstoragelimit/src.rego",
+   "sha256": "bd3ea002793d3452",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension"
+   ],
+   "blockers_symbolic_parameters": [
+    "comprehension"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/externalip/src.rego",
+   "sha256": "d9acf8a10f81c8fb",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin gt",
+    "builtin gte",
+    "builtin lte"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin gt",
+    "builtin gte",
+    "builtin lte"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/horizontalpodautoscaler/src.rego",
+   "sha256": "34df4633ff21f362",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin gt",
+    "builtin regex.match"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin gt",
+    "builtin regex.match"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/httpsonly/src.rego",
+   "sha256": "94090d0607945bf5",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/imagedigests/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin regex.match"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/imagedigests/src.rego",
+   "sha256": "4b04fc5ba4d335c3",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comparison of object.get results",
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "comparison of object.get results",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/noupdateserviceaccount/src.rego",
+   "sha256": "5448fe82ca4fb134",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin gt"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin gt"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/poddisruptionbudget/src.rego",
+   "sha256": "7ec47095f8c2b410",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin gt",
+    "builtin lte",
+    "non-boolean rule value"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin gt",
+    "builtin lte",
+    "non-boolean rule value"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/replicalimits/src.rego",
+   "sha256": "61d25c795a153540",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension"
+   ],
+   "blockers_symbolic_parameters": [
+    "comprehension"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/requiredannotations/src.rego",
+   "sha256": "111f22fa1c93132b",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension",
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "comprehension",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/requiredlabels/src.rego",
+   "sha256": "208d2f1d44ce05be",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/requiredprobes/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension",
+    "dynamic key",
+    "non-boolean rule value"
+   ],
+   "blockers_symbolic_parameters": [
+    "comprehension",
+    "dynamic key",
+    "non-boolean rule value"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/requiredprobes/src.rego",
+   "sha256": "8ace63ab415e82de",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin concat",
+    "data reference",
+    "dynamic key",
+    "else"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin concat",
+    "data reference",
+    "dynamic key",
+    "else"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/storageclass/src.rego",
+   "sha256": "95b5f80e374c8952",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin regex.match"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin regex.match"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/uniqueingresshost/src.rego",
+   "sha256": "5c4077dc9e70bc7a",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension",
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "comprehension",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/uniqueserviceselector/src.rego",
+   "sha256": "3e8eff971f17916a",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/general/verifydeprecatedapi/src.rego",
+   "sha256": "94fb540e1ef18676",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/allow-privilege-escalation/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/allow-privilege-escalation/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "dynamic key"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/allow-privilege-escalation/src.rego",
+   "sha256": "94d1b5687106ca4f",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/apparmor/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/apparmor/src.rego",
+   "sha256": "576ba065a7cee020",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/capabilities/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/capabilities/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension",
+    "dynamic key"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "comprehension",
+    "dynamic key"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/capabilities/src.rego",
+   "sha256": "68f206a4b2dfafd8",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/flexvolume-drivers/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "bounded"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/flexvolume-drivers/src.rego",
+   "sha256": "437a566b82911ec3",
+   "tier": "bounded"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/forbidden-sysctls/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "call of a non-function rule",
+    "non-boolean rule value"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "non-boolean rule value"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/forbidden-sysctls/src.rego",
+   "sha256": "f3918c94e2fbd862",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/fsgroup/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin gt",
+    "builtin lte",
+    "dynamic key"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin gt",
+    "builtin lte",
+    "dynamic key"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/fsgroup/src.rego",
+   "sha256": "64f4f1e5250433b1",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-filesystem/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin lt",
+    "builtin lte",
+    "builtin split",
+    "dynamic key",
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin lt",
+    "builtin lte",
+    "builtin split",
+    "dynamic key",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-filesystem/src.rego",
+   "sha256": "7341a362eba34edc",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-namespaces/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-namespaces/src.rego",
+   "sha256": "260c563249d777f7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-network-ports/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-network-ports/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin lt"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-network-ports/src.rego",
+   "sha256": "b33e9f13620080f9",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-probes-lifecycle/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-probes-lifecycle/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-probes-lifecycle/src.rego",
+   "sha256": "1250e2f44b454875",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-process/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-process/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/host-process/src.rego",
+   "sha256": "2c53a79d347d6389",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/privileged-containers/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/privileged-containers/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/privileged-containers/src.rego",
+   "sha256": "4afcb7e7d50fc600",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/proc-mount/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/proc-mount/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin lower",
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin lower",
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/proc-mount/src.rego",
+   "sha256": "64afe19825183967",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/read-only-root-filesystem/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/read-only-root-filesystem/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "dynamic key"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/read-only-root-filesystem/src.rego",
+   "sha256": "6cc6eab4502c0b38",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "multi-segment rule head"
+   ],
+   "blockers_symbolic_parameters": [
+    "multi-segment rule head"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/seccomp/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "multi-segment rule head"
+   ],
+   "blockers_symbolic_parameters": [
+    "multi-segment rule head"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/seccomp/src.rego",
+   "sha256": "39afcb2c34d79f3f",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "multi-segment rule head"
+   ],
+   "blockers_symbolic_parameters": [
+    "multi-segment rule head"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/seccompv2/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "multi-segment rule head"
+   ],
+   "blockers_symbolic_parameters": [
+    "multi-segment rule head"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/seccompv2/src.rego",
+   "sha256": "0a73dba7dcc16fb3",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/selinux/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/selinux/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "dynamic key"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/selinux/src.rego",
+   "sha256": "b8635fcd642606a7",
+   "tier": "fixed_parameters"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/users/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "builtin trim_suffix"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/users/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension",
+    "dynamic key",
+    "function argument pattern",
+    "function with several value-producing branches"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix",
+    "comprehension",
+    "dynamic key",
+    "function argument pattern",
+    "function with several value-producing branches"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/users/src.rego",
+   "sha256": "55e64d7b5b518c57",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/volumes/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "comprehension"
+   ],
+   "blockers_symbolic_parameters": [
+    "comprehension"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/pod-security-policy/volumes/src.rego",
+   "sha256": "a420865c8596ce91",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/rego/lib_exclude_update/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "blockers_fixed_parameters": [
+    "no sample constraint"
+   ],
+   "blockers_symbolic_parameters": [
+    "builtin trim_suffix"
+   ],
+   "corpus": "gatekeeper-library",
+   "dialect": "v0",
+   "file": "src/rego/lib_exempt_container/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "blockers_fixed_parameters": [],
+   "blockers_symbolic_parameters": [],
+   "corpus": "opa-envoy-plugin",
+   "dialect": "v1",
+   "file": "examples/grpc/policy.rego",
+   "sha256": "038327a61bbfe2aa",
+   "tier": "exact"
+  }
+ ],
+ "license_note": "Apache-2.0 public repositories; files are read in place and not redistributed.",
+ "opa_version": "Version: 1.0.0",
+ "summary": {
+  "bundles": 52,
+  "bundles_supported_any": 15,
+  "bundles_supported_symbolic": 7,
+  "distinct_files": 52,
+  "entries_with_entry_rule": 50,
+  "files": 92,
+  "opa_mismatch_concrete": 0,
+  "opa_mismatch_model": 0,
+  "opa_requests": 57824,
+  "remaining_blockers_by_file": {
+   "builtin concat": 1,
+   "builtin contains": 1,
+   "builtin gt": 5,
+   "builtin gte": 1,
+   "builtin is_number": 4,
+   "builtin is_string": 4,
+   "builtin lower": 1,
+   "builtin lt": 2,
+   "builtin lte": 4,
+   "builtin regex.match": 3,
+   "builtin split": 1,
+   "builtin strings.any_prefix_match": 1,
+   "builtin trim_suffix": 16,
+   "call of a non-function rule": 1,
+   "comparison of object.get results": 1,
+   "comprehension": 10,
+   "data reference": 1,
+   "dynamic key": 10,
+   "else": 1,
+   "function argument pattern": 5,
+   "function with several value-producing branches": 9,
+   "multi-segment rule head": 4,
+   "no sample constraint": 1,
+   "non-boolean rule value": 3,
+   "ref on a non-variable": 1,
+   "ref segment": 5
+  },
+  "tiers": {
+   "bounded": 5,
+   "exact": 22,
+   "fixed_parameters": 11,
+   "unsupported": 54
+  },
+  "tiers_distinct": {
+   "bounded": 4,
+   "exact": 4,
+   "fixed_parameters": 8,
+   "unsupported": 36
+  }
+ }
+}

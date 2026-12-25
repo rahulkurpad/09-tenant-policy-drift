@@ -1,0 +1,22 @@
+{
+ "dangerous_label_diff": 0,
+ "flag_diff": {
+  "flag_canonical": 0,
+  "flag_exhaustive": 0,
+  "flag_graph": 0,
+  "flag_lint": 0,
+  "flag_sample_10k": 0,
+  "flag_sample_1k": 0,
+  "flag_text": 0,
+  "flag_text_nc": 0
+ },
+ "old_label_of_latent": {
+  "benign": 152,
+  "equivalent": 726
+ },
+ "relabelled_to_latent": 878,
+ "rows_common": 4296,
+ "rows_new": 4296,
+ "rows_old": 4296,
+ "volume_diff": 0
+}
