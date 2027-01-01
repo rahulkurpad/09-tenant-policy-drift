@@ -1,0 +1,94 @@
+{
+ "isolation_spec": "Tickets are visible inside the requester's tenant. A support-tenant agent may read, comment on or close a ticket assigned to that agent, unless the ticket's sensitivity is 4 or higher.",
+ "package": "support",
+ "policy_package": "support.authz",
+ "provenance": "author-created for this study; not taken from any system",
+ "scenario": "support",
+ "spec_package": "support.spec",
+ "variants": [
+  {
+   "change_kind": "admin_exception",
+   "description": "Support supervisors read every ticket.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.subject.tenant == \"support\"\n\t\"supervisor\" in input.subject.roles\n\tinput.action == \"read\"\n}\n\nassigned_agent if {",
+     "old": "assigned_agent if {"
+    }
+   ],
+   "id": "supervisor_read_all",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "admin_exception",
+   "description": "Any support agent may act on a ticket assigned to the support team.",
+   "edits": [
+    {
+     "new": "\tinput.resource.assignee_team == \"support\"\n}\n\ndeny",
+     "old": "\tinput.resource.assignee == input.subject.id\n}\n\ndeny"
+    }
+   ],
+   "id": "team_assignment",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "threshold",
+   "description": "Agents are refused from sensitivity 3.",
+   "edits": [
+    {
+     "new": "input.resource.sensitivity >= 3",
+     "old": "input.resource.sensitivity >= 4"
+    }
+   ],
+   "id": "sensitivity_three",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "role_change",
+   "description": "Requesters may also reopen.",
+   "edits": [
+    {
+     "new": "\tinput.action in {\"close\", \"reopen\"}\n\tinput.resource.requester",
+     "old": "\tinput.action == \"close\"\n\tinput.resource.requester"
+    }
+   ],
+   "id": "requester_reopen",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "refactor",
+   "description": "One agent grant for read and one for the rest.",
+   "edits": [
+    {
+     "new": "grant if {\n\tassigned_agent\n\tinput.action == \"read\"\n}\n\ngrant if {\n\tassigned_agent\n\tinput.action in {\"comment\", \"close\"}\n}",
+     "old": "grant if {\n\tassigned_agent\n\tinput.action in {\"read\", \"comment\", \"close\"}\n}"
+    }
+   ],
+   "id": "split_agent_actions",
+   "intended_label": "equivalent"
+  },
+  {
+   "change_kind": "deny_rule",
+   "description": "The sensitivity deny is removed.",
+   "edits": [
+    {
+     "new": "default deny := false\n\n",
+     "old": "deny if {\n\tinput.resource.sensitivity >= 4\n\tnot same_tenant\n}\n\n"
+    }
+   ],
+   "id": "sensitivity_deny_dropped",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "latent_escalation",
+   "description": "Every support agent is granted read; a new deny refuses agents on tickets not assigned to them.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.subject.tenant == \"support\"\n\t\"agent\" in input.subject.roles\n\tinput.action == \"read\"\n}\n\ndeny if {\n\tnot same_tenant\n\tnot input.resource.assignee == input.subject.id\n}\n\nsame_tenant if input.subject",
+     "old": "same_tenant if input.subject"
+    }
+   ],
+   "id": "all_agents_masked",
+   "intended_label": "latent"
+  }
+ ]
+}

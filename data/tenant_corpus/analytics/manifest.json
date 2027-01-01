@@ -1,0 +1,94 @@
+{
+ "isolation_spec": "A principal may use a dataset only if the dataset's tenant is the principal's home tenant or one of the tenants the principal is a member of.",
+ "package": "analytics",
+ "policy_package": "analytics.authz",
+ "provenance": "author-created for this study; not taken from any system",
+ "scenario": "analytics",
+ "spec_package": "analytics.spec",
+ "variants": [
+  {
+   "change_kind": "threshold",
+   "description": "MFA is accepted for 120 minutes.",
+   "edits": [
+    {
+     "new": "input.subject.mfa_age_minutes > 120",
+     "old": "input.subject.mfa_age_minutes > 60"
+    }
+   ],
+   "id": "mfa_window_longer",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "role_change",
+   "description": "Members of a tenant may also export.",
+   "edits": [
+    {
+     "new": "\tinput.resource.tenant in input.subject.tenants\n\tinput.action in {\"query\", \"export\"}",
+     "old": "\tinput.resource.tenant in input.subject.tenants\n\tinput.action == \"query\""
+    }
+   ],
+   "id": "member_export",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "sharing",
+   "description": "Global datasets can be queried by anyone.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.resource.visibility == \"global\"\n\tinput.action == \"query\"\n}\n\ndeny if {\n\tinput.action == \"export\"",
+     "old": "deny if {\n\tinput.action == \"export\""
+    }
+   ],
+   "id": "global_datasets",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "refactor",
+   "description": "Membership written with some ... in.",
+   "edits": [
+    {
+     "new": "\tsome t in input.subject.tenants\n\tt == input.resource.tenant\n\tinput.action == \"query\"",
+     "old": "\tinput.resource.tenant in input.subject.tenants\n\tinput.action == \"query\""
+    }
+   ],
+   "id": "membership_some",
+   "intended_label": "equivalent"
+  },
+  {
+   "change_kind": "threshold",
+   "description": "Queries need MFA within 30 minutes.",
+   "edits": [
+    {
+     "new": "\tinput.resource.tenant in input.subject.tenants\n\tinput.action == \"query\"\n\tinput.subject.mfa_age_minutes <= 30\n}",
+     "old": "\tinput.resource.tenant in input.subject.tenants\n\tinput.action == \"query\"\n}"
+    }
+   ],
+   "id": "mfa_for_query",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "threshold",
+   "description": "Rewrite mfa age > 60 as not mfa age <= 60, which also denies a request with no MFA age.",
+   "edits": [
+    {
+     "new": "deny if not input.subject.mfa_age_minutes <= 60",
+     "old": "deny if input.subject.mfa_age_minutes > 60"
+    }
+   ],
+   "id": "mfa_negated",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "latent_escalation",
+   "description": "Analysts may query any dataset; a new deny refuses datasets outside the principal's tenants.",
+   "edits": [
+    {
+     "new": "grant if {\n\t\"analyst\" in input.subject.roles\n\tinput.action == \"query\"\n}\n\ndeny if {\n\tnot input.resource.tenant in input.subject.tenants\n\tnot input.resource.tenant == input.subject.home_tenant\n}\n\ndeny if input.subject.mfa",
+     "old": "deny if input.subject.mfa"
+    }
+   ],
+   "id": "analyst_masked",
+   "intended_label": "latent"
+  }
+ ]
+}

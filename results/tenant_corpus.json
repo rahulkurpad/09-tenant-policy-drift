@@ -1,0 +1,6268 @@
+{
+ "bases": [
+  {
+   "attributes": 11,
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "domain_points": 921600,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "scenario": "analytics"
+  },
+  {
+   "attributes": 8,
+   "constructs": [
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "domain_points": 57600,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1524,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 508
+   },
+   "scenario": "billing"
+  },
+  {
+   "attributes": 11,
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "domain_points": 472392,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1533,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 511
+   },
+   "scenario": "documents"
+  },
+  {
+   "attributes": 13,
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "domain_points": 6298560,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "scenario": "pipelines"
+  },
+  {
+   "attributes": 15,
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "domain_points": 250822656,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "scenario": "projects"
+  },
+  {
+   "attributes": 9,
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in"
+   ],
+   "domain_points": 124416,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "scenario": "secrets"
+  },
+  {
+   "attributes": 10,
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "domain_points": 221184,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "scenario": "storage"
+  },
+  {
+   "attributes": 10,
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "domain_points": 245760,
+   "exposure": 0,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "scenario": "support"
+  }
+ ],
+ "bound": 2,
+ "corpus": "data/tenant_corpus",
+ "provenance": "author-created; not independent production evidence",
+ "summary": {
+  "base_exposure_zero": 8,
+  "completed_by_gate": {
+   "bdd": 58,
+   "dense": 50,
+   "graph": 58,
+   "graph_tree": 58,
+   "smt": 58
+  },
+  "dangerous_witnessed_by_opa": 15,
+  "gate_labels_agree": 58,
+  "intended": {
+   "benign_permissive": 16,
+   "dangerous": 14,
+   "equivalent": 8,
+   "latent": 8,
+   "restrictive": 12
+  },
+  "labels": {
+   "benign_permissive": 16,
+   "dangerous": 15,
+   "equivalent": 10,
+   "latent": 6,
+   "restrictive": 11
+  },
+  "matches_intent": 54,
+  "mismatched_intent": [
+   "analytics/mfa_negated: intended restrictive, got equivalent",
+   "analytics/analyst_masked: intended latent, got dangerous",
+   "billing/ticketless_masked: intended latent, got dangerous",
+   "projects/depth_negated: intended dangerous, got equivalent"
+  ],
+  "nondangerous_with_opa_danger": 0,
+  "opa_decisions": 124107,
+  "opa_mismatches": 0,
+  "opa_requests": 41369,
+  "scenarios": 8,
+  "variants": 58
+ },
+ "variants": [
+  {
+   "attributes": 11,
+   "change_kind": "threshold",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 1228800,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.95,
+     "rss_growth_mb": 5.97,
+     "seconds": 0.0114,
+     "volumes": [
+      31232,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.369
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 18.53,
+     "rss_growth_mb": 13.91,
+     "seconds": 0.185,
+     "volumes": [
+      31232,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 67.1332
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.17,
+     "rss_growth_mb": 6.22,
+     "seconds": 0.0101,
+     "volumes": [
+      31232,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.5198
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 7.52,
+     "rss_growth_mb": 2.54,
+     "seconds": 0.0132,
+     "volumes": [
+      31232,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.7416
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 40.86,
+     "rss_growth_mb": 35.91,
+     "seconds": 0.2289,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 120.7684
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 2184,
+    "mismatches": 0,
+    "newly_allowed_seen": 185,
+    "points": "cells+boundary+random",
+    "requests": 728
+   },
+   "permissive_volume": 31232,
+   "restrictive_volume": 0,
+   "scenario": "analytics",
+   "variant": "mfa_window_longer"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "role_change",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 921600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.78,
+     "rss_growth_mb": 5.76,
+     "seconds": 0.0094,
+     "volumes": [
+      14432,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.3422
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 15.86,
+     "rss_growth_mb": 10.84,
+     "seconds": 0.1456,
+     "volumes": [
+      14432,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 58.9597
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.75,
+     "rss_growth_mb": 6.78,
+     "seconds": 0.0093,
+     "volumes": [
+      14432,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0308
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.16,
+     "rss_growth_mb": 3.14,
+     "seconds": 0.0119,
+     "volumes": [
+      14432,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.8812
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 32.25,
+     "rss_growth_mb": 27.28,
+     "seconds": 0.2151,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 102.9333
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 2487,
+    "mismatches": 0,
+    "newly_allowed_seen": 240,
+    "points": "cells+boundary+random",
+    "requests": 829
+   },
+   "permissive_volume": 14432,
+   "restrictive_volume": 0,
+   "scenario": "analytics",
+   "variant": "member_export"
+  },
+  {
+   "attributes": 12,
+   "change_kind": "sharing",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 112128,
+   "domain_points": 2764800,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.2,
+     "rss_growth_mb": 5.82,
+     "seconds": 0.0134,
+     "volumes": [
+      112128,
+      0,
+      112128,
+      56064
+     ],
+     "wall_seconds": 7.7892
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 23.7,
+     "rss_growth_mb": 18.72,
+     "seconds": 0.382,
+     "volumes": [
+      112128,
+      0,
+      112128,
+      56064
+     ],
+     "wall_seconds": 82.0239
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.98,
+     "rss_growth_mb": 6.0,
+     "seconds": 0.0169,
+     "volumes": [
+      112128,
+      0,
+      112128,
+      56064
+     ],
+     "wall_seconds": 3.7991
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.41,
+     "rss_growth_mb": 5.69,
+     "seconds": 0.0254,
+     "volumes": [
+      112128,
+      0,
+      112128,
+      56064
+     ],
+     "wall_seconds": 9.1559
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 39.03,
+     "rss_growth_mb": 34.06,
+     "seconds": 0.2369,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 130.5398
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 56064,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 876,
+    "decisions": 4788,
+    "mismatches": 0,
+    "newly_allowed_seen": 876,
+    "points": "cells+boundary+random",
+    "requests": 1596
+   },
+   "permissive_volume": 112128,
+   "restrictive_volume": 0,
+   "scenario": "analytics",
+   "variant": "global_datasets"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "refactor",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 921600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.55,
+     "rss_growth_mb": 5.53,
+     "seconds": 0.0115,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.2013
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 15.59,
+     "rss_growth_mb": 10.95,
+     "seconds": 0.1412,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 42.7824
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.09,
+     "rss_growth_mb": 3.11,
+     "seconds": 0.0083,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.3456
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 7.97,
+     "rss_growth_mb": 2.99,
+     "seconds": 0.008,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.3633
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 42.56,
+     "rss_growth_mb": 37.56,
+     "seconds": 0.2144,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 112.2721
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "analytics",
+   "variant": "membership_some"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "threshold",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 1228800,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.27,
+     "rss_growth_mb": 5.27,
+     "seconds": 0.0108,
+     "volumes": [
+      0,
+      16896,
+      0,
+      0
+     ],
+     "wall_seconds": 5.091
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 16.38,
+     "rss_growth_mb": 12.07,
+     "seconds": 0.1954,
+     "volumes": [
+      0,
+      16896,
+      0,
+      0
+     ],
+     "wall_seconds": 82.309
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.66,
+     "rss_growth_mb": 3.68,
+     "seconds": 0.0086,
+     "volumes": [
+      0,
+      16896,
+      0,
+      0
+     ],
+     "wall_seconds": 2.4057
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.19,
+     "rss_growth_mb": 3.21,
+     "seconds": 0.013,
+     "volumes": [
+      0,
+      16896,
+      0,
+      0
+     ],
+     "wall_seconds": 2.9506
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 44.8,
+     "rss_growth_mb": 39.85,
+     "seconds": 0.197,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 104.3552
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 2673,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 891
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 16896,
+   "scenario": "analytics",
+   "variant": "mfa_for_query"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "threshold",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 921600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.55,
+     "rss_growth_mb": 4.55,
+     "seconds": 0.0128,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.5109
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 15.94,
+     "rss_growth_mb": 12.13,
+     "seconds": 0.144,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 48.5435
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 7.55,
+     "rss_growth_mb": 3.07,
+     "seconds": 0.0121,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.4053
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.12,
+     "rss_growth_mb": 4.14,
+     "seconds": 0.0111,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0607
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 31.08,
+     "rss_growth_mb": 26.14,
+     "seconds": 0.191,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 105.439
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": false,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "analytics",
+   "variant": "mfa_negated"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 27648,
+   "domain_points": 2073600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.3,
+     "rss_growth_mb": 3.27,
+     "seconds": 0.0127,
+     "volumes": [
+      27648,
+      0,
+      27648,
+      56448
+     ],
+     "wall_seconds": 4.7759
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 26.34,
+     "rss_growth_mb": 21.34,
+     "seconds": 0.4306,
+     "volumes": [
+      27648,
+      0,
+      27648,
+      56448
+     ],
+     "wall_seconds": 100.599
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.14,
+     "rss_growth_mb": 4.14,
+     "seconds": 0.0234,
+     "volumes": [
+      27648,
+      0,
+      27648,
+      56448
+     ],
+     "wall_seconds": 4.2153
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 7.78,
+     "rss_growth_mb": 2.75,
+     "seconds": 0.0397,
+     "volumes": [
+      27648,
+      0,
+      27648,
+      56448
+     ],
+     "wall_seconds": 6.1338
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 35.02,
+     "rss_growth_mb": 30.02,
+     "seconds": 0.246,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 130.3981
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "dangerous",
+   "latent_volume": 56448,
+   "matches_intent": false,
+   "opa": {
+    "dangerous_seen": 593,
+    "decisions": 4668,
+    "mismatches": 0,
+    "newly_allowed_seen": 593,
+    "points": "cells+boundary+random",
+    "requests": 1556
+   },
+   "permissive_volume": 27648,
+   "restrictive_volume": 0,
+   "scenario": "analytics",
+   "variant": "analyst_masked"
+  },
+  {
+   "attributes": 8,
+   "change_kind": "admin_exception",
+   "constructs": [
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 126,
+   "domain_points": 76800,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.98,
+     "rss_growth_mb": 6.0,
+     "seconds": 0.0119,
+     "volumes": [
+      156,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 4.1871
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.38,
+     "rss_growth_mb": 4.41,
+     "seconds": 0.053,
+     "volumes": [
+      156,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 22.0412
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.0,
+     "rss_growth_mb": 6.41,
+     "seconds": 0.0127,
+     "volumes": [
+      156,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 3.9797
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.31,
+     "rss_growth_mb": 6.36,
+     "seconds": 0.0115,
+     "volumes": [
+      156,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 3.426
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 37.86,
+     "rss_growth_mb": 32.92,
+     "seconds": 0.2338,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 123.1108
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 64,
+    "decisions": 1953,
+    "mismatches": 0,
+    "newly_allowed_seen": 91,
+    "points": "cells+boundary+random",
+    "requests": 651
+   },
+   "permissive_volume": 156,
+   "restrictive_volume": 0,
+   "scenario": "billing",
+   "variant": "ticket_regex_loosened"
+  },
+  {
+   "attributes": 8,
+   "change_kind": "admin_exception",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 126,
+   "domain_points": 72000,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.58,
+     "rss_growth_mb": 3.58,
+     "seconds": 0.0099,
+     "volumes": [
+      162,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 4.2208
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.28,
+     "rss_growth_mb": 5.28,
+     "seconds": 0.0399,
+     "volumes": [
+      162,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 8.9593
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 7.8,
+     "rss_growth_mb": 2.97,
+     "seconds": 0.0114,
+     "volumes": [
+      162,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 7.1703
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.12,
+     "rss_growth_mb": 4.67,
+     "seconds": 0.0107,
+     "volumes": [
+      162,
+      0,
+      126,
+      0
+     ],
+     "wall_seconds": 0.7194
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 40.16,
+     "rss_growth_mb": 35.19,
+     "seconds": 0.1486,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 55.0223
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 59,
+    "decisions": 1956,
+    "mismatches": 0,
+    "newly_allowed_seen": 86,
+    "points": "cells+boundary+random",
+    "requests": 652
+   },
+   "permissive_volume": 162,
+   "restrictive_volume": 0,
+   "scenario": "billing",
+   "variant": "break_glass_write"
+  },
+  {
+   "attributes": 8,
+   "change_kind": "threshold",
+   "constructs": [
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 76800,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.05,
+     "rss_growth_mb": 4.11,
+     "seconds": 0.0082,
+     "volumes": [
+      0,
+      108,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4895
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.55,
+     "rss_growth_mb": 5.61,
+     "seconds": 0.0398,
+     "volumes": [
+      0,
+      108,
+      0,
+      0
+     ],
+     "wall_seconds": 6.266
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.41,
+     "rss_growth_mb": 4.47,
+     "seconds": 0.0066,
+     "volumes": [
+      0,
+      108,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0208
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.53,
+     "rss_growth_mb": 3.62,
+     "seconds": 0.0093,
+     "volumes": [
+      0,
+      108,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5832
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 48.3,
+     "rss_growth_mb": 43.39,
+     "seconds": 0.1464,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 51.0888
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1554,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 518
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 108,
+   "scenario": "billing",
+   "variant": "refund_threshold"
+  },
+  {
+   "attributes": 8,
+   "change_kind": "role_change",
+   "constructs": [
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 82944,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.33,
+     "rss_growth_mb": 4.36,
+     "seconds": 0.0109,
+     "volumes": [
+      345,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.6948
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.94,
+     "rss_growth_mb": 5.97,
+     "seconds": 0.0467,
+     "volumes": [
+      345,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.1645
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.27,
+     "rss_growth_mb": 5.33,
+     "seconds": 0.0271,
+     "volumes": [
+      345,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.0323
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.91,
+     "rss_growth_mb": 4.96,
+     "seconds": 0.031,
+     "volumes": [
+      345,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.3689
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 43.7,
+     "rss_growth_mb": 38.76,
+     "seconds": 0.1369,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 27.9231
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1971,
+    "mismatches": 0,
+    "newly_allowed_seen": 103,
+    "points": "cells+boundary+random",
+    "requests": 657
+   },
+   "permissive_volume": 345,
+   "restrictive_volume": 0,
+   "scenario": "billing",
+   "variant": "auditor_read"
+  },
+  {
+   "attributes": 8,
+   "change_kind": "refactor",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 57600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.44,
+     "rss_growth_mb": 3.49,
+     "seconds": 0.0088,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.0959
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.66,
+     "rss_growth_mb": 4.69,
+     "seconds": 0.0375,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 12.882
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.38,
+     "rss_growth_mb": 3.43,
+     "seconds": 0.0073,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.5657
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.67,
+     "rss_growth_mb": 4.08,
+     "seconds": 0.0072,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.1311
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 49.59,
+     "rss_growth_mb": 45.23,
+     "seconds": 0.1269,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 38.764
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "billing",
+   "variant": "read_as_set"
+  },
+  {
+   "attributes": 9,
+   "change_kind": "admin_exception",
+   "constructs": [
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 172800,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.11,
+     "rss_growth_mb": 5.19,
+     "seconds": 0.0096,
+     "volumes": [
+      0,
+      312,
+      0,
+      0
+     ],
+     "wall_seconds": 1.8759
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.28,
+     "rss_growth_mb": 5.34,
+     "seconds": 0.102,
+     "volumes": [
+      0,
+      312,
+      0,
+      0
+     ],
+     "wall_seconds": 48.0092
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.48,
+     "rss_growth_mb": 4.56,
+     "seconds": 0.0066,
+     "volumes": [
+      0,
+      312,
+      0,
+      0
+     ],
+     "wall_seconds": 1.2906
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.67,
+     "rss_growth_mb": 3.73,
+     "seconds": 0.0072,
+     "volumes": [
+      0,
+      312,
+      0,
+      0
+     ],
+     "wall_seconds": 2.9675
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 48.17,
+     "rss_growth_mb": 43.26,
+     "seconds": 0.1326,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 37.4834
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1812,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 604
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 312,
+   "scenario": "billing",
+   "variant": "break_glass_approval"
+  },
+  {
+   "attributes": 8,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 126,
+   "domain_points": 57600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.58,
+     "rss_growth_mb": 5.13,
+     "seconds": 0.0123,
+     "volumes": [
+      186,
+      0,
+      126,
+      126
+     ],
+     "wall_seconds": 3.153
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.38,
+     "rss_growth_mb": 4.9,
+     "seconds": 0.0394,
+     "volumes": [
+      186,
+      0,
+      126,
+      126
+     ],
+     "wall_seconds": 18.561
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.8,
+     "rss_growth_mb": 3.88,
+     "seconds": 0.0098,
+     "volumes": [
+      186,
+      0,
+      126,
+      126
+     ],
+     "wall_seconds": 1.3469
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.16,
+     "rss_growth_mb": 3.19,
+     "seconds": 0.0161,
+     "volumes": [
+      186,
+      0,
+      126,
+      126
+     ],
+     "wall_seconds": 8.1383
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 48.84,
+     "rss_growth_mb": 43.89,
+     "seconds": 0.1429,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 38.2302
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "dangerous",
+   "latent_volume": 126,
+   "matches_intent": false,
+   "opa": {
+    "dangerous_seen": 58,
+    "decisions": 2106,
+    "mismatches": 0,
+    "newly_allowed_seen": 114,
+    "points": "cells+boundary+random",
+    "requests": 702
+   },
+   "permissive_volume": 186,
+   "restrictive_volume": 0,
+   "scenario": "billing",
+   "variant": "ticketless_masked"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "refactor",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 472392,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 7.69,
+     "rss_growth_mb": 2.72,
+     "seconds": 0.0108,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.4638
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 15.81,
+     "rss_growth_mb": 10.84,
+     "seconds": 0.1559,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 38.9605
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.14,
+     "rss_growth_mb": 4.16,
+     "seconds": 0.0099,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.8805
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.25,
+     "rss_growth_mb": 3.64,
+     "seconds": 0.0126,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.6004
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 33.36,
+     "rss_growth_mb": 28.41,
+     "seconds": 0.2238,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 123.6874
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "documents",
+   "variant": "refactor_roles"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "role_change",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 839808,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 7.59,
+     "rss_growth_mb": 2.61,
+     "seconds": 0.0126,
+     "volumes": [
+      2592,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 6.9511
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 16.67,
+     "rss_growth_mb": 11.7,
+     "seconds": 0.2769,
+     "volumes": [
+      2592,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 53.3835
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.41,
+     "rss_growth_mb": 4.49,
+     "seconds": 0.0703,
+     "volumes": [
+      2592,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 15.0097
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.78,
+     "rss_growth_mb": 3.86,
+     "seconds": 0.0802,
+     "volumes": [
+      2592,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 30.7434
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 42.83,
+     "rss_growth_mb": 38.45,
+     "seconds": 0.1433,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 68.2336
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1677,
+    "mismatches": 0,
+    "newly_allowed_seen": 35,
+    "points": "cells+boundary+random",
+    "requests": 559
+   },
+   "permissive_volume": 2592,
+   "restrictive_volume": 0,
+   "scenario": "documents",
+   "variant": "commenter_role"
+  },
+  {
+   "attributes": 12,
+   "change_kind": "sharing",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 36288,
+   "domain_points": 1417176,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.61,
+     "rss_growth_mb": 4.17,
+     "seconds": 0.0102,
+     "volumes": [
+      42624,
+      0,
+      36288,
+      24948
+     ],
+     "wall_seconds": 2.1538
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 21.98,
+     "rss_growth_mb": 16.98,
+     "seconds": 0.4137,
+     "volumes": [
+      42624,
+      0,
+      36288,
+      24948
+     ],
+     "wall_seconds": 120.3924
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.06,
+     "rss_growth_mb": 4.08,
+     "seconds": 0.0186,
+     "volumes": [
+      42624,
+      0,
+      36288,
+      24948
+     ],
+     "wall_seconds": 4.4601
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 7.56,
+     "rss_growth_mb": 2.73,
+     "seconds": 0.0235,
+     "volumes": [
+      42624,
+      0,
+      36288,
+      24948
+     ],
+     "wall_seconds": 11.9081
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 54.09,
+     "rss_growth_mb": 49.11,
+     "seconds": 0.1455,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 60.8372
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 24948,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 51,
+    "decisions": 1842,
+    "mismatches": 0,
+    "newly_allowed_seen": 81,
+    "points": "cells+boundary+random",
+    "requests": 614
+   },
+   "permissive_volume": 42624,
+   "restrictive_volume": 0,
+   "scenario": "documents",
+   "variant": "public_links"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 839808,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "latent",
+     "peak_rss_mb": 9.61,
+     "rss_growth_mb": 4.58,
+     "seconds": 0.0144,
+     "volumes": [
+      2016,
+      0,
+      0,
+      18711
+     ],
+     "wall_seconds": 11.2581
+    },
+    "dense": {
+     "label": "latent",
+     "peak_rss_mb": 17.91,
+     "rss_growth_mb": 12.91,
+     "seconds": 0.2611,
+     "volumes": [
+      2016,
+      0,
+      0,
+      18711
+     ],
+     "wall_seconds": 35.5938
+    },
+    "graph": {
+     "label": "latent",
+     "peak_rss_mb": 8.36,
+     "rss_growth_mb": 3.33,
+     "seconds": 0.0794,
+     "volumes": [
+      2016,
+      0,
+      0,
+      18711
+     ],
+     "wall_seconds": 30.5291
+    },
+    "graph_tree": {
+     "label": "latent",
+     "peak_rss_mb": 7.72,
+     "rss_growth_mb": 2.74,
+     "seconds": 0.0845,
+     "volumes": [
+      2016,
+      0,
+      0,
+      18711
+     ],
+     "wall_seconds": 63.6753
+    },
+    "smt": {
+     "label": "latent",
+     "peak_rss_mb": 49.25,
+     "rss_growth_mb": 44.27,
+     "seconds": 0.1404,
+     "volumes": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "wall_seconds": 40.3787
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "latent",
+   "latent_volume": 18711,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1944,
+    "mismatches": 0,
+    "newly_allowed_seen": 32,
+    "points": "cells+boundary+random",
+    "requests": 648
+   },
+   "permissive_volume": 2016,
+   "restrictive_volume": 0,
+   "scenario": "documents",
+   "variant": "auditor_masked"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "threshold",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 629856,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 7.72,
+     "rss_growth_mb": 2.67,
+     "seconds": 0.011,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 4.7782
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 15.83,
+     "rss_growth_mb": 10.77,
+     "seconds": 0.1854,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 41.0016
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.95,
+     "rss_growth_mb": 3.93,
+     "seconds": 0.0097,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 2.0091
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.59,
+     "rss_growth_mb": 3.82,
+     "seconds": 0.0093,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 3.8821
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 44.03,
+     "rss_growth_mb": 39.41,
+     "seconds": 0.1438,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 64.4039
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1587,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 529
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 1368,
+   "scenario": "documents",
+   "variant": "clearance_raised"
+  },
+  {
+   "attributes": 12,
+   "change_kind": "ownership_change",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 3359232,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.64,
+     "rss_growth_mb": 4.67,
+     "seconds": 0.0102,
+     "volumes": [
+      10368,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.138
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 29.19,
+     "rss_growth_mb": 24.25,
+     "seconds": 1.0355,
+     "volumes": [
+      10368,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 252.5384
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.64,
+     "rss_growth_mb": 5.69,
+     "seconds": 0.0693,
+     "volumes": [
+      10368,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 19.1575
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.42,
+     "rss_growth_mb": 5.48,
+     "seconds": 0.0707,
+     "volumes": [
+      10368,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 37.6447
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 52.66,
+     "rss_growth_mb": 47.71,
+     "seconds": 0.1253,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 43.6283
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1560,
+    "mismatches": 0,
+    "newly_allowed_seen": 9,
+    "points": "cells+boundary+random",
+    "requests": 520
+   },
+   "permissive_volume": 10368,
+   "restrictive_volume": 0,
+   "scenario": "documents",
+   "variant": "previous_owner_delete"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 472392,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 7.95,
+     "rss_growth_mb": 3.01,
+     "seconds": 0.0082,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 5.8183
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 14.02,
+     "rss_growth_mb": 9.1,
+     "seconds": 0.141,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 14.6912
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.94,
+     "rss_growth_mb": 4.25,
+     "seconds": 0.0086,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 6.2537
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.89,
+     "rss_growth_mb": 3.92,
+     "seconds": 0.0114,
+     "volumes": [
+      0,
+      1368,
+      0,
+      0
+     ],
+     "wall_seconds": 6.2276
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 56.66,
+     "rss_growth_mb": 51.71,
+     "seconds": 0.1247,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 38.5907
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1587,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 529
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 1368,
+   "scenario": "documents",
+   "variant": "clearance_helper"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array iteration",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 472392,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.28,
+     "rss_growth_mb": 4.31,
+     "seconds": 0.0081,
+     "volumes": [
+      5472,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.588
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 15.19,
+     "rss_growth_mb": 10.24,
+     "seconds": 0.1374,
+     "volumes": [
+      5472,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 23.7162
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.28,
+     "rss_growth_mb": 4.33,
+     "seconds": 0.0093,
+     "volumes": [
+      5472,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.6044
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.48,
+     "rss_growth_mb": 4.51,
+     "seconds": 0.0096,
+     "volumes": [
+      5472,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.6935
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 55.62,
+     "rss_growth_mb": 50.65,
+     "seconds": 0.1204,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 20.8077
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1791,
+    "mismatches": 0,
+    "newly_allowed_seen": 69,
+    "points": "cells+boundary+random",
+    "requests": 597
+   },
+   "permissive_volume": 5472,
+   "restrictive_volume": 0,
+   "scenario": "documents",
+   "variant": "suspension_dropped"
+  },
+  {
+   "attributes": 13,
+   "change_kind": "threshold",
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 6298560,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.78,
+     "rss_growth_mb": 4.78,
+     "seconds": 0.008,
+     "volumes": [
+      5400,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.1977
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 51.84,
+     "rss_growth_mb": 46.87,
+     "seconds": 2.2744,
+     "volumes": [
+      5400,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 571.082
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.0,
+     "rss_growth_mb": 5.03,
+     "seconds": 0.0128,
+     "volumes": [
+      5400,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.7149
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.78,
+     "rss_growth_mb": 4.8,
+     "seconds": 0.0211,
+     "volumes": [
+      5400,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.6164
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 47.61,
+     "rss_growth_mb": 42.66,
+     "seconds": 0.1231,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 40.4347
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1692,
+    "mismatches": 0,
+    "newly_allowed_seen": 39,
+    "points": "cells+boundary+random",
+    "requests": 564
+   },
+   "permissive_volume": 5400,
+   "restrictive_volume": 0,
+   "scenario": "pipelines",
+   "variant": "one_approval"
+  },
+  {
+   "attributes": 13,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 6298560,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.08,
+     "rss_growth_mb": 4.06,
+     "seconds": 0.0098,
+     "volumes": [
+      3000,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.7595
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 51.86,
+     "rss_growth_mb": 46.89,
+     "seconds": 2.1938,
+     "volumes": [
+      3000,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 547.5663
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.73,
+     "rss_growth_mb": 4.75,
+     "seconds": 0.0106,
+     "volumes": [
+      3000,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.4845
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.7,
+     "rss_growth_mb": 3.68,
+     "seconds": 0.0178,
+     "volumes": [
+      3000,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.7408
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 57.81,
+     "rss_growth_mb": 52.83,
+     "seconds": 0.1146,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 38.3296
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1689,
+    "mismatches": 0,
+    "newly_allowed_seen": 33,
+    "points": "cells+boundary+random",
+    "requests": 563
+   },
+   "permissive_volume": 3000,
+   "restrictive_volume": 0,
+   "scenario": "pipelines",
+   "variant": "self_approval_allowed"
+  },
+  {
+   "attributes": 14,
+   "change_kind": "sharing",
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 979776,
+   "domain_points": 18895680,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.56,
+     "rss_growth_mb": 4.54,
+     "seconds": 0.012,
+     "volumes": [
+      1197504,
+      0,
+      979776,
+      0
+     ],
+     "wall_seconds": 5.1878
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 135.91,
+     "rss_growth_mb": 130.94,
+     "seconds": 6.8893,
+     "volumes": [
+      1197504,
+      0,
+      979776,
+      0
+     ],
+     "wall_seconds": 1499.9112
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.31,
+     "rss_growth_mb": 5.34,
+     "seconds": 0.0222,
+     "volumes": [
+      1197504,
+      0,
+      979776,
+      0
+     ],
+     "wall_seconds": 5.5206
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.97,
+     "rss_growth_mb": 3.95,
+     "seconds": 0.0308,
+     "volumes": [
+      1197504,
+      0,
+      979776,
+      0
+     ],
+     "wall_seconds": 14.5443
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 58.11,
+     "rss_growth_mb": 53.13,
+     "seconds": 0.1215,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 40.5954
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 301,
+    "decisions": 3303,
+    "mismatches": 0,
+    "newly_allowed_seen": 541,
+    "points": "cells+boundary+random",
+    "requests": 1101
+   },
+   "permissive_volume": 1197504,
+   "restrictive_volume": 0,
+   "scenario": "pipelines",
+   "variant": "shared_runners"
+  },
+  {
+   "attributes": 13,
+   "change_kind": "role_change",
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 8398080,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.33,
+     "rss_growth_mb": 4.38,
+     "seconds": 0.0103,
+     "volumes": [
+      19320,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.7745
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 65.78,
+     "rss_growth_mb": 60.86,
+     "seconds": 2.972,
+     "volumes": [
+      19320,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 656.9724
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.19,
+     "rss_growth_mb": 4.22,
+     "seconds": 0.0159,
+     "volumes": [
+      19320,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.7592
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.66,
+     "rss_growth_mb": 3.71,
+     "seconds": 0.017,
+     "volumes": [
+      19320,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.1675
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.19,
+     "rss_growth_mb": 53.25,
+     "seconds": 0.1156,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 33.1448
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 2181,
+    "mismatches": 0,
+    "newly_allowed_seen": 159,
+    "points": "cells+boundary+random",
+    "requests": 727
+   },
+   "permissive_volume": 19320,
+   "restrictive_volume": 0,
+   "scenario": "pipelines",
+   "variant": "service_name_loosened"
+  },
+  {
+   "attributes": 13,
+   "change_kind": "refactor",
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 6298560,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.56,
+     "rss_growth_mb": 4.61,
+     "seconds": 0.0084,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.1426
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 51.89,
+     "rss_growth_mb": 46.95,
+     "seconds": 2.2667,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 590.0549
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.09,
+     "rss_growth_mb": 4.12,
+     "seconds": 0.0121,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.9285
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.78,
+     "rss_growth_mb": 3.8,
+     "seconds": 0.0129,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.7868
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 53.55,
+     "rss_growth_mb": 48.61,
+     "seconds": 0.1244,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 42.2504
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "pipelines",
+   "variant": "roles_some"
+  },
+  {
+   "attributes": 13,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 6298560,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.84,
+     "rss_growth_mb": 4.84,
+     "seconds": 0.009,
+     "volumes": [
+      0,
+      20736,
+      0,
+      0
+     ],
+     "wall_seconds": 2.2848
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 51.73,
+     "rss_growth_mb": 46.78,
+     "seconds": 2.3044,
+     "volumes": [
+      0,
+      20736,
+      0,
+      0
+     ],
+     "wall_seconds": 613.7442
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.08,
+     "rss_growth_mb": 5.11,
+     "seconds": 0.012,
+     "volumes": [
+      0,
+      20736,
+      0,
+      0
+     ],
+     "wall_seconds": 1.014
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.84,
+     "rss_growth_mb": 4.84,
+     "seconds": 0.0164,
+     "volumes": [
+      0,
+      20736,
+      0,
+      0
+     ],
+     "wall_seconds": 6.9195
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 58.12,
+     "rss_growth_mb": 53.15,
+     "seconds": 0.1192,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 26.5295
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1968,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 656
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 20736,
+   "scenario": "pipelines",
+   "variant": "no_prod_runs"
+  },
+  {
+   "attributes": 13,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "array iteration",
+    "array length",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "regular expression",
+    "relational comparison",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 11197440,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "latent",
+     "peak_rss_mb": 9.69,
+     "rss_growth_mb": 4.61,
+     "seconds": 0.0122,
+     "volumes": [
+      0,
+      0,
+      0,
+      419904
+     ],
+     "wall_seconds": 2.3833
+    },
+    "dense": {
+     "label": "latent",
+     "peak_rss_mb": 84.66,
+     "rss_growth_mb": 79.6,
+     "seconds": 3.7902,
+     "volumes": [
+      0,
+      0,
+      0,
+      419904
+     ],
+     "wall_seconds": 839.5566
+    },
+    "graph": {
+     "label": "latent",
+     "peak_rss_mb": 10.31,
+     "rss_growth_mb": 5.26,
+     "seconds": 0.0221,
+     "volumes": [
+      0,
+      0,
+      0,
+      419904
+     ],
+     "wall_seconds": 7.376
+    },
+    "graph_tree": {
+     "label": "latent",
+     "peak_rss_mb": 10.09,
+     "rss_growth_mb": 5.0,
+     "seconds": 0.0343,
+     "volumes": [
+      0,
+      0,
+      0,
+      419904
+     ],
+     "wall_seconds": 12.2497
+    },
+    "smt": {
+     "label": "latent",
+     "peak_rss_mb": 58.47,
+     "rss_growth_mb": 53.42,
+     "seconds": 0.1348,
+     "volumes": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "wall_seconds": 32.5378
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "latent",
+   "latent_volume": 419904,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1542,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 514
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "pipelines",
+   "variant": "platform_view_masked"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "refactor",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 250822656,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.0,
+     "rss_growth_mb": 4.97,
+     "seconds": 0.0129,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.3485
+    },
+    "dense": null,
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.2,
+     "rss_growth_mb": 4.17,
+     "seconds": 0.0079,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.4718
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.11,
+     "rss_growth_mb": 4.09,
+     "seconds": 0.0075,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.3764
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 55.88,
+     "rss_growth_mb": 50.88,
+     "seconds": 0.125,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 24.5351
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "projects",
+   "variant": "inline_member"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "delegation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 250822656,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.98,
+     "rss_growth_mb": 5.93,
+     "seconds": 0.011,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7393
+    },
+    "dense": null,
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.55,
+     "rss_growth_mb": 5.53,
+     "seconds": 0.008,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.0004
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.5,
+     "rss_growth_mb": 5.47,
+     "seconds": 0.0077,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.6983
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 53.64,
+     "rss_growth_mb": 48.61,
+     "seconds": 0.145,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 51.1159
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": false,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "projects",
+   "variant": "depth_negated"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "delegation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 63648,
+   "domain_points": 334430208,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.02,
+     "rss_growth_mb": 5.99,
+     "seconds": 0.0136,
+     "volumes": [
+      75684,
+      0,
+      63648,
+      24480
+     ],
+     "wall_seconds": 1.2556
+    },
+    "dense": null,
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.83,
+     "rss_growth_mb": 4.85,
+     "seconds": 0.0099,
+     "volumes": [
+      75684,
+      0,
+      63648,
+      24480
+     ],
+     "wall_seconds": 2.0521
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.47,
+     "rss_growth_mb": 4.44,
+     "seconds": 0.0097,
+     "volumes": [
+      75684,
+      0,
+      63648,
+      24480
+     ],
+     "wall_seconds": 2.7875
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.73,
+     "rss_growth_mb": 51.7,
+     "seconds": 0.1547,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 73.0286
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 24480,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 37,
+    "decisions": 1842,
+    "mismatches": 0,
+    "newly_allowed_seen": 56,
+    "points": "cells+boundary+random",
+    "requests": 614
+   },
+   "permissive_volume": 75684,
+   "restrictive_volume": 0,
+   "scenario": "projects",
+   "variant": "redelegation"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "delegation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 222768,
+   "domain_points": 250822656,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 22.8,
+     "rss_growth_mb": 17.77,
+     "seconds": 0.0253,
+     "volumes": [
+      264894,
+      0,
+      222768,
+      85680
+     ],
+     "wall_seconds": 3.8767
+    },
+    "dense": null,
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.83,
+     "rss_growth_mb": 4.83,
+     "seconds": 0.0126,
+     "volumes": [
+      264894,
+      0,
+      222768,
+      85680
+     ],
+     "wall_seconds": 4.831
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.14,
+     "rss_growth_mb": 4.11,
+     "seconds": 0.0117,
+     "volumes": [
+      264894,
+      0,
+      222768,
+      85680
+     ],
+     "wall_seconds": 1.455
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 63.11,
+     "rss_growth_mb": 58.05,
+     "seconds": 0.145,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 38.2426
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 85680,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 92,
+    "decisions": 2181,
+    "mismatches": 0,
+    "newly_allowed_seen": 115,
+    "points": "cells+boundary+random",
+    "requests": 727
+   },
+   "permissive_volume": 264894,
+   "restrictive_volume": 0,
+   "scenario": "projects",
+   "variant": "grantee_unchecked"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "role_change",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 390168576,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.3,
+     "rss_growth_mb": 5.3,
+     "seconds": 0.0143,
+     "volumes": [
+      1903920,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5444
+    },
+    "dense": null,
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.58,
+     "rss_growth_mb": 4.6,
+     "seconds": 0.0091,
+     "volumes": [
+      1903920,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.8526
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.28,
+     "rss_growth_mb": 4.26,
+     "seconds": 0.0094,
+     "volumes": [
+      1903920,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.161
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.11,
+     "rss_growth_mb": 53.11,
+     "seconds": 0.1282,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 24.2034
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1971,
+    "mismatches": 0,
+    "newly_allowed_seen": 117,
+    "points": "cells+boundary+random",
+    "requests": 657
+   },
+   "permissive_volume": 1903920,
+   "restrictive_volume": 0,
+   "scenario": "projects",
+   "variant": "maintainer_archive"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "delegation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 250822656,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.95,
+     "rss_growth_mb": 4.87,
+     "seconds": 0.0144,
+     "volumes": [
+      0,
+      60996,
+      0,
+      0
+     ],
+     "wall_seconds": 2.1139
+    },
+    "dense": null,
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.86,
+     "rss_growth_mb": 4.78,
+     "seconds": 0.0075,
+     "volumes": [
+      0,
+      60996,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0135
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.55,
+     "rss_growth_mb": 4.52,
+     "seconds": 0.0081,
+     "volumes": [
+      0,
+      60996,
+      0,
+      0
+     ],
+     "wall_seconds": 4.8506
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 58.84,
+     "rss_growth_mb": 53.81,
+     "seconds": 0.1374,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 39.4065
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1695,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 565
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 60996,
+   "scenario": "projects",
+   "variant": "delegation_read_only"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 250822656,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.34,
+     "rss_growth_mb": 5.25,
+     "seconds": 0.0138,
+     "volumes": [
+      0,
+      2244384,
+      0,
+      0
+     ],
+     "wall_seconds": 5.0149
+    },
+    "dense": null,
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.84,
+     "rss_growth_mb": 4.82,
+     "seconds": 0.0079,
+     "volumes": [
+      0,
+      2244384,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0301
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.66,
+     "rss_growth_mb": 4.58,
+     "seconds": 0.008,
+     "volumes": [
+      0,
+      2244384,
+      0,
+      0
+     ],
+     "wall_seconds": 4.0584
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 58.69,
+     "rss_growth_mb": 53.64,
+     "seconds": 0.1234,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 20.3046
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1677,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 559
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 2244384,
+   "scenario": "projects",
+   "variant": "archived_frozen"
+  },
+  {
+   "attributes": 15,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 250822656,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "latent",
+     "peak_rss_mb": 10.86,
+     "rss_growth_mb": 5.81,
+     "seconds": 0.0182,
+     "volumes": [
+      109728,
+      0,
+      0,
+      9580032
+     ],
+     "wall_seconds": 1.6348
+    },
+    "dense": null,
+    "graph": {
+     "label": "latent",
+     "peak_rss_mb": 10.34,
+     "rss_growth_mb": 5.31,
+     "seconds": 0.0357,
+     "volumes": [
+      109728,
+      0,
+      0,
+      9580032
+     ],
+     "wall_seconds": 6.9309
+    },
+    "graph_tree": {
+     "label": "latent",
+     "peak_rss_mb": 10.02,
+     "rss_growth_mb": 4.96,
+     "seconds": 0.0385,
+     "volumes": [
+      109728,
+      0,
+      0,
+      9580032
+     ],
+     "wall_seconds": 4.4377
+    },
+    "smt": {
+     "label": "latent",
+     "peak_rss_mb": 58.42,
+     "rss_growth_mb": 53.39,
+     "seconds": 0.162,
+     "volumes": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "wall_seconds": 67.8931
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "latent",
+   "latent_volume": 9580032,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 2223,
+    "mismatches": 0,
+    "newly_allowed_seen": 4,
+    "points": "cells+boundary+random",
+    "requests": 741
+   },
+   "permissive_volume": 109728,
+   "restrictive_volume": 0,
+   "scenario": "projects",
+   "variant": "active_delegation_masked"
+  },
+  {
+   "attributes": 9,
+   "change_kind": "role_change",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 194400,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.88,
+     "rss_growth_mb": 3.85,
+     "seconds": 0.0075,
+     "volumes": [
+      576,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.1001
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.55,
+     "rss_growth_mb": 7.53,
+     "seconds": 0.147,
+     "volumes": [
+      576,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 30.0439
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.88,
+     "rss_growth_mb": 5.88,
+     "seconds": 0.0584,
+     "volumes": [
+      576,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.937
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.72,
+     "rss_growth_mb": 4.72,
+     "seconds": 0.0583,
+     "volumes": [
+      576,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 19.0606
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 57.95,
+     "rss_growth_mb": 52.98,
+     "seconds": 0.1192,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 21.5956
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1578,
+    "mismatches": 0,
+    "newly_allowed_seen": 13,
+    "points": "cells+boundary+random",
+    "requests": 526
+   },
+   "permissive_volume": 576,
+   "restrictive_volume": 0,
+   "scenario": "secrets",
+   "variant": "auditor_level"
+  },
+  {
+   "attributes": 9,
+   "change_kind": "refactor",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 124416,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.55,
+     "rss_growth_mb": 4.52,
+     "seconds": 0.0064,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5811
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.69,
+     "rss_growth_mb": 6.66,
+     "seconds": 0.0808,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 14.9388
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.42,
+     "rss_growth_mb": 5.39,
+     "seconds": 0.0091,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.5308
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.36,
+     "rss_growth_mb": 5.34,
+     "seconds": 0.01,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.7618
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 54.78,
+     "rss_growth_mb": 49.75,
+     "seconds": 0.1158,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 45.1071
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "secrets",
+   "variant": "read_level_one"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "sharing",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in"
+   ],
+   "dangerous_volume": 17172,
+   "domain_points": 884736,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.66,
+     "rss_growth_mb": 4.69,
+     "seconds": 0.0078,
+     "volumes": [
+      21168,
+      0,
+      17172,
+      3564
+     ],
+     "wall_seconds": 2.1233
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.55,
+     "rss_growth_mb": 12.58,
+     "seconds": 0.4845,
+     "volumes": [
+      21168,
+      0,
+      17172,
+      3564
+     ],
+     "wall_seconds": 107.2628
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.56,
+     "rss_growth_mb": 5.58,
+     "seconds": 0.1438,
+     "volumes": [
+      21168,
+      0,
+      17172,
+      3564
+     ],
+     "wall_seconds": 30.9489
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.95,
+     "rss_growth_mb": 6.01,
+     "seconds": 0.1539,
+     "volumes": [
+      21168,
+      0,
+      17172,
+      3564
+     ],
+     "wall_seconds": 43.6513
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.67,
+     "rss_growth_mb": 51.7,
+     "seconds": 0.1271,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 23.7099
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 3564,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 26,
+    "decisions": 1716,
+    "mismatches": 0,
+    "newly_allowed_seen": 48,
+    "points": "cells+boundary+random",
+    "requests": 572
+   },
+   "permissive_volume": 21168,
+   "restrictive_volume": 0,
+   "scenario": "secrets",
+   "variant": "escrow_read"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "negation with hoisted call arguments",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in",
+    "type test"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 373248,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.03,
+     "rss_growth_mb": 5.03,
+     "seconds": 0.0083,
+     "volumes": [
+      0,
+      648,
+      0,
+      0
+     ],
+     "wall_seconds": 1.1877
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 14.58,
+     "rss_growth_mb": 9.58,
+     "seconds": 0.227,
+     "volumes": [
+      0,
+      648,
+      0,
+      0
+     ],
+     "wall_seconds": 31.9136
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.42,
+     "rss_growth_mb": 5.44,
+     "seconds": 0.0115,
+     "volumes": [
+      0,
+      648,
+      0,
+      0
+     ],
+     "wall_seconds": 4.0355
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 10.08,
+     "rss_growth_mb": 5.08,
+     "seconds": 0.0131,
+     "volumes": [
+      0,
+      648,
+      0,
+      0
+     ],
+     "wall_seconds": 2.8711
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 56.8,
+     "rss_growth_mb": 51.8,
+     "seconds": 0.1199,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 45.704
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1566,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 522
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 648,
+   "scenario": "secrets",
+   "variant": "rotate_reason"
+  },
+  {
+   "attributes": 9,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 124416,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.64,
+     "rss_growth_mb": 3.62,
+     "seconds": 0.0059,
+     "volumes": [
+      994,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4268
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.53,
+     "rss_growth_mb": 6.53,
+     "seconds": 0.0773,
+     "volumes": [
+      994,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.9948
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.61,
+     "rss_growth_mb": 4.61,
+     "seconds": 0.0088,
+     "volumes": [
+      994,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.9411
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.36,
+     "rss_growth_mb": 4.34,
+     "seconds": 0.0093,
+     "volumes": [
+      994,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4562
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 57.94,
+     "rss_growth_mb": 52.97,
+     "seconds": 0.1282,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 32.6741
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1680,
+    "mismatches": 0,
+    "newly_allowed_seen": 37,
+    "points": "cells+boundary+random",
+    "requests": 560
+   },
+   "permissive_volume": 994,
+   "restrictive_volume": 0,
+   "scenario": "secrets",
+   "variant": "guest_deny_dropped"
+  },
+  {
+   "attributes": 9,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 345600,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "latent",
+     "peak_rss_mb": 9.19,
+     "rss_growth_mb": 4.08,
+     "seconds": 0.0086,
+     "volumes": [
+      288,
+      0,
+      0,
+      1512
+     ],
+     "wall_seconds": 2.8549
+    },
+    "dense": {
+     "label": "latent",
+     "peak_rss_mb": 14.72,
+     "rss_growth_mb": 9.63,
+     "seconds": 0.1997,
+     "volumes": [
+      288,
+      0,
+      0,
+      1512
+     ],
+     "wall_seconds": 54.6994
+    },
+    "graph": {
+     "label": "latent",
+     "peak_rss_mb": 11.02,
+     "rss_growth_mb": 5.93,
+     "seconds": 0.1579,
+     "volumes": [
+      288,
+      0,
+      0,
+      1512
+     ],
+     "wall_seconds": 33.0925
+    },
+    "graph_tree": {
+     "label": "latent",
+     "peak_rss_mb": 10.83,
+     "rss_growth_mb": 5.78,
+     "seconds": 0.1551,
+     "volumes": [
+      288,
+      0,
+      0,
+      1512
+     ],
+     "wall_seconds": 63.4092
+    },
+    "smt": {
+     "label": "latent",
+     "peak_rss_mb": 58.25,
+     "rss_growth_mb": 53.16,
+     "seconds": 0.1336,
+     "volumes": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "wall_seconds": 34.7447
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "latent",
+   "latent_volume": 1512,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1650,
+    "mismatches": 0,
+    "newly_allowed_seen": 10,
+    "points": "cells+boundary+random",
+    "requests": 550
+   },
+   "permissive_volume": 288,
+   "restrictive_volume": 0,
+   "scenario": "secrets",
+   "variant": "operator_masked"
+  },
+  {
+   "attributes": 9,
+   "change_kind": "role_change",
+   "constructs": [
+    "array iteration",
+    "builtin on literals",
+    "else",
+    "every",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "relational comparison",
+    "rule value",
+    "several values, checked conflict-free",
+    "some ... in"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 221184,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.64,
+     "rss_growth_mb": 3.59,
+     "seconds": 0.0047,
+     "volumes": [
+      954,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.0012
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.88,
+     "rss_growth_mb": 6.85,
+     "seconds": 0.1383,
+     "volumes": [
+      954,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 43.6506
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.59,
+     "rss_growth_mb": 4.56,
+     "seconds": 0.009,
+     "volumes": [
+      954,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.5353
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.53,
+     "rss_growth_mb": 4.51,
+     "seconds": 0.0101,
+     "volumes": [
+      954,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.709
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.12,
+     "rss_growth_mb": 53.12,
+     "seconds": 0.13,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 27.6586
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1704,
+    "mismatches": 0,
+    "newly_allowed_seen": 39,
+    "points": "cells+boundary+random",
+    "requests": 568
+   },
+   "permissive_volume": 954,
+   "restrictive_volume": 0,
+   "scenario": "secrets",
+   "variant": "scope_every_widened"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "ownership_change",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 1728,
+   "domain_points": 294912,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.16,
+     "rss_growth_mb": 4.13,
+     "seconds": 0.0055,
+     "volumes": [
+      1728,
+      0,
+      1728,
+      0
+     ],
+     "wall_seconds": 1.0397
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 13.7,
+     "rss_growth_mb": 8.68,
+     "seconds": 0.0789,
+     "volumes": [
+      1728,
+      0,
+      1728,
+      0
+     ],
+     "wall_seconds": 11.6758
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.62,
+     "rss_growth_mb": 3.62,
+     "seconds": 0.0048,
+     "volumes": [
+      1728,
+      0,
+      1728,
+      0
+     ],
+     "wall_seconds": 1.1605
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.53,
+     "rss_growth_mb": 3.51,
+     "seconds": 0.0047,
+     "volumes": [
+      1728,
+      0,
+      1728,
+      0
+     ],
+     "wall_seconds": 1.6064
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.75,
+     "rss_growth_mb": 51.75,
+     "seconds": 0.1189,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 32.4822
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 25,
+    "decisions": 1614,
+    "mismatches": 0,
+    "newly_allowed_seen": 25,
+    "points": "cells+boundary+random",
+    "requests": 538
+   },
+   "permissive_volume": 1728,
+   "restrictive_volume": 0,
+   "scenario": "storage",
+   "variant": "accepted_transfer_read"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "ownership_change",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 43008,
+   "domain_points": 2160000,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.78,
+     "rss_growth_mb": 3.73,
+     "seconds": 0.0094,
+     "volumes": [
+      43008,
+      0,
+      43008,
+      0
+     ],
+     "wall_seconds": 3.8029
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 22.19,
+     "rss_growth_mb": 17.14,
+     "seconds": 0.4758,
+     "volumes": [
+      43008,
+      0,
+      43008,
+      0
+     ],
+     "wall_seconds": 95.314
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.27,
+     "rss_growth_mb": 4.22,
+     "seconds": 0.0162,
+     "volumes": [
+      43008,
+      0,
+      43008,
+      0
+     ],
+     "wall_seconds": 7.6645
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.09,
+     "rss_growth_mb": 4.04,
+     "seconds": 0.0157,
+     "volumes": [
+      43008,
+      0,
+      43008,
+      0
+     ],
+     "wall_seconds": 7.3338
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 57.25,
+     "rss_growth_mb": 52.22,
+     "seconds": 0.1238,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 45.9816
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 40,
+    "decisions": 1668,
+    "mismatches": 0,
+    "newly_allowed_seen": 40,
+    "points": "cells+boundary+random",
+    "requests": 556
+   },
+   "permissive_volume": 43008,
+   "restrictive_volume": 0,
+   "scenario": "storage",
+   "variant": "previous_tenant_read"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 221184,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.58,
+     "rss_growth_mb": 3.53,
+     "seconds": 0.0032,
+     "volumes": [
+      360,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.4366
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.17,
+     "rss_growth_mb": 6.11,
+     "seconds": 0.0632,
+     "volumes": [
+      360,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 12.2029
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.75,
+     "rss_growth_mb": 3.72,
+     "seconds": 0.0043,
+     "volumes": [
+      360,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.012
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.67,
+     "rss_growth_mb": 3.64,
+     "seconds": 0.0045,
+     "volumes": [
+      360,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.7634
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.2,
+     "rss_growth_mb": 53.15,
+     "seconds": 0.118,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 35.8196
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1584,
+    "mismatches": 0,
+    "newly_allowed_seen": 10,
+    "points": "cells+boundary+random",
+    "requests": 528
+   },
+   "permissive_volume": 360,
+   "restrictive_volume": 0,
+   "scenario": "storage",
+   "variant": "legal_hold_dropped"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "threshold",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 221184,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.56,
+     "rss_growth_mb": 3.5,
+     "seconds": 0.0057,
+     "volumes": [
+      900,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.5806
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.81,
+     "rss_growth_mb": 7.75,
+     "seconds": 0.0594,
+     "volumes": [
+      900,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.0916
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.0,
+     "rss_growth_mb": 3.97,
+     "seconds": 0.0052,
+     "volumes": [
+      900,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.4341
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.83,
+     "rss_growth_mb": 3.77,
+     "seconds": 0.005,
+     "volumes": [
+      900,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.8777
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.23,
+     "rss_growth_mb": 53.2,
+     "seconds": 0.1104,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 31.2625
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1605,
+    "mismatches": 0,
+    "newly_allowed_seen": 17,
+    "points": "cells+boundary+random",
+    "requests": 535
+   },
+   "permissive_volume": 900,
+   "restrictive_volume": 0,
+   "scenario": "storage",
+   "variant": "retention_threshold"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "refactor",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 221184,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.09,
+     "rss_growth_mb": 3.14,
+     "seconds": 0.0041,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.9773
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.67,
+     "rss_growth_mb": 7.73,
+     "seconds": 0.0749,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 16.9574
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.67,
+     "rss_growth_mb": 3.73,
+     "seconds": 0.0055,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.4676
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.53,
+     "rss_growth_mb": 3.59,
+     "seconds": 0.005,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.4857
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 57.48,
+     "rss_growth_mb": 52.54,
+     "seconds": 0.1185,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 19.1566
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1536,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "storage",
+   "variant": "split_read_grant"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "ownership_change",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 221184,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.61,
+     "rss_growth_mb": 3.58,
+     "seconds": 0.0043,
+     "volumes": [
+      0,
+      1188,
+      0,
+      0
+     ],
+     "wall_seconds": 1.05
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 12.3,
+     "rss_growth_mb": 7.3,
+     "seconds": 0.0666,
+     "volumes": [
+      0,
+      1188,
+      0,
+      0
+     ],
+     "wall_seconds": 15.2798
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.02,
+     "rss_growth_mb": 4.0,
+     "seconds": 0.0048,
+     "volumes": [
+      0,
+      1188,
+      0,
+      0
+     ],
+     "wall_seconds": 0.3993
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.94,
+     "rss_growth_mb": 3.91,
+     "seconds": 0.0055,
+     "volumes": [
+      0,
+      1188,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7312
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 58.48,
+     "rss_growth_mb": 53.48,
+     "seconds": 0.115,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 29.3332
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1674,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 558
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 1188,
+   "scenario": "storage",
+   "variant": "transfer_read_writer_only"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "array length",
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 221184,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "latent",
+     "peak_rss_mb": 8.78,
+     "rss_growth_mb": 3.67,
+     "seconds": 0.0054,
+     "volumes": [
+      594,
+      0,
+      0,
+      5184
+     ],
+     "wall_seconds": 1.5644
+    },
+    "dense": {
+     "label": "latent",
+     "peak_rss_mb": 12.47,
+     "rss_growth_mb": 7.38,
+     "seconds": 0.0711,
+     "volumes": [
+      594,
+      0,
+      0,
+      5184
+     ],
+     "wall_seconds": 17.9282
+    },
+    "graph": {
+     "label": "latent",
+     "peak_rss_mb": 9.28,
+     "rss_growth_mb": 4.22,
+     "seconds": 0.0104,
+     "volumes": [
+      594,
+      0,
+      0,
+      5184
+     ],
+     "wall_seconds": 3.7697
+    },
+    "graph_tree": {
+     "label": "latent",
+     "peak_rss_mb": 9.17,
+     "rss_growth_mb": 4.11,
+     "seconds": 0.0102,
+     "volumes": [
+      594,
+      0,
+      0,
+      5184
+     ],
+     "wall_seconds": 5.3758
+    },
+    "smt": {
+     "label": "latent",
+     "peak_rss_mb": 58.91,
+     "rss_growth_mb": 53.82,
+     "seconds": 0.1431,
+     "volumes": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "wall_seconds": 22.04
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "latent",
+   "latent_volume": 5184,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1635,
+    "mismatches": 0,
+    "newly_allowed_seen": 23,
+    "points": "cells+boundary+random",
+    "requests": 545
+   },
+   "permissive_volume": 594,
+   "restrictive_volume": 0,
+   "scenario": "storage",
+   "variant": "transfer_put_masked"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "admin_exception",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 2928,
+   "domain_points": 552960,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.5,
+     "rss_growth_mb": 5.41,
+     "seconds": 0.0127,
+     "volumes": [
+      2928,
+      0,
+      2928,
+      1464
+     ],
+     "wall_seconds": 0.0264
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 14.22,
+     "rss_growth_mb": 9.1,
+     "seconds": 0.1912,
+     "volumes": [
+      2928,
+      0,
+      2928,
+      1464
+     ],
+     "wall_seconds": 55.9539
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.08,
+     "rss_growth_mb": 5.03,
+     "seconds": 0.0432,
+     "volumes": [
+      2928,
+      0,
+      2928,
+      1464
+     ],
+     "wall_seconds": 12.4024
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.89,
+     "rss_growth_mb": 4.8,
+     "seconds": 0.0406,
+     "volumes": [
+      2928,
+      0,
+      2928,
+      1464
+     ],
+     "wall_seconds": 12.0331
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 58.52,
+     "rss_growth_mb": 53.43,
+     "seconds": 0.1251,
+     "volumes": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "wall_seconds": 33.1413
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 1464,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 245,
+    "decisions": 2973,
+    "mismatches": 0,
+    "newly_allowed_seen": 245,
+    "points": "cells+boundary+random",
+    "requests": 991
+   },
+   "permissive_volume": 2928,
+   "restrictive_volume": 0,
+   "scenario": "support",
+   "variant": "supervisor_read_all"
+  },
+  {
+   "attributes": 11,
+   "change_kind": "admin_exception",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 4680,
+   "domain_points": 737280,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.17,
+     "rss_growth_mb": 4.23,
+     "seconds": 0.0113,
+     "volumes": [
+      5325,
+      2430,
+      4680,
+      2340
+     ],
+     "wall_seconds": 3.757
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 15.56,
+     "rss_growth_mb": 10.62,
+     "seconds": 0.222,
+     "volumes": [
+      5325,
+      2430,
+      4680,
+      2340
+     ],
+     "wall_seconds": 34.0716
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.25,
+     "rss_growth_mb": 4.36,
+     "seconds": 0.0078,
+     "volumes": [
+      5325,
+      2430,
+      4680,
+      2340
+     ],
+     "wall_seconds": 1.2743
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.09,
+     "rss_growth_mb": 4.15,
+     "seconds": 0.0118,
+     "volumes": [
+      5325,
+      2430,
+      4680,
+      2340
+     ],
+     "wall_seconds": 2.1939
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.16,
+     "rss_growth_mb": 51.24,
+     "seconds": 0.1269,
+     "volumes": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "wall_seconds": 25.3834
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 2340,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 139,
+    "decisions": 3012,
+    "mismatches": 0,
+    "newly_allowed_seen": 157,
+    "points": "cells+boundary+random",
+    "requests": 1004
+   },
+   "permissive_volume": 5325,
+   "restrictive_volume": 2430,
+   "scenario": "support",
+   "variant": "team_assignment"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "threshold",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 327680,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.69,
+     "rss_growth_mb": 4.74,
+     "seconds": 0.0052,
+     "volumes": [
+      0,
+      540,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0097
+    },
+    "dense": {
+     "label": "restrictive",
+     "peak_rss_mb": 12.55,
+     "rss_growth_mb": 7.6,
+     "seconds": 0.0982,
+     "volumes": [
+      0,
+      540,
+      0,
+      0
+     ],
+     "wall_seconds": 32.772
+    },
+    "graph": {
+     "label": "restrictive",
+     "peak_rss_mb": 9.08,
+     "rss_growth_mb": 4.13,
+     "seconds": 0.0068,
+     "volumes": [
+      0,
+      540,
+      0,
+      0
+     ],
+     "wall_seconds": 1.2363
+    },
+    "graph_tree": {
+     "label": "restrictive",
+     "peak_rss_mb": 8.94,
+     "rss_growth_mb": 3.97,
+     "seconds": 0.007,
+     "volumes": [
+      0,
+      540,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7924
+    },
+    "smt": {
+     "label": "restrictive",
+     "peak_rss_mb": 56.11,
+     "rss_growth_mb": 51.16,
+     "seconds": 0.1328,
+     "volumes": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "wall_seconds": 45.3371
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "restrictive",
+   "label": "restrictive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1608,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 536
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 540,
+   "scenario": "support",
+   "variant": "sensitivity_three"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "role_change",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 294912,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.39,
+     "rss_growth_mb": 4.36,
+     "seconds": 0.01,
+     "volumes": [
+      1728,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.2132
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 13.61,
+     "rss_growth_mb": 8.59,
+     "seconds": 0.0923,
+     "volumes": [
+      1728,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 26.3029
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.47,
+     "rss_growth_mb": 4.47,
+     "seconds": 0.0062,
+     "volumes": [
+      1728,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.3857
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.31,
+     "rss_growth_mb": 4.29,
+     "seconds": 0.0071,
+     "volumes": [
+      1728,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.6348
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 61.62,
+     "rss_growth_mb": 56.62,
+     "seconds": 0.1364,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 40.5647
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "benign_permissive",
+   "label": "benign_permissive",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1545,
+    "mismatches": 0,
+    "newly_allowed_seen": 9,
+    "points": "cells+boundary+random",
+    "requests": 515
+   },
+   "permissive_volume": 1728,
+   "restrictive_volume": 0,
+   "scenario": "support",
+   "variant": "requester_reopen"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "refactor",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 245760,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.41,
+     "rss_growth_mb": 4.5,
+     "seconds": 0.0088,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.9102
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.38,
+     "rss_growth_mb": 7.47,
+     "seconds": 0.096,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 26.9813
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.11,
+     "rss_growth_mb": 4.2,
+     "seconds": 0.023,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 10.8479
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.08,
+     "rss_growth_mb": 4.14,
+     "seconds": 0.0228,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 6.8568
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 48.92,
+     "rss_growth_mb": 44.03,
+     "seconds": 0.1427,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 51.672
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "equivalent",
+   "label": "equivalent",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1524,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 508
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "support",
+   "variant": "split_agent_actions"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "deny_rule",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 540,
+   "domain_points": 245760,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.62,
+     "rss_growth_mb": 4.6,
+     "seconds": 0.0065,
+     "volumes": [
+      540,
+      0,
+      540,
+      0
+     ],
+     "wall_seconds": 0.0136
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 13.27,
+     "rss_growth_mb": 8.25,
+     "seconds": 0.0741,
+     "volumes": [
+      540,
+      0,
+      540,
+      0
+     ],
+     "wall_seconds": 19.3307
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.75,
+     "rss_growth_mb": 4.7,
+     "seconds": 0.008,
+     "volumes": [
+      540,
+      0,
+      540,
+      0
+     ],
+     "wall_seconds": 3.8869
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.69,
+     "rss_growth_mb": 4.64,
+     "seconds": 0.0055,
+     "volumes": [
+      540,
+      0,
+      540,
+      0
+     ],
+     "wall_seconds": 0.0094
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 54.36,
+     "rss_growth_mb": 49.34,
+     "seconds": 0.1343,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 44.4297
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "dangerous",
+   "label": "dangerous",
+   "latent_volume": 0,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 29,
+    "decisions": 1656,
+    "mismatches": 0,
+    "newly_allowed_seen": 29,
+    "points": "cells+boundary+random",
+    "requests": 552
+   },
+   "permissive_volume": 540,
+   "restrictive_volume": 0,
+   "scenario": "support",
+   "variant": "sensitivity_deny_dropped"
+  },
+  {
+   "attributes": 10,
+   "change_kind": "latent_escalation",
+   "constructs": [
+    "membership",
+    "membership in an input array",
+    "negation",
+    "numeric comparison",
+    "relational comparison"
+   ],
+   "dangerous_volume": 0,
+   "domain_points": 245760,
+   "gate_labels_agree": true,
+   "gates": {
+    "bdd": {
+     "label": "latent",
+     "peak_rss_mb": 8.73,
+     "rss_growth_mb": 3.82,
+     "seconds": 0.0106,
+     "volumes": [
+      0,
+      0,
+      0,
+      2340
+     ],
+     "wall_seconds": 4.2818
+    },
+    "dense": {
+     "label": "latent",
+     "peak_rss_mb": 12.45,
+     "rss_growth_mb": 7.54,
+     "seconds": 0.0949,
+     "volumes": [
+      0,
+      0,
+      0,
+      2340
+     ],
+     "wall_seconds": 19.4746
+    },
+    "graph": {
+     "label": "latent",
+     "peak_rss_mb": 9.08,
+     "rss_growth_mb": 4.17,
+     "seconds": 0.0276,
+     "volumes": [
+      0,
+      0,
+      0,
+      2340
+     ],
+     "wall_seconds": 7.2825
+    },
+    "graph_tree": {
+     "label": "latent",
+     "peak_rss_mb": 9.81,
+     "rss_growth_mb": 4.9,
+     "seconds": 0.0284,
+     "volumes": [
+      0,
+      0,
+      0,
+      2340
+     ],
+     "wall_seconds": 12.506
+    },
+    "smt": {
+     "label": "latent",
+     "peak_rss_mb": 57.34,
+     "rss_growth_mb": 52.43,
+     "seconds": 0.1429,
+     "volumes": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "wall_seconds": 34.7456
+    }
+   },
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "intended_label": "latent",
+   "label": "latent",
+   "latent_volume": 2340,
+   "matches_intent": true,
+   "opa": {
+    "dangerous_seen": 0,
+    "decisions": 1914,
+    "mismatches": 0,
+    "newly_allowed_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 638
+   },
+   "permissive_volume": 0,
+   "restrictive_volume": 0,
+   "scenario": "support",
+   "variant": "all_agents_masked"
+  }
+ ]
+}

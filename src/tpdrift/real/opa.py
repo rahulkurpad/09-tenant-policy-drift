@@ -55,10 +55,11 @@ def parse_text(opa: str, text: str) -> tuple:
     return d, json.loads(out.stdout)
 
 
-def evaluate(opa: str, texts: list, dialect_: str, pkg: tuple, name: str, inputs: list) -> list:
-    """OPA's 'allowed' decision for every input: set rules are allowed when empty, allow rules when true."""
+def evaluate(opa: str, texts: list, dialect_: str, pkg: tuple, name: str, inputs: list, boolean=False) -> list:
+    """OPA's 'allowed' decision for every input: set rules are allowed when empty, allow rules when true. With
+    ``boolean`` the rule's own value is tested for ``true`` whatever its name (used for isolation-spec rules)."""
     ref = "data." + ".".join(pkg + (name,))
-    if name == "allow":
+    if name == "allow" or boolean:
         expr = f"r := {ref} == true with input as x"
     else:
         expr = f"r := count({ref}) == 0 with input as x"
@@ -79,6 +80,6 @@ def evaluate(opa: str, texts: list, dialect_: str, pkg: tuple, name: str, inputs
         args.append(query)
         out = _run(args)
         if out.returncode != 0:
-            raise RuntimeError("opa eval failed: " + out.stderr.strip()[:500])
+            raise RuntimeError("opa eval failed: " + (out.stderr.strip() or out.stdout.strip())[:500])
     val = json.loads(out.stdout)["result"][0]["expressions"][0]["value"]
     return [bool(val.get(str(i), False)) for i in range(len(inputs))]

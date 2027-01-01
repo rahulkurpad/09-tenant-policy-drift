@@ -58,6 +58,68 @@ items contains c if { c := input.spec.containers[_] }
 items contains c if { c := input.spec.init[_] }
 violation contains msg if { c := items[_]; c.privileged; msg := sprintf("%v", [input.spec.name]) }
 """,
+    "numeric_comparisons": """package t
+allow if { input.n > 5; input.m <= 2.5 }
+allow if { not input.k >= 0 }
+allow if { object.get(input, "q", 3) < 4; 10 > input.z }
+""",
+    "numeric_comparison_across_types": """package t
+allow if { input.v < 1; input.v != false }
+allow if { input.w >= 2; not is_string(input.w) }
+""",
+    "array_length": """package t
+allow if { count(input.items) > 0; input.items[_] == "x" }
+allow if { count(input.tags) == 1 }
+allow if { not count(input.more) >= 1 }
+""",
+    "regular_expressions": """package t
+allow if { regex.match("^(ext|net\\\\.io)/v[0-9]+$", input.api) }
+allow if { input.img != "a@b:ff"; not regex.match("@[a-z]+:[a-f0-9]{2,}", input.img) }
+""",
+    "substring_and_any_affix": """package t
+allow if { contains(input.host, "*") }
+allow if { strings.any_prefix_match(input.img, ["reg.io/", "x/"]); not strings.any_suffix_match(input.img, ":latest") }
+""",
+    "type_tests": """package t
+allow if { is_number(input.v); input.v > 1 }
+allow if { is_string(input.w); not is_null(input.u) }
+allow if { is_array(input.a); input.b == 1 }
+""",
+    "boolean_values": """package t
+allow if { x := input.n > 5; x == false }
+allow if { b := regex.match("^a", input.s); b }
+allow if { c := startswith(input.s, "b"); c == false; input.n == 2 }
+""",
+    "comparison_as_rule_value": """package t
+allow := input.n >= 3
+""",
+    "functions_with_several_values": """package t
+level(r) := 3 if { r == "admin" }
+level(r) := 2 if { r == "editor" }
+level(r) := 1 if { not r in {"admin", "editor"} }
+allow if { level(input.role) >= 2 }
+allow if { level(input.role) == 1; input.n < 0 }
+""",
+    "rule_values_and_defaults": """package t
+default tier := "free"
+tier := "paid" if { input.plan == "p" }
+allow if { tier == "free"; input.n < 3 }
+allow if { tier == "paid"; input.ok }
+""",
+    "else_chains": """package t
+mode := "strict" if { input.env == "prod" } else := "lax" if { input.env == "dev" } else := "none"
+allow if { mode == "lax" }
+allow if { mode == "none"; input.flag }
+""",
+    "some_in_and_every": """package t
+allow if { some r in input.roles; r == "admin" }
+allow if { "auditor" in input.roles; every t in input.tags { t != "secret" } }
+allow if { some i, r in input.roles; i == 1; r == "x" }
+""",
+    "field_in_input_array": """package t
+allow if { input.tenant in input.user.tenants; input.tenant != "root" }
+allow if { not input.other in input.user.tenants; input.user.admin == true }
+""",
     "imported_helper": """package t
 import data.lib.x.is_update
 violation contains {"msg": "m"} if { not is_update(input.review); input.review.kind == "Pod" }
@@ -88,6 +150,13 @@ def test_construct_agrees_with_opa(name):
     check(texts)
 
 
+def test_conflicting_values_are_an_opa_error():
+    """The refused conflict is real: OPA reports an error for an input on which both definitions apply."""
+    text = 'package t\nf(x) := 1 if { x == "a" }\nf(x) := 2 if { startswith(x, "a") }\nallow if { f(input.s) == 1 }\n'
+    with pytest.raises(RuntimeError, match="conflict"):
+        O.evaluate(OPA, [text], "v1", ("t",), "allow", [{"s": "a"}])
+
+
 def test_fixed_parameters_are_folded():
     text = """package t
 violation contains "m" if {
@@ -106,10 +175,14 @@ def test_v0_syntax_is_accepted():
 
 @pytest.mark.parametrize("text,construct", [
     ('allow if { [x | x := input.a[_]] == [] }', "comprehension"),
-    ('allow if { regex.match("a", input.a) }', "builtin regex.match"),
-    ('allow if { input.a > 1 }', "builtin gt"),
-    ('allow if { input.a == 1 } else := false', "else"),
-    ('allow if { every x in input.a { x == 1 } }', "every"),
+    ('allow if { regex.match("(?i)a", input.a) }', "regex syntax"),
+    ('allow if { regex.match(input.p, input.a) }', "regex.match with a non-literal pattern"),
+    ('allow if { input.a > input.b }', "order comparison of two input values"),
+    ('allow if { input.a > "m" }', "order comparison with a non-numeric literal"),
+    ('allow if { input.a + 1 > 2 }', "builtin plus"),
+    ('f(x) := 1 if { x == "a" }\nf(x) := 2 if { startswith(x, "a") }\nallow if { f(input.s) == 1 }',
+     "function with conflicting values"),
+    ('r := input.a if { input.k }\nr := input.b if { input.j }\nallow if { r == 1 }', "rule with conflicting values"),
     ('allow if { data.cfg.on }', "data reference"),
     ('allow if { k := input.key; input.obj[k] == 1 }', "dynamic key"),
 ])

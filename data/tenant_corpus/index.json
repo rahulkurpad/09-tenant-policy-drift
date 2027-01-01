@@ -1,0 +1,56 @@
+{
+ "change_kinds": [
+  "refactor",
+  "role_change",
+  "delegation",
+  "admin_exception",
+  "ownership_change",
+  "deny_rule",
+  "latent_escalation",
+  "sharing",
+  "threshold"
+ ],
+ "description": "Author-created multi-tenant Rego authorization corpus with isolation specifications.",
+ "labels": [
+  "equivalent",
+  "restrictive",
+  "benign_permissive",
+  "latent",
+  "dangerous"
+ ],
+ "license": "CC BY 4.0 (see LICENSE-DATA at the study root)",
+ "scenarios": [
+  {
+   "scenario": "documents",
+   "variants": 8
+  },
+  {
+   "scenario": "projects",
+   "variants": 8
+  },
+  {
+   "scenario": "billing",
+   "variants": 7
+  },
+  {
+   "scenario": "storage",
+   "variants": 7
+  },
+  {
+   "scenario": "pipelines",
+   "variants": 7
+  },
+  {
+   "scenario": "support",
+   "variants": 7
+  },
+  {
+   "scenario": "analytics",
+   "variants": 7
+  },
+  {
+   "scenario": "secrets",
+   "variants": 7
+  }
+ ]
+}

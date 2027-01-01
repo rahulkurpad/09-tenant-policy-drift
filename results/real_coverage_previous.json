@@ -1,0 +1,608 @@
+{
+ "files": [
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/allowedrepos/src.rego",
+   "sha256": "1ac9d51e622f2e31",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/allowedreposv2/src.rego",
+   "sha256": "f3d4529e510a019f",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/automount-serviceaccount-token/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "bounded"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/automount-serviceaccount-token/src.rego",
+   "sha256": "e141aa4be9233b95",
+   "tier": "bounded"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/block-endpoint-edit-default-role/src.rego",
+   "sha256": "57fadff3882b9730",
+   "tier": "bounded"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/block-loadbalancer-services/src.rego",
+   "sha256": "74bcec08f13879cb",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/block-nodeport-services/src.rego",
+   "sha256": "8527bc613fb85363",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/block-wildcard-ingress/src.rego",
+   "sha256": "7c26d75ab1331fdb",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerlimits/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerlimits/src.rego",
+   "sha256": "4c02b8b689d7fc6e",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerrequests/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerrequests/src.rego",
+   "sha256": "5cbd020a94df5f8b",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerresourceratios/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerresourceratios/src.rego",
+   "sha256": "80c0a2428a33a9ff",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerresources/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/containerresources/src.rego",
+   "sha256": "baf09724e0cb7869",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/disallowanonymous/src.rego",
+   "sha256": "406b5b5106eaab61",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/disallowedrepos/src.rego",
+   "sha256": "2dd42580e7af14ce",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/disallowedtags/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/disallowedtags/src.rego",
+   "sha256": "e631d2aaaa2f6797",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/disallowinteractive/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/disallowinteractive/src.rego",
+   "sha256": "19069bdd8b853da8",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/ephemeralstoragelimit/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/ephemeralstoragelimit/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/ephemeralstoragelimit/src.rego",
+   "sha256": "bd3ea002793d3452",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/externalip/src.rego",
+   "sha256": "d9acf8a10f81c8fb",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/horizontalpodautoscaler/src.rego",
+   "sha256": "34df4633ff21f362",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/httpsonly/src.rego",
+   "sha256": "94090d0607945bf5",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/imagedigests/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/imagedigests/src.rego",
+   "sha256": "4b04fc5ba4d335c3",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/noupdateserviceaccount/src.rego",
+   "sha256": "5448fe82ca4fb134",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/poddisruptionbudget/src.rego",
+   "sha256": "7ec47095f8c2b410",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/replicalimits/src.rego",
+   "sha256": "61d25c795a153540",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/requiredannotations/src.rego",
+   "sha256": "111f22fa1c93132b",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/requiredlabels/src.rego",
+   "sha256": "208d2f1d44ce05be",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/requiredprobes/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/requiredprobes/src.rego",
+   "sha256": "8ace63ab415e82de",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/storageclass/src.rego",
+   "sha256": "95b5f80e374c8952",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/uniqueingresshost/src.rego",
+   "sha256": "5c4077dc9e70bc7a",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/uniqueserviceselector/src.rego",
+   "sha256": "3e8eff971f17916a",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/general/verifydeprecatedapi/src.rego",
+   "sha256": "94fb540e1ef18676",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/allow-privilege-escalation/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/allow-privilege-escalation/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/allow-privilege-escalation/src.rego",
+   "sha256": "94d1b5687106ca4f",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/apparmor/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/apparmor/src.rego",
+   "sha256": "576ba065a7cee020",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/capabilities/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/capabilities/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/capabilities/src.rego",
+   "sha256": "68f206a4b2dfafd8",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/flexvolume-drivers/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "bounded"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/flexvolume-drivers/src.rego",
+   "sha256": "437a566b82911ec3",
+   "tier": "bounded"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/forbidden-sysctls/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/forbidden-sysctls/src.rego",
+   "sha256": "f3918c94e2fbd862",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/fsgroup/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/fsgroup/src.rego",
+   "sha256": "64f4f1e5250433b1",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-filesystem/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-filesystem/src.rego",
+   "sha256": "7341a362eba34edc",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-namespaces/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-namespaces/src.rego",
+   "sha256": "260c563249d777f7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-network-ports/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-network-ports/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-network-ports/src.rego",
+   "sha256": "b33e9f13620080f9",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-probes-lifecycle/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-probes-lifecycle/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-probes-lifecycle/src.rego",
+   "sha256": "1250e2f44b454875",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-process/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-process/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/host-process/src.rego",
+   "sha256": "2c53a79d347d6389",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/privileged-containers/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/privileged-containers/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/privileged-containers/src.rego",
+   "sha256": "4afcb7e7d50fc600",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/proc-mount/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/proc-mount/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/proc-mount/src.rego",
+   "sha256": "64afe19825183967",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/read-only-root-filesystem/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/read-only-root-filesystem/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/read-only-root-filesystem/src.rego",
+   "sha256": "6cc6eab4502c0b38",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/seccomp/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/seccomp/src.rego",
+   "sha256": "39afcb2c34d79f3f",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/seccompv2/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/seccompv2/src.rego",
+   "sha256": "0a73dba7dcc16fb3",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/selinux/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/selinux/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/selinux/src.rego",
+   "sha256": "b8635fcd642606a7",
+   "tier": "fixed_parameters"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/users/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/users/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/users/src.rego",
+   "sha256": "55e64d7b5b518c57",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/volumes/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/pod-security-policy/volumes/src.rego",
+   "sha256": "a420865c8596ce91",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/rego/lib_exclude_update/lib_exclude_update.rego",
+   "sha256": "b09a04c57f12e0e7",
+   "tier": "exact"
+  },
+  {
+   "corpus": "gatekeeper-library",
+   "file": "src/rego/lib_exempt_container/lib_exempt_container.rego",
+   "sha256": "2f922d8a94b06b0d",
+   "tier": "unsupported"
+  },
+  {
+   "corpus": "opa-envoy-plugin",
+   "file": "examples/grpc/policy.rego",
+   "sha256": "038327a61bbfe2aa",
+   "tier": "exact"
+  }
+ ],
+ "note": "File tiers and summary of the previous front end (before numeric comparisons, regular expressions, Boolean values, several-valued rules, membership in input arrays, some/every), kept to measure the coverage change.",
+ "summary": {
+  "bundles": 52,
+  "bundles_supported_any": 15,
+  "bundles_supported_symbolic": 7,
+  "distinct_files": 52,
+  "entries_with_entry_rule": 50,
+  "files": 92,
+  "opa_mismatch_concrete": 0,
+  "opa_mismatch_model": 0,
+  "opa_requests": 57824,
+  "remaining_blockers_by_file": {
+   "builtin concat": 1,
+   "builtin contains": 1,
+   "builtin gt": 5,
+   "builtin gte": 1,
+   "builtin is_number": 4,
+   "builtin is_string": 4,
+   "builtin lower": 1,
+   "builtin lt": 2,
+   "builtin lte": 4,
+   "builtin regex.match": 3,
+   "builtin split": 1,
+   "builtin strings.any_prefix_match": 1,
+   "builtin trim_suffix": 16,
+   "call of a non-function rule": 1,
+   "comparison of object.get results": 1,
+   "comprehension": 10,
+   "data reference": 1,
+   "dynamic key": 10,
+   "else": 1,
+   "function argument pattern": 5,
+   "function with several value-producing branches": 9,
+   "multi-segment rule head": 4,
+   "no sample constraint": 1,
+   "non-boolean rule value": 3,
+   "ref on a non-variable": 1,
+   "ref segment": 5
+  },
+  "tiers": {
+   "bounded": 5,
+   "exact": 22,
+   "fixed_parameters": 11,
+   "unsupported": 54
+  },
+  "tiers_distinct": {
+   "bounded": 4,
+   "exact": 4,
+   "fixed_parameters": 8,
+   "unsupported": 36
+  }
+ }
+}

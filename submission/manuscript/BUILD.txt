@@ -1,0 +1,4 @@
+Main file: paper.tex. Build with the IEEE Access LaTeX template ACCESS_latex_template_20260513 (SHA-256 60c7efc9db8ac9e8bdb31c550ad4e03cb6f258a878ececc0bc690b6203e45a67),
+downloaded from https://ieeeaccess.ieee.org/wp-content/uploads/2026/05/ACCESS_latex_template_20260513-1-1.zip, with every file of its ACCESS_latex_template_20260513/ folder except access.tex and
+access.pdf copied into this directory: pdflatex paper; bibtex paper; pdflatex paper; pdflatex paper. paper.bbl is
+included for builds without BibTeX. paper.pdf is the PDF built from this source with TeX Live 2025 pdfTeX 1.40.26.

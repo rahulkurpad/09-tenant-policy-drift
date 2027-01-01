@@ -27,6 +27,10 @@ License: CC BY 4.0 (`LICENSE-DATA`). Code is Apache-2.0 and manuscript text CC B
 | `results/run_compare.json` | Comparison of run 3 and run 4 on the shared columns |
 | `results/explanation_examples.md` | Explanation output for the example policies |
 | `data/examples/*.rego`, `spec.json` | Three hand-written policy versions and the isolation spec |
+| `data/tenant_corpus/` | Author-created multi-tenant Rego corpus: 8 scenarios, each with `base.rego`, `spec.rego` (isolation spec as rule `breach`), `manifest.json` (English spec, variant edits, change kind, intended label, provenance) and `variants/*.rego`. Built from `scripts/build_tenant_corpus.py`; `--check` verifies the files. Written for this study, not taken from any system, not production evidence |
+| `results/tenant_corpus.json` | Per variant: computed and intended label, drift, danger and latent volumes, per-gate result with CPU time and peak memory, OPA request and mismatch counts |
+| `results/tenant_scaling.json` | Generated tenant policies (4 to 128 tenants, 3 seeds, 3 edits): per-gate result, CPU time, peak memory, OPA checks |
+| `results/real_coverage_previous.json`, `results/real_pairs_previous.json` | Coverage tiers and graph-gate outcomes of the previous front end, kept to measure the change |
 
 ## Generation
 
@@ -50,6 +54,14 @@ library versions reproduce labels, flags and volumes exactly; timings vary.
 | `flag_<gate>`, `ms_<gate>` | Gate decision (1 = alert) and time in ms, for text, text_nc, canonical, lint, sample_1k, sample_10k, boundary_1k (targeted sampler), graph, bdd, smt (Z3), exhaustive |
 | `expl_hit_top`, `expl_hit_any`, `expl_n_culprits`, `expl_precision` | Whether the explanation names the edited rule; empty unless the edit is dangerous |
 | `expl_base_hit`, `expl_base_n`, `expl_base_precision` | The same for a plain rule diff (new allow rules and removed deny rules) |
+
+## Tenant corpus
+
+Principals carry tenants, roles, identifiers and attributes (clearance, MFA age, service-account names); resources carry
+tenants, owners, previous owners, transfer states, sensitivity and retention locks; actions are per scenario. Changes
+cover role changes, delegation, admin and break-glass exceptions, ownership transfer, deny rules, sharing, numeric
+thresholds and latent escalation. Intended labels are the author's; computed labels come from the BDD over the joint
+domain and are checked against OPA. Four computed labels differ from the intended ones and are kept as written.
 
 ## Known biases
 

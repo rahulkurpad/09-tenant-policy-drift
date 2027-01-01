@@ -39,7 +39,7 @@ def test_submission_package_files_and_claims():
 
 def test_algorithm_returns_after_constant_decisions():
     tex = (ROOT / "paper" / "paper.tex").read_text()
-    alg = tex[tex.index("\\begin{algorithmic}"):tex.index("\\end{algorithmic}")]
+    alg = tex[tex.index("\\begin{algorithm}"):tex.index("\\end{algorithm}")]
     assert "never refine further" in alg
 
 
@@ -56,11 +56,13 @@ def _expand(tex):
     return re.sub(r"\s+", " ", tex.replace("~", " "))
 
 
-def _overbroad(text, usable):
-    """Clauses that state gate agreement or completion on real pairs more broadly than the per-gate counts allow."""
+def _overbroad(text, usable, graph_all=False):
+    """Clauses that state gate agreement or completion on real pairs more broadly than the per-gate counts allow.
+    ``graph_all``: the graph gate did finish every pair, so saying so is not overbroad."""
     import re
-    bad = [
-        r"\bgraph (gate|method|engine)s?\b(?![^.;]{0,30}\bnot\b)[^.;]{0,40}\b(finish\w*|complet\w*)\b[^.;]{0,15}\b(all|every)\b",
+    bad = [] if graph_all else [
+        r"\bgraph (gate|method|engine)s?\b(?![^.;]{0,30}\bnot\b)[^.;]{0,40}\b(finish\w*|complet\w*)\b[^.;]{0,15}\b(all|every)\b"]
+    bad += [
         r"\b(all|four|the|exact)( four)?( exact)? gates (finish\w*|complet\w*) (on )?(all|every)\b",
         rf"\bgates agree\w*( with each other)?( and with OPA)? on (all |every )?{usable}\b",
         r"\bexact gates agree and OPA\b",
@@ -82,9 +84,8 @@ def test_real_pair_agreement_is_scoped_to_completed_gates():
     usable, done = _real_counts()
     gen = (ROOT / "paper" / "generated" / "numbers_real.tex").read_text()
     for k, v in done.items():
-        assert f"\\newcommand{{\\pairsDone{k.capitalize()}}}{{{v}}}" in gen, k
-    assert done["graph"] < usable and done["dense"] < usable
-    # The check must catch the wording it guards against.
+        assert f"\\newcommand{{\\pairsDone{k.replace('_', '').capitalize()}}}{{{v}}}" in gen, k
+    assert done["dense"] < usable
     for old in ("the exact gates agree and OPA matches the model on all 64,754 requests checked",
                 f"the exact gates agree with each other and with OPA on {usable} real and controlled version pairs",
                 "On 67 pairs the graph gate finished all of them and the gates agree",
@@ -96,7 +97,7 @@ def test_real_pair_agreement_is_scoped_to_completed_gates():
               *sorted((ROOT / "submission").glob("*.md"))]:
         docs[str(p.relative_to(ROOT))] = " ".join(p.read_text().split())
     for name, text in docs.items():
-        assert _overbroad(text, usable) == [], name
+        assert _overbroad(text, usable, done["graph"] == usable) == [], name
     abstract = tex[tex.index("\\begin{abstract}"):tex.index("\\end{abstract}")]
     concl = tex[tex.index("\\section{Conclusion}"):tex.index("\\section*{Acknowledgment}")]
     for name, text in (("abstract", abstract), ("conclusion", concl), ("README.md", docs["README.md"]),
@@ -112,5 +113,34 @@ def test_real_pair_claims_in_built_pdfs():
     for pdf in (ROOT / "paper" / "paper.pdf", ROOT / "submission" / "manuscript" / "paper.pdf"):
         text = " ".join(" ".join(pg.extract_text() or "" for pg in pypdf.PdfReader(pdf).pages).split())
         text = text.replace("- ", "")
-        assert _overbroad(text, usable) == [], pdf.name
+        assert _overbroad(text, usable, done["graph"] == usable) == [], pdf.name
         assert f"graph gate {done['graph']}" in text, pdf.name
+
+
+TEMPLATE_SHA256 = "60c7efc9db8ac9e8bdb31c550ad4e03cb6f258a878ececc0bc690b6203e45a67"
+
+
+def test_manuscript_uses_the_official_ieee_access_template():
+    import hashlib
+    import re
+    import zipfile
+    tex = (ROOT / "paper" / "paper.tex").read_text()
+    assert tex.startswith("\\documentclass{ieeeaccess}")
+    assert "IEEEtran}" not in tex.split("\n")[0]
+    assert tex.index("\\end{keywords}") < tex.index("\\maketitle") < tex.index("\\section{Introduction}")
+    assert "\\begin{IEEEbiographynophoto}{Rahul Kurpad}" in tex and "\\EOD" in tex
+    kw = re.search(r"\\begin\{keywords\}(.*?)\\end\{keywords\}", tex, re.S).group(1).split(",")
+    assert 3 <= len(kw) <= 10
+    assert TEMPLATE_SHA256 in (ROOT / "scripts" / "build_access.sh").read_text()
+    sub = ROOT / "submission"
+    assert TEMPLATE_SHA256 in (sub / "manuscript" / "BUILD.txt").read_text()
+    assert (sub / "manuscript" / "paper.tex").read_text() == tex
+    assert (sub / "manuscript" / "paper.pdf").read_bytes() == (ROOT / "paper" / "paper.pdf").read_bytes()
+    z = (sub / "source.zip").read_bytes()
+    assert hashlib.sha256(z).hexdigest() in (sub / "source.zip.sha256").read_text()
+    assert len(z) < 40 * 1024 * 1024 and (ROOT / "paper" / "paper.pdf").stat().st_size < 40 * 1024 * 1024
+    with zipfile.ZipFile(sub / "source.zip") as zf:
+        names = set(zf.namelist())
+        assert {"paper.tex", "paper.bbl", "references.bib", "paper.pdf", "BUILD.txt"} <= names
+        assert "ieeeaccess.cls" not in names
+        assert zf.read("paper.pdf") == (ROOT / "paper" / "paper.pdf").read_bytes()

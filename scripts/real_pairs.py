@@ -14,21 +14,22 @@ prefixes one with ``not``, ``drop_definition`` deletes one definition of a rule 
 swaps two adjacent conditions (expected equivalent; kept only if OPA accepts the result), ``change_literal`` appends
 ``-x`` to one string literal in an entry rule condition.
 
-For every pair the graph, BDD, Z3 and dense gates are run on the joint domain (dense only up to 2e7 points). OPA
+For every pair the graph gate (memoised, and the plain refinement tree of earlier runs as `graph_tree`), the BDD,
+Z3 and dense gates are run on the joint domain (dense only up to 2e7 points), each in a forked child with a 120 s CPU-time
+budget and its own time and peak-memory reading (`tpdrift.real.measure`). OPA
 evaluates both versions on the original text at every domain point when there are at most 4096, otherwise at points
-inside and just outside each drift cell found by the graph gate (or the BDD when the graph gate is too large) plus
+inside and just outside the first 400 drift cells listed by the graph gate (none when it did not finish) plus
 512 seeded random points; the model's decisions are compared with OPA's for both versions.
 """
 from __future__ import annotations
 
 import hashlib
+import multiprocessing as mp
 import json
-import signal
 import random
 import re
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,7 @@ from real_coverage import sample_parameters  # noqa: E402
 from tpdrift.real import formula as FM  # noqa: E402
 from tpdrift.real import front as F  # noqa: E402
 from tpdrift.real import gates as G  # noqa: E402
+from tpdrift.real import measure as M  # noqa: E402
 from tpdrift.real import opa as O  # noqa: E402
 
 GK = ROOT / ".tools" / "real" / "gatekeeper-library"
@@ -103,42 +105,41 @@ def both(opa, old, new, fixed_new):
 
 
 GATE_SECONDS = 120
+CHECK_CELLS = 400
+GATES = ("graph", "graph_tree", "bdd", "smt", "dense")
 
 
-class Timeout(Exception):
-    pass
+def _graph(dom, go, gn, kind, memo):
+    r, cells, _ = G.graph_compare(dom, go, gn, kind, memo=memo, max_cells=CHECK_CELLS if memo else 0)
+    return r, cells
 
 
-def _alarm(signum, frame):
-    raise Timeout()
-
-
-def timed(fn, *a):
-    """Run one gate under a wall-clock budget; returns (result, seconds) or raises Timeout."""
-    signal.signal(signal.SIGALRM, _alarm)
-    signal.alarm(GATE_SECONDS)
-    t = time.perf_counter()
-    try:
-        return fn(*a), round(time.perf_counter() - t, 4)
-    finally:
-        signal.alarm(0)
-
-
-def run_gates(dom, go, gn, kind):
+def run_gates(dom, go, gn, kind, budget=GATE_SECONDS):
+    """Every gate in its own forked child under the same CPU-time budget (``tpdrift.real.measure``), with time and
+    peak memory reported separately. ``graph`` is the memoised refinement (``gates.Dag``); ``graph_tree`` is the
+    plain refinement tree of earlier runs, kept to measure the change."""
     res, cells = {}, None
-    try:
-        (r, cells, _), sec = timed(G.graph_compare, dom, go, gn, kind)
-        res["graph"] = {**r, "seconds": sec}
-    except G.TooLarge as ex:
-        res["graph"] = {"too_large": int(str(ex))}
-    except Timeout:
-        res["graph"] = {"timeout": GATE_SECONDS}
-    for name, fn in (("bdd", G.bdd_compare), ("smt", G.smt_compare), ("dense", G.dense_compare)):
-        try:
-            r, sec = timed(fn, dom, go, gn)
-            res[name] = None if r is None else {**r, "seconds": sec}
-        except Timeout:
-            res[name] = {"timeout": GATE_SECONDS}
+    calls = {"graph": (_graph, (dom, go, gn, kind, True)), "graph_tree": (_graph, (dom, go, gn, kind, False)),
+             "bdd": (G.bdd_compare, (dom, go, gn)), "smt": (G.smt_compare, (dom, go, gn)),
+             "dense": (G.dense_compare, (dom, go, gn))}
+    for name in GATES:
+        fn, args = calls[name]
+        m = M.run(fn, args, budget)
+        mem = {"peak_rss_mb": m["peak_rss_mb"], "rss_growth_mb": m["rss_growth_mb"]}
+        if m["status"] == "timeout":
+            res[name] = {"timeout": budget, **mem}
+            continue
+        if m["status"] == "error":
+            if m["error"] and m["error"].startswith("TooLarge"):
+                res[name] = {"too_large": int(m["error"].split(":")[1]), **mem}
+                continue
+            raise RuntimeError(f"gate {name} failed: {m['error']}")
+        r = m["result"]
+        if name.startswith("graph"):
+            r, c = r
+            if name == "graph":
+                cells = c
+        res[name] = None if r is None else {**r, "seconds": m["seconds"], "wall_seconds": m["wall_seconds"], **mem}
     return res, cells
 
 
@@ -284,6 +285,27 @@ def controlled(text, op, rng):
     return "\n".join(lines[:s] + lines[e + 1:])
 
 
+WORKERS = 8
+
+
+def pair_rng(meta):
+    """Seeded by the pair itself, so OPA check points do not depend on run order or parallelism."""
+    k = json.dumps([meta["bundle"], meta.get("new_commit"), meta.get("operator")])
+    return random.Random(int(hashlib.sha256(k.encode()).hexdigest()[:12], 16))
+
+
+def _task(arg):
+    opa, (meta, label, old, new, fixed, err) = arg
+    try:
+        r = evaluate_pair(opa, label, old, new, fixed, pair_rng(meta), meta)
+    except (ValueError, RuntimeError) as ex:
+        r = {**meta, "label": label, "usable": False, "reason": err + str(ex)[:60]}
+    key = meta.get("operator") or meta["new_commit"][:8]
+    print(meta["bundle"], key, r.get("usable"), r.get("reason") or (r["equivalent"], r["opa"]["mismatches"]),
+          {g: (v.get("seconds") if v else None) for g, v in (r.get("gates") or {}).items()}, flush=True)
+    return r
+
+
 def main():
     out = ROOT / "results" / "real_pairs.json"
     if "--out" in sys.argv:
@@ -297,8 +319,7 @@ def main():
                        and any(e["supported"] for e in b["entries"]))
     if "--bundles" in sys.argv:
         supported = sys.argv[sys.argv.index("--bundles") + 1].split(",")
-    rng = random.Random(9)
-    rows = []
+    tasks = []
     for d in supported:
         commits = [c for c in git("log", "--format=%H", "--first-parent", "--", d).split("\n") if c]
         for c in commits:
@@ -311,12 +332,7 @@ def main():
                 continue
             meta = {"source": "history", "bundle": d, "old_commit": p, "new_commit": c,
                     "date": git("show", "-s", "--format=%as", c).strip()}
-            try:
-                r = evaluate_pair(opa, "history", old, new, params_at(opa, c, d), rng, meta)
-            except (ValueError, RuntimeError) as ex:
-                r = {**meta, "label": "history", "usable": False, "reason": "opa: " + str(ex)[:60]}
-            rows.append(r)
-            print(d, c[:8], r.get("usable"), r.get("reason") or (r["equivalent"], r["opa"]["mismatches"]))
+            tasks.append((meta, "history", old, new, params_at(opa, c, d), "opa: "))
         base = files_at(head, d)
         fixed = params_at(opa, head, d)
         main_file = "src.rego" if "src.rego" in base else sorted(base)[0]
@@ -329,12 +345,10 @@ def main():
             new[main_file] = t
             meta = {"source": "controlled", "bundle": d, "operator": op, "old_commit": head,
                     "edit_sha256": hashlib.sha256(t.encode()).hexdigest()[:16]}
-            try:
-                r = evaluate_pair(opa, "controlled", base, new, fixed, rng, meta)
-            except (ValueError, RuntimeError) as ex:
-                r = {**meta, "label": "controlled", "usable": False, "reason": "opa rejects edit: " + str(ex)[:60]}
-            rows.append(r)
-            print(d, op, r.get("usable"), r.get("reason") or (r["equivalent"], r["opa"]["mismatches"]))
+            tasks.append((meta, "controlled", base, new, fixed, "opa rejects edit: "))
+    workers = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else WORKERS
+    with mp.get_context("fork").Pool(workers) as pool:
+        rows = list(pool.imap(_task, [(opa, t) for t in tasks], chunksize=1))
     use = [r for r in rows if r["usable"]]
     summary = {
         "pairs": len(rows), "usable": len(use),
@@ -345,7 +359,7 @@ def main():
         "restrictive": sum(r["restrictive"] for r in use),
         "gates_agree": sum(r["gates_agree"] for r in use),
         "decided": sum(r["decided"] for r in use),
-        "completed_by_gate": {k: sum(k in r["gates_completed"] for r in use) for k in ("graph", "bdd", "smt", "dense")},
+        "completed_by_gate": {k: sum(k in r["gates_completed"] for r in use) for k in GATES},
         "opa_requests": sum(r["opa"]["requests"] for r in use),
         "opa_decisions": sum(r["opa"]["decisions"] for r in use),
         "opa_mismatches": sum(r["opa"]["mismatches"] for r in use),

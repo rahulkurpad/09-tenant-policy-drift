@@ -1,21 +1,28 @@
 """Propositional decision formulas over input paths, their finite domain, and concrete evaluation.
 
 A formula is built from ``In(path, keys, neg)`` (the value at an ``input`` path is, or with ``neg`` is not, one of
-``keys``), ``Same(a, b)`` (the values at two paths are equal), ``And``, ``Or``, ``Not`` and ``Const``. A path value
+``keys``), ``Str(path, op, lit)`` (a test of one value: string prefix, suffix, substring or RE2 search, an order
+comparison with a number in OPA's total order of values, or a type test; see ``test_holds``), ``Same(a, b)`` (the
+values at two paths are equal), ``And``, ``Or``, ``Not`` and ``Const``. A path value
 is a canonical JSON key or ``UNDEF`` (the path is absent). Paths stay separate attributes: two tenant fields compared
 by ``Same`` remain two attributes here, and only the graph engine fuses them.
 
 ``Domain`` gives every path a finite value list: ``UNDEF``, every literal the formulas compare it with, and fresh
 values that equal no literal (one per path, or one per path in a ``Same`` group so that every equality pattern of the
 group is realisable). For formulas in this language that list is exact: a request whose values are not literals
-behaves like the request with fresh values in the same equality pattern. Intermediate objects on modelled paths are
+behaves like the request with fresh values in the same equality pattern. A path with tests other than prefix and
+suffix gets witnesses instead (``Domain._witnesses``): one value for every combination of test outcomes that some
+JSON value realises. Intermediate objects on modelled paths are
 assumed present, which is the one restriction of the input space; ``Domain.request`` builds OPA inputs that way.
 """
 from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import product
+
+from . import relang
 
 UNDEF = "\x00undef"
 LEN = "\x00len"          # path segment: the length of the array at the parent path
@@ -60,7 +67,13 @@ class In:
 
 @dataclass(frozen=True)
 class Str:
-    """The value at ``path`` is a string that starts (``op='prefix'``) or ends (``op='suffix'``) with ``lit``."""
+    """A test of the value at ``path`` (see ``test_holds`` for the exact meaning of each ``op``).
+
+    ``prefix``, ``suffix``, ``contains`` (literal string ``lit``) and ``regex`` (RE2 pattern ``lit``, unanchored
+    search) hold only for strings; ``lt``, ``le``, ``gt``, ``ge`` compare with the number whose key is ``lit`` in
+    OPA's order (null < booleans < numbers < strings < arrays < objects); ``type`` holds when the JSON type is
+    ``lit`` (``string``, ``number``, ``boolean``, ``null``, ``array``, ``object``).
+    """
     path: tuple
     op: str
     lit: str
@@ -134,13 +147,64 @@ def atoms(f):
         yield from atoms(f.item)
 
 
-def str_holds(k: str, op: str, lit: str) -> bool:
+STRING_OPS = ("prefix", "suffix", "contains", "regex")
+ORDER_OPS = ("lt", "le", "gt", "ge")
+TYPES = ("null", "boolean", "number", "string", "array", "object")
+
+
+def type_name(v) -> str:
+    if v is None:
+        return "null"
+    if isinstance(v, bool):
+        return "boolean"
+    if isinstance(v, (int, float)):
+        return "number"
+    if isinstance(v, str):
+        return "string"
+    return "array" if isinstance(v, list) else "object"
+
+
+def opa_order(a, b) -> int:
+    """-1, 0 or 1 as OPA orders two JSON values; only scalars are compared within their type (arrays and objects
+    are ordered only against other types, which is all an order test with a numeric literal needs)."""
+    ra, rb = TYPES.index(type_name(a)), TYPES.index(type_name(b))
+    if ra != rb:
+        return -1 if ra < rb else 1
+    if ra >= 4:
+        raise ValueError("order of two composite values is not modelled")
+    if isinstance(a, str):            # Go compares strings by bytes; UTF-8 keeps code-point order
+        return (a > b) - (a < b)
+    return (a > b) - (a < b)
+
+
+@lru_cache(maxsize=None)
+def _nfa(op, lit):
+    return relang.NFA(relang.language(op, lit))
+
+
+def test_holds(k: str, op: str, lit: str) -> bool:
     if k == UNDEF or k.startswith("\x00"):
         return False
     v = unkey(k)
-    if not isinstance(v, str):
-        return False                      # OPA: a type error in a builtin makes the expression undefined
-    return v.startswith(lit) if op == "prefix" else v.endswith(lit)
+    if op in STRING_OPS:
+        if not isinstance(v, str):
+            return False                  # OPA: a type error in a builtin makes the expression undefined
+        if op == "prefix":
+            return v.startswith(lit)
+        if op == "suffix":
+            return v.endswith(lit)
+        if op == "contains":
+            return lit in v
+        return _nfa("regex", lit).matches(v)
+    if op in ORDER_OPS:
+        c = opa_order(v, unkey(lit))
+        return {"lt": c < 0, "le": c <= 0, "gt": c > 0, "ge": c >= 0}[op]
+    if op == "type":
+        return type_name(v) == lit
+    raise ValueError(op)
+
+
+str_holds = test_holds
 
 
 # ---------------------------------------------------------------- concrete evaluation
@@ -191,7 +255,8 @@ class Domain:
 
     Leaf paths get ``UNDEF``, their literals and fresh values; array lengths (``path + (LEN,)``) get ``UNDEF`` and
     ``0..BOUND``; leaves that are array elements cannot be undefined while the element exists, so they get no
-    ``UNDEF``. A path that is a prefix of another path is an object (or an array, when it has a length). An object
+    ``UNDEF`` (in a ``Same`` group with fields the lists then differ only by ``UNDEF``, and gates compare values,
+    not positions). A path that is a prefix of another path is an object (or an array, when it has a length). An object
     that a formula tests itself (``has_field``, truthiness) gets a state attribute ``path + (STATE,)`` with values
     absent, each scalar literal it is compared with, and ``OBJECT``; every atom below it is guarded by that state,
     so a non-object state makes the descendants undefined (``simplify``). Objects that no formula tests are always
@@ -259,19 +324,22 @@ class Domain:
                 self.values[g[0]] = (sc + (OBJECT,)) if isinstance(o[-1], int) else (UNDEF,) + sc + (OBJECT,)
                 continue
             ks = set().union(*(lits[p] for p in g)) - {UNDEF}
+            nfresh = len(g)
             if any(p in strs for p in g):
                 if len(g) > 1:
-                    raise DomainError("string prefix or suffix test on a path compared with another path")
-                ks |= self._string_witnesses(ks, strs[g[0]])
+                    raise DomainError("value test on a path compared with another path")
+                if all(op in ("prefix", "suffix") for op, _ in strs[g[0]]):
+                    ks |= self._string_witnesses(ks, strs[g[0]])
+                else:
+                    ks |= self._witnesses(ks, strs[g[0]])
+                    nfresh = 0
             fresh, i = [], 0
-            while len(fresh) < len(g):
+            while len(fresh) < nfresh:
                 k = key(f"other{i}")
                 i += 1
                 if k not in ks:
                     fresh.append(k)
             vals = tuple(sorted(ks)) + tuple(fresh)
-            if len({isinstance(p[-1], int) for p in g}) > 1:
-                raise DomainError("array element compared with a field that can be undefined")
             for p in g:
                 self.values[p] = vals if isinstance(p[-1], int) else (UNDEF,) + vals
         self.sizes = tuple(len(self.values[p]) for p in self.paths)
@@ -299,6 +367,55 @@ class Domain:
         while key(n) in ks:
             n += 1
         out.add(key(n))
+        return out
+
+    @staticmethod
+    def _witnesses(ks, tests):
+        """Non-literal values realising every combination of outcomes of ``tests`` that a non-literal JSON value
+        realises (a literal is in the domain already).
+
+        Candidates cover each kind of value: strings from the product automaton of the string tests and of
+        equality with each string literal (``relang.witnesses``, complete for strings); numbers at each order
+        threshold and numeric literal, between consecutive ones and beyond both ends (every number lies in one of
+        those intervals or is a threshold); ``null``, ``true`` and ``false``; and an array and an object when a type
+        test is present (otherwise they test like a non-literal string). One candidate is kept per outcome vector.
+        """
+        tests = sorted(tests)
+        lit_vals = [unkey(k) for k in ks]
+        cands = []
+        str_tests = [(op, lit) for op, lit in tests if op in STRING_OPS]
+        str_lits = sorted(v for v in lit_vals if isinstance(v, str))
+        try:
+            langs = [relang.language(op, lit) for op, lit in str_tests] + \
+                [relang.language("equal", v) for v in str_lits]
+            ws = relang.witnesses(langs)
+        except relang.RegexUnsupported as ex:
+            raise DomainError(str(ex))
+        n = len(str_tests)
+        cands += [w for vec, w in sorted(ws.items(), key=lambda x: (len(x[1]), x[1])) if not any(vec[n:])]
+        nums = sorted({unkey(lit) for op, lit in tests if op in ORDER_OPS} |
+                      {v for v in lit_vals if type_name(v) == "number"})
+        if nums:
+            cands += [nums[0] - 1, nums[-1] + 1] + nums
+            for a, b in zip(nums, nums[1:]):
+                m = (a + b) / 2
+                if not a < m < b:
+                    raise DomainError("numeric thresholds too close to separate")
+                cands.append(m)
+        else:
+            cands.append(7)
+        cands += [None, True, False]
+        if any(op == "type" for op, _ in tests):
+            cands += [["w"], {"w": 0}]
+        out, seen = set(), set()
+        for c in cands:
+            k = key(c)
+            if k in ks:
+                continue
+            sig = tuple(test_holds(k, op, lit) for op, lit in tests)
+            if sig not in seen:
+                seen.add(sig)
+                out.add(k)
         return out
 
     def simplify(self, f):

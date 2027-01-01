@@ -4,6 +4,196 @@
  "corpus": "gatekeeper-library",
  "pairs": [
   {
+   "bundle": "src/general/allowedrepos",
+   "date": "2023-12-06",
+   "label": "history",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/general/allowedrepos",
+   "date": "2022-05-18",
+   "label": "history",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/general/allowedrepos",
+   "date": "2022-02-04",
+   "label": "history",
+   "new_commit": "844b4718efbc6567029c060546a433ee385349f1",
+   "old_commit": "1d9a419f2094f8cc215867e84bd5f7e56b7d4824",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/allowedrepos",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 64000000,
+   "edit_sha256": "3560aa95123d2e06",
+   "entry": "k8sallowedrepos.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 989,
+     "peak_rss_mb": 6.98,
+     "permissive_volume": 0,
+     "restrictive_volume": 2340503,
+     "rss_growth_mb": 2.09,
+     "seconds": 0.0059,
+     "wall_seconds": 5.0051
+    },
+    "dense": null,
+    "graph": {
+     "cells": 729,
+     "memo_nodes": 46,
+     "peak_rss_mb": 8.81,
+     "permissive_volume": 0,
+     "restrictive_volume": 2340503,
+     "rss_growth_mb": 3.93,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0051,
+     "wall_seconds": 1.3524
+    },
+    "graph_tree": {
+     "cells": 729,
+     "peak_rss_mb": 7.12,
+     "permissive_volume": 0,
+     "restrictive_volume": 2340503,
+     "rss_growth_mb": 2.51,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0201,
+     "wall_seconds": 5.1152
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 36.95,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 32.04,
+     "seconds": 0.1197,
+     "wall_seconds": 76.546
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4054,
+    "drift_points_seen": 1269,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2027
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/allowedrepos",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 64000000,
+   "edit_sha256": "fc6d133cc507a4ee",
+   "entry": "k8sallowedrepos.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 782,
+     "peak_rss_mb": 8.22,
+     "permissive_volume": 8242641,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.31,
+     "seconds": 0.0045,
+     "wall_seconds": 0.0227
+    },
+    "dense": null,
+    "graph": {
+     "cells": 486,
+     "memo_nodes": 38,
+     "peak_rss_mb": 9.94,
+     "permissive_volume": 8242641,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.05,
+     "rules_new": 5,
+     "rules_old": 7,
+     "seconds": 0.0048,
+     "wall_seconds": 0.0116
+    },
+    "graph_tree": {
+     "cells": 486,
+     "peak_rss_mb": 7.05,
+     "permissive_volume": 8242641,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.16,
+     "rules_new": 5,
+     "rules_old": 7,
+     "seconds": 0.0073,
+     "wall_seconds": 3.1565
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 43.69,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 38.8,
+     "seconds": 0.153,
+     "wall_seconds": 97.2531
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3958,
+    "drift_points_seen": 1326,
+    "mismatches": 0,
+    "permissive_points_seen": 1326,
+    "points": "cells+boundary+random",
+    "requests": 1979
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
    "attributes": 15,
    "bounded": true,
    "bundle": "src/general/allowedreposv2",
@@ -18,42 +208,64 @@
    "gates": {
     "bdd": {
      "nodes": 1815,
+     "peak_rss_mb": 15.86,
      "permissive_volume": 0,
      "restrictive_volume": 280886535,
-     "seconds": 0.0046
+     "rss_growth_mb": 10.91,
+     "seconds": 0.0154,
+     "wall_seconds": 5.3458
     },
     "dense": null,
     "graph": {
      "cells": 729,
+     "memo_nodes": 45,
+     "peak_rss_mb": 8.52,
      "permissive_volume": 0,
      "restrictive_volume": 280886535,
+     "rss_growth_mb": 3.63,
      "rules_new": 7,
      "rules_old": 7,
-     "seconds": 0.0117
+     "seconds": 0.0045,
+     "wall_seconds": 0.3851
+    },
+    "graph_tree": {
+     "cells": 729,
+     "peak_rss_mb": 7.3,
+     "permissive_volume": 0,
+     "restrictive_volume": 280886535,
+     "rss_growth_mb": 2.83,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.013,
+     "wall_seconds": 2.311
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 37.42,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.2085
+     "rss_growth_mb": 32.86,
+     "seconds": 0.1401,
+     "wall_seconds": 82.7493
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4040,
-    "drift_points_seen": 1300,
+    "decisions": 4050,
+    "drift_points_seen": 1324,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 2020
+    "requests": 2025
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -76,42 +288,64 @@
    "gates": {
     "bdd": {
      "nodes": 2329,
+     "peak_rss_mb": 17.53,
      "permissive_volume": 0,
      "restrictive_volume": 332335556,
-     "seconds": 0.0374
+     "rss_growth_mb": 12.61,
+     "seconds": 0.0126,
+     "wall_seconds": 1.8671
     },
     "dense": null,
     "graph": {
      "cells": 17307,
+     "memo_nodes": 118,
+     "peak_rss_mb": 14.61,
      "permissive_volume": 0,
      "restrictive_volume": 332335556,
+     "rss_growth_mb": 9.78,
      "rules_new": 7,
      "rules_old": 7,
-     "seconds": 0.3489
+     "seconds": 0.0172,
+     "wall_seconds": 9.6124
+    },
+    "graph_tree": {
+     "cells": 17307,
+     "peak_rss_mb": 14.8,
+     "permissive_volume": 0,
+     "restrictive_volume": 332335556,
+     "rss_growth_mb": 9.91,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.2387,
+     "wall_seconds": 91.9303
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.25,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.3109
+     "rss_growth_mb": 53.33,
+     "seconds": 0.1116,
+     "wall_seconds": 17.4289
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4098,
-    "drift_points_seen": 1388,
+    "decisions": 4140,
+    "drift_points_seen": 1408,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 2049
+    "requests": 2070
    },
    "operator": "drop_definition",
    "permissive": false,
@@ -135,30 +369,52 @@
    "gates": {
     "bdd": {
      "nodes": 1130,
+     "peak_rss_mb": 16.7,
      "permissive_volume": 34528256,
      "restrictive_volume": 0,
-     "seconds": 0.0031
+     "rss_growth_mb": 11.78,
+     "seconds": 0.0072,
+     "wall_seconds": 0.4177
     },
     "dense": null,
     "graph": {
      "cells": 12289,
+     "memo_nodes": 92,
+     "peak_rss_mb": 6.95,
      "permissive_volume": 34528256,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.57,
      "rules_new": 10,
      "rules_old": 10,
-     "seconds": 0.168
+     "seconds": 0.0085,
+     "wall_seconds": 5.2109
+    },
+    "graph_tree": {
+     "cells": 12289,
+     "peak_rss_mb": 14.8,
+     "permissive_volume": 34528256,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 9.92,
+     "rules_new": 10,
+     "rules_old": 10,
+     "seconds": 0.1803,
+     "wall_seconds": 56.6379
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 50.94,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.3112
+     "rss_growth_mb": 46.05,
+     "seconds": 0.114,
+     "wall_seconds": 47.7278
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -166,12 +422,12 @@
    "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
    "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
    "opa": {
-    "decisions": 3876,
-    "drift_points_seen": 1173,
+    "decisions": 3872,
+    "drift_points_seen": 1158,
     "mismatches": 0,
-    "permissive_points_seen": 1173,
+    "permissive_points_seen": 1158,
     "points": "cells+boundary+random",
-    "requests": 1938
+    "requests": 1936
    },
    "permissive": true,
    "restrictive": false,
@@ -193,30 +449,52 @@
    "gates": {
     "bdd": {
      "nodes": 843,
+     "peak_rss_mb": 7.72,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0025
+     "rss_growth_mb": 2.84,
+     "seconds": 0.0035,
+     "wall_seconds": 0.0064
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.41,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.53,
      "rules_new": 10,
      "rules_old": 10,
-     "seconds": 0.0013
+     "seconds": 0.0018,
+     "wall_seconds": 0.0032
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.36,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.48,
+     "rules_new": 10,
+     "rules_old": 10,
+     "seconds": 0.0018,
+     "wall_seconds": 0.003
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 31.19,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0452
+     "rss_growth_mb": 26.33,
+     "seconds": 0.1517,
+     "wall_seconds": 72.6981
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -251,30 +529,52 @@
    "gates": {
     "bdd": {
      "nodes": 843,
+     "peak_rss_mb": 6.73,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.002
+     "rss_growth_mb": 1.85,
+     "seconds": 0.0037,
+     "wall_seconds": 2.1527
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 6.31,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 1.4,
      "rules_new": 10,
      "rules_old": 10,
-     "seconds": 0.0012
+     "seconds": 0.003,
+     "wall_seconds": 2.5391
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.36,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.47,
+     "rules_new": 10,
+     "rules_old": 10,
+     "seconds": 0.0024,
+     "wall_seconds": 0.4083
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 35.97,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0404
+     "rss_growth_mb": 31.41,
+     "seconds": 0.1211,
+     "wall_seconds": 78.1053
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -309,42 +609,64 @@
    "gates": {
     "bdd": {
      "nodes": 1070,
+     "peak_rss_mb": 7.48,
      "permissive_volume": 0,
      "restrictive_volume": 253429760,
-     "seconds": 0.0033
+     "rss_growth_mb": 2.57,
+     "seconds": 0.004,
+     "wall_seconds": 1.4973
     },
     "dense": null,
     "graph": {
      "cells": 4098,
+     "memo_nodes": 93,
+     "peak_rss_mb": 7.09,
      "permissive_volume": 0,
      "restrictive_volume": 253429760,
+     "rss_growth_mb": 2.2,
      "rules_new": 2,
      "rules_old": 10,
-     "seconds": 0.1903
+     "seconds": 0.0041,
+     "wall_seconds": 1.142
+    },
+    "graph_tree": {
+     "cells": 4098,
+     "peak_rss_mb": 14.59,
+     "permissive_volume": 0,
+     "restrictive_volume": 253429760,
+     "rss_growth_mb": 9.68,
+     "rules_new": 2,
+     "rules_old": 10,
+     "seconds": 0.1769,
+     "wall_seconds": 65.0308
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 60.16,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.2392
+     "rss_growth_mb": 55.27,
+     "seconds": 0.0932,
+     "wall_seconds": 29.3517
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4164,
-    "drift_points_seen": 1365,
+    "decisions": 4162,
+    "drift_points_seen": 1336,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 2082
+    "requests": 2081
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -367,36 +689,64 @@
    "gates": {
     "bdd": {
      "nodes": 1191,
+     "peak_rss_mb": 8.14,
      "permissive_volume": 69056512,
      "restrictive_volume": 92186624,
-     "seconds": 0.0032
+     "rss_growth_mb": 3.19,
+     "seconds": 0.004,
+     "wall_seconds": 0.3374
     },
     "dense": null,
     "graph": {
-     "too_large": 22388
+     "cells": 102660,
+     "memo_nodes": 135,
+     "peak_rss_mb": 11.44,
+     "permissive_volume": 69056512,
+     "restrictive_volume": 92186624,
+     "rss_growth_mb": 6.53,
+     "rules_new": 171,
+     "rules_old": 10,
+     "seconds": 0.1554,
+     "wall_seconds": 24.8942
+    },
+    "graph_tree": {
+     "cells": 102660,
+     "peak_rss_mb": 46.36,
+     "permissive_volume": 69056512,
+     "restrictive_volume": 92186624,
+     "rss_growth_mb": 41.44,
+     "rules_new": 171,
+     "rules_old": 10,
+     "seconds": 1.5783,
+     "wall_seconds": 411.502
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 57.41,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0552
+     "rss_growth_mb": 52.49,
+     "seconds": 0.0981,
+     "wall_seconds": 20.4457
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 19,
+    "decisions": 4036,
+    "drift_points_seen": 1329,
     "mismatches": 0,
-    "permissive_points_seen": 4,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1011,
+    "points": "cells+boundary+random",
+    "requests": 2018
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -419,42 +769,64 @@
    "gates": {
     "bdd": {
      "nodes": 1132,
+     "peak_rss_mb": 8.59,
      "permissive_volume": 7014400,
      "restrictive_volume": 0,
-     "seconds": 0.0028
+     "rss_growth_mb": 3.62,
+     "seconds": 0.005,
+     "wall_seconds": 1.2314
     },
     "dense": null,
     "graph": {
      "cells": 4096,
+     "memo_nodes": 55,
+     "peak_rss_mb": 8.83,
      "permissive_volume": 7014400,
      "restrictive_volume": 0,
+     "rss_growth_mb": 3.89,
      "rules_new": 6,
      "rules_old": 10,
-     "seconds": 0.0927
+     "seconds": 0.0045,
+     "wall_seconds": 0.4962
+    },
+    "graph_tree": {
+     "cells": 4096,
+     "peak_rss_mb": 9.61,
+     "permissive_volume": 7014400,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.67,
+     "rules_new": 6,
+     "rules_old": 10,
+     "seconds": 0.0906,
+     "wall_seconds": 16.9382
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 49.73,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.1347
+     "rss_growth_mb": 44.76,
+     "seconds": 0.0994,
+     "wall_seconds": 28.1382
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4102,
-    "drift_points_seen": 1218,
+    "decisions": 4128,
+    "drift_points_seen": 1234,
     "mismatches": 0,
-    "permissive_points_seen": 1218,
+    "permissive_points_seen": 1234,
     "points": "cells+boundary+random",
-    "requests": 2051
+    "requests": 2064
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -477,28 +849,52 @@
    "gates": {
     "bdd": {
      "nodes": 332,
+     "peak_rss_mb": 7.64,
      "permissive_volume": 0,
      "restrictive_volume": 792990,
-     "seconds": 0.001
+     "rss_growth_mb": 2.75,
+     "seconds": 0.0019,
+     "wall_seconds": 0.0902
     },
     "dense": {
+     "peak_rss_mb": 80.59,
      "permissive_volume": 0,
      "restrictive_volume": 792990,
-     "seconds": 3.3806
+     "rss_growth_mb": 75.68,
+     "seconds": 1.6146,
+     "wall_seconds": 437.2228
     },
     "graph": {
      "cells": 31488,
+     "memo_nodes": 49,
+     "peak_rss_mb": 9.61,
      "permissive_volume": 0,
      "restrictive_volume": 792990,
+     "rss_growth_mb": 4.77,
      "rules_new": 25,
      "rules_old": 25,
-     "seconds": 1.0014
+     "seconds": 0.0055,
+     "wall_seconds": 1.1789
+    },
+    "graph_tree": {
+     "cells": 31488,
+     "peak_rss_mb": 13.91,
+     "permissive_volume": 0,
+     "restrictive_volume": 792990,
+     "rss_growth_mb": 9.0,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.5374,
+     "wall_seconds": 140.4974
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 56.09,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.1622
+     "rss_growth_mb": 51.2,
+     "seconds": 0.0962,
+     "wall_seconds": 33.2028
     }
    },
    "gates_agree": true,
@@ -506,18 +902,19 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 3698,
+    "decisions": 3656,
     "drift_points_seen": 1205,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 1849
+    "requests": 1828
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -550,28 +947,52 @@
    "gates": {
     "bdd": {
      "nodes": 495,
+     "peak_rss_mb": 9.05,
      "permissive_volume": 99295,
      "restrictive_volume": 0,
-     "seconds": 0.0012
+     "rss_growth_mb": 4.1,
+     "seconds": 0.0039,
+     "wall_seconds": 1.1062
     },
     "dense": {
+     "peak_rss_mb": 92.91,
      "permissive_volume": 99295,
      "restrictive_volume": 0,
-     "seconds": 2.9857
+     "rss_growth_mb": 87.94,
+     "seconds": 1.4188,
+     "wall_seconds": 352.4008
     },
     "graph": {
      "cells": 6144,
+     "memo_nodes": 81,
+     "peak_rss_mb": 9.81,
      "permissive_volume": 99295,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.87,
      "rules_new": 17,
      "rules_old": 25,
-     "seconds": 0.1878
+     "seconds": 0.007,
+     "wall_seconds": 2.0402
+    },
+    "graph_tree": {
+     "cells": 6144,
+     "peak_rss_mb": 8.38,
+     "permissive_volume": 99295,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.46,
+     "rules_new": 17,
+     "rules_old": 25,
+     "seconds": 0.1721,
+     "wall_seconds": 44.5679
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 56.66,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.2791
+     "rss_growth_mb": 51.71,
+     "seconds": 0.0927,
+     "wall_seconds": 32.335
     }
    },
    "gates_agree": true,
@@ -579,18 +1000,19 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 3432,
-    "drift_points_seen": 929,
+    "decisions": 3376,
+    "drift_points_seen": 922,
     "mismatches": 0,
-    "permissive_points_seen": 929,
+    "permissive_points_seen": 922,
     "points": "cells+boundary+random",
-    "requests": 1716
+    "requests": 1688
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -613,28 +1035,52 @@
    "gates": {
     "bdd": {
      "nodes": 328,
+     "peak_rss_mb": 9.14,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0014
+     "rss_growth_mb": 4.3,
+     "seconds": 0.0035,
+     "wall_seconds": 0.0068
     },
     "dense": {
+     "peak_rss_mb": 80.55,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 3.1224
+     "rss_growth_mb": 75.67,
+     "seconds": 1.6422,
+     "wall_seconds": 392.9051
     },
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.52,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.66,
      "rules_new": 25,
      "rules_old": 25,
-     "seconds": 0.0012
+     "seconds": 0.0017,
+     "wall_seconds": 0.1604
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.47,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.66,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0022,
+     "wall_seconds": 1.1532
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 55.16,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0374
+     "rss_growth_mb": 50.3,
+     "seconds": 0.0737,
+     "wall_seconds": 9.5296
     }
    },
    "gates_agree": true,
@@ -642,6 +1088,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -676,28 +1123,52 @@
    "gates": {
     "bdd": {
      "nodes": 204,
+     "peak_rss_mb": 8.41,
      "permissive_volume": 396495,
      "restrictive_volume": 396495,
-     "seconds": 0.0008
+     "rss_growth_mb": 3.5,
+     "seconds": 0.0024,
+     "wall_seconds": 0.5585
     },
     "dense": {
+     "peak_rss_mb": 120.67,
      "permissive_volume": 396495,
      "restrictive_volume": 396495,
-     "seconds": 4.5769
+     "rss_growth_mb": 115.73,
+     "seconds": 2.1858,
+     "wall_seconds": 510.1621
     },
     "graph": {
      "cells": 62976,
+     "memo_nodes": 97,
+     "peak_rss_mb": 9.62,
      "permissive_volume": 396495,
      "restrictive_volume": 396495,
+     "rss_growth_mb": 4.71,
      "rules_new": 25,
      "rules_old": 25,
-     "seconds": 1.0161
+     "seconds": 0.007,
+     "wall_seconds": 2.4029
+    },
+    "graph_tree": {
+     "cells": 62976,
+     "peak_rss_mb": 19.89,
+     "permissive_volume": 396495,
+     "restrictive_volume": 396495,
+     "rss_growth_mb": 15.0,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.5483,
+     "wall_seconds": 158.0261
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.95,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.217
+     "rss_growth_mb": 54.01,
+     "seconds": 0.0895,
+     "wall_seconds": 35.894
     }
    },
    "gates_agree": true,
@@ -705,18 +1176,19 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 3328,
-    "drift_points_seen": 1030,
+    "decisions": 3318,
+    "drift_points_seen": 1039,
     "mismatches": 0,
-    "permissive_points_seen": 996,
+    "permissive_points_seen": 1007,
     "points": "cells+boundary+random",
-    "requests": 1664
+    "requests": 1659
    },
    "operator": "change_literal",
    "permissive": true,
@@ -739,28 +1211,52 @@
    "gates": {
     "bdd": {
      "nodes": 22,
+     "peak_rss_mb": 6.86,
      "permissive_volume": 0,
      "restrictive_volume": 2,
-     "seconds": 0.0001
+     "rss_growth_mb": 1.97,
+     "seconds": 0.0004,
+     "wall_seconds": 0.0003
     },
     "dense": {
+     "peak_rss_mb": 9.02,
      "permissive_volume": 0,
      "restrictive_volume": 2,
-     "seconds": 0.0003
+     "rss_growth_mb": 4.14,
+     "seconds": 0.0013,
+     "wall_seconds": 0.1383
     },
     "graph": {
      "cells": 1,
+     "memo_nodes": 3,
+     "peak_rss_mb": 7.27,
      "permissive_volume": 0,
      "restrictive_volume": 2,
+     "rss_growth_mb": 2.43,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0011,
+     "wall_seconds": 1.2193
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 7.12,
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "rss_growth_mb": 2.21,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0009,
+     "wall_seconds": 0.3647
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 62.95,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0369
+     "rss_growth_mb": 58.07,
+     "seconds": 0.072,
+     "wall_seconds": 26.2425
     }
    },
    "gates_agree": true,
@@ -768,6 +1264,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -802,28 +1299,52 @@
    "gates": {
     "bdd": {
      "nodes": 26,
+     "peak_rss_mb": 6.83,
      "permissive_volume": 1,
      "restrictive_volume": 2,
-     "seconds": 0.0001
+     "rss_growth_mb": 1.95,
+     "seconds": 0.0008,
+     "wall_seconds": 0.7332
     },
     "dense": {
+     "peak_rss_mb": 9.0,
      "permissive_volume": 1,
      "restrictive_volume": 2,
-     "seconds": 0.0002
+     "rss_growth_mb": 4.11,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0019
     },
     "graph": {
      "cells": 2,
+     "memo_nodes": 4,
+     "peak_rss_mb": 7.2,
      "permissive_volume": 1,
      "restrictive_volume": 2,
+     "rss_growth_mb": 2.34,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0008,
+     "wall_seconds": 0.0027
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 7.09,
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "rss_growth_mb": 2.2,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0092
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 62.0,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0273
+     "rss_growth_mb": 57.09,
+     "seconds": 0.0817,
+     "wall_seconds": 17.4481
     }
    },
    "gates_agree": true,
@@ -831,6 +1352,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -865,28 +1387,52 @@
    "gates": {
     "bdd": {
      "nodes": 20,
+     "peak_rss_mb": 6.78,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0001
+     "rss_growth_mb": 1.92,
+     "seconds": 0.0002,
+     "wall_seconds": 0.0002
     },
     "dense": {
+     "peak_rss_mb": 8.98,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0002
+     "rss_growth_mb": 4.14,
+     "seconds": 0.0017,
+     "wall_seconds": 0.9914
     },
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.12,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.26,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0008,
+     "wall_seconds": 0.4091
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.08,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.2,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0009,
+     "wall_seconds": 0.4679
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 54.36,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0298
+     "rss_growth_mb": 49.5,
+     "seconds": 0.0728,
+     "wall_seconds": 31.1547
     }
    },
    "gates_agree": true,
@@ -894,6 +1440,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -928,28 +1475,52 @@
    "gates": {
     "bdd": {
      "nodes": 24,
+     "peak_rss_mb": 6.88,
      "permissive_volume": 1,
      "restrictive_volume": 1,
-     "seconds": 0.0001
+     "rss_growth_mb": 1.99,
+     "seconds": 0.0003,
+     "wall_seconds": 0.0003
     },
     "dense": {
+     "peak_rss_mb": 9.02,
      "permissive_volume": 1,
      "restrictive_volume": 1,
-     "seconds": 0.0002
+     "rss_growth_mb": 4.14,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0058
     },
     "graph": {
      "cells": 2,
+     "memo_nodes": 4,
+     "peak_rss_mb": 7.2,
      "permissive_volume": 1,
      "restrictive_volume": 1,
+     "rss_growth_mb": 2.32,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0004,
+     "wall_seconds": 0.0004
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 7.14,
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "rss_growth_mb": 2.25,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0005,
+     "wall_seconds": 0.0161
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 55.31,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0088
+     "rss_growth_mb": 50.42,
+     "seconds": 0.0673,
+     "wall_seconds": 25.6367
     }
    },
    "gates_agree": true,
@@ -957,6 +1528,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -991,28 +1563,52 @@
    "gates": {
     "bdd": {
      "nodes": 22,
+     "peak_rss_mb": 6.91,
      "permissive_volume": 0,
      "restrictive_volume": 2,
-     "seconds": 0.0001
+     "rss_growth_mb": 2.0,
+     "seconds": 0.0005,
+     "wall_seconds": 0.001
     },
     "dense": {
+     "peak_rss_mb": 9.14,
      "permissive_volume": 0,
      "restrictive_volume": 2,
-     "seconds": 0.0002
+     "rss_growth_mb": 4.23,
+     "seconds": 0.0014,
+     "wall_seconds": 0.4148
     },
     "graph": {
      "cells": 1,
+     "memo_nodes": 3,
+     "peak_rss_mb": 7.41,
      "permissive_volume": 0,
      "restrictive_volume": 2,
+     "rss_growth_mb": 2.52,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0006,
+     "wall_seconds": 0.0046
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 7.27,
+     "permissive_volume": 0,
+     "restrictive_volume": 2,
+     "rss_growth_mb": 2.35,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0004,
+     "wall_seconds": 0.0004
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 64.91,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.04
+     "rss_growth_mb": 60.0,
+     "seconds": 0.0714,
+     "wall_seconds": 24.6699
     }
    },
    "gates_agree": true,
@@ -1020,6 +1616,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1054,28 +1651,52 @@
    "gates": {
     "bdd": {
      "nodes": 26,
+     "peak_rss_mb": 6.86,
      "permissive_volume": 1,
      "restrictive_volume": 2,
-     "seconds": 0.0001
+     "rss_growth_mb": 1.95,
+     "seconds": 0.0005,
+     "wall_seconds": 0.0011
     },
     "dense": {
+     "peak_rss_mb": 8.98,
      "permissive_volume": 1,
      "restrictive_volume": 2,
-     "seconds": 0.0006
+     "rss_growth_mb": 4.07,
+     "seconds": 0.0016,
+     "wall_seconds": 0.8206
     },
     "graph": {
      "cells": 2,
+     "memo_nodes": 4,
+     "peak_rss_mb": 7.27,
      "permissive_volume": 1,
      "restrictive_volume": 2,
+     "rss_growth_mb": 2.36,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0004,
+     "wall_seconds": 0.0004
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 7.09,
+     "permissive_volume": 1,
+     "restrictive_volume": 2,
+     "rss_growth_mb": 2.18,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0003,
+     "wall_seconds": 0.0003
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 63.12,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0347
+     "rss_growth_mb": 58.23,
+     "seconds": 0.0719,
+     "wall_seconds": 15.9858
     }
    },
    "gates_agree": true,
@@ -1083,6 +1704,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1117,28 +1739,52 @@
    "gates": {
     "bdd": {
      "nodes": 20,
+     "peak_rss_mb": 6.78,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0001
+     "rss_growth_mb": 1.92,
+     "seconds": 0.0004,
+     "wall_seconds": 0.0007
     },
     "dense": {
+     "peak_rss_mb": 8.97,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0002
+     "rss_growth_mb": 4.08,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0028
     },
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.12,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.24,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0005,
+     "wall_seconds": 0.0008
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.06,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.18,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0004,
+     "wall_seconds": 0.0004
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 54.67,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0266
+     "rss_growth_mb": 49.81,
+     "seconds": 0.0726,
+     "wall_seconds": 30.9658
     }
    },
    "gates_agree": true,
@@ -1146,6 +1792,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1180,28 +1827,52 @@
    "gates": {
     "bdd": {
      "nodes": 24,
+     "peak_rss_mb": 6.97,
      "permissive_volume": 1,
      "restrictive_volume": 1,
-     "seconds": 0.0001
+     "rss_growth_mb": 2.03,
+     "seconds": 0.0003,
+     "wall_seconds": 0.0004
     },
     "dense": {
+     "peak_rss_mb": 9.16,
      "permissive_volume": 1,
      "restrictive_volume": 1,
-     "seconds": 0.0002
+     "rss_growth_mb": 4.22,
+     "seconds": 0.001,
+     "wall_seconds": 0.142
     },
     "graph": {
      "cells": 2,
+     "memo_nodes": 4,
+     "peak_rss_mb": 7.3,
      "permissive_volume": 1,
      "restrictive_volume": 1,
+     "rss_growth_mb": 2.41,
      "rules_new": 2,
      "rules_old": 2,
-     "seconds": 0.0001
+     "seconds": 0.0007,
+     "wall_seconds": 0.0042
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 7.22,
+     "permissive_volume": 1,
+     "restrictive_volume": 1,
+     "rss_growth_mb": 2.28,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0003,
+     "wall_seconds": 0.0003
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 55.11,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0292
+     "rss_growth_mb": 50.2,
+     "seconds": 0.079,
+     "wall_seconds": 29.6066
     }
    },
    "gates_agree": true,
@@ -1209,6 +1880,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1221,6 +1893,358 @@
     "permissive_points_seen": 1,
     "points": "all",
     "requests": 12
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": true,
+   "bundle": "src/general/block-wildcard-ingress",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 192,
+   "edit_sha256": "98b83d218f0c44c8",
+   "entry": "K8sBlockWildcardIngress.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 78,
+     "peak_rss_mb": 8.59,
+     "permissive_volume": 0,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 3.68,
+     "seconds": 0.0021,
+     "wall_seconds": 2.0615
+    },
+    "dense": {
+     "peak_rss_mb": 9.58,
+     "permissive_volume": 0,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 4.66,
+     "seconds": 0.0018,
+     "wall_seconds": 0.9784
+    },
+    "graph": {
+     "cells": 24,
+     "memo_nodes": 8,
+     "peak_rss_mb": 8.89,
+     "permissive_volume": 0,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 3.94,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0012
+    },
+    "graph_tree": {
+     "cells": 24,
+     "peak_rss_mb": 8.8,
+     "permissive_volume": 0,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 3.86,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0028,
+     "wall_seconds": 2.5486
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.42,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 52.5,
+     "seconds": 0.0775,
+     "wall_seconds": 40.4164
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 384,
+    "drift_points_seen": 54,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 192
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": true,
+   "bundle": "src/general/block-wildcard-ingress",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 192,
+   "edit_sha256": "07631f071586e6a6",
+   "entry": "K8sBlockWildcardIngress.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 76,
+     "peak_rss_mb": 7.41,
+     "permissive_volume": 27,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 2.53,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0018
+    },
+    "dense": {
+     "peak_rss_mb": 9.53,
+     "permissive_volume": 27,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 4.65,
+     "seconds": 0.0017,
+     "wall_seconds": 0.0037
+    },
+    "graph": {
+     "cells": 48,
+     "memo_nodes": 15,
+     "peak_rss_mb": 8.06,
+     "permissive_volume": 27,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 3.12,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0016,
+     "wall_seconds": 0.0159
+    },
+    "graph_tree": {
+     "cells": 48,
+     "peak_rss_mb": 7.72,
+     "permissive_volume": 27,
+     "restrictive_volume": 54,
+     "rss_growth_mb": 2.81,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.001,
+     "wall_seconds": 0.0016
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.3,
+     "permissive": true,
+     "restrictive": true,
+     "rss_growth_mb": 52.39,
+     "seconds": 0.0749,
+     "wall_seconds": 27.2732
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 384,
+    "drift_points_seen": 81,
+    "mismatches": 0,
+    "permissive_points_seen": 27,
+    "points": "all",
+    "requests": 192
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": true,
+   "bundle": "src/general/block-wildcard-ingress",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 192,
+   "edit_sha256": "6f913f3d5278cf2f",
+   "entry": "K8sBlockWildcardIngress.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 96,
+     "peak_rss_mb": 7.8,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.91,
+     "seconds": 0.0019,
+     "wall_seconds": 1.1159
+    },
+    "dense": {
+     "peak_rss_mb": 9.69,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.78,
+     "seconds": 0.0011,
+     "wall_seconds": 0.1867
+    },
+    "graph": {
+     "cells": 14,
+     "memo_nodes": 11,
+     "peak_rss_mb": 8.34,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.4,
+     "rules_new": 3,
+     "rules_old": 7,
+     "seconds": 0.0011,
+     "wall_seconds": 0.1857
+    },
+    "graph_tree": {
+     "cells": 14,
+     "peak_rss_mb": 7.81,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.9,
+     "rules_new": 3,
+     "rules_old": 7,
+     "seconds": 0.0007,
+     "wall_seconds": 0.0007
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 58.27,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 53.36,
+     "seconds": 0.0767,
+     "wall_seconds": 22.2786
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 384,
+    "drift_points_seen": 16,
+    "mismatches": 0,
+    "permissive_points_seen": 16,
+    "points": "all",
+    "requests": 192
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": true,
+   "bundle": "src/general/block-wildcard-ingress",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 256,
+   "edit_sha256": "696e518bb11e3000",
+   "entry": "K8sBlockWildcardIngress.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 58,
+     "peak_rss_mb": 7.52,
+     "permissive_volume": 27,
+     "restrictive_volume": 27,
+     "rss_growth_mb": 2.6,
+     "seconds": 0.0006,
+     "wall_seconds": 0.1445
+    },
+    "dense": {
+     "peak_rss_mb": 9.58,
+     "permissive_volume": 27,
+     "restrictive_volume": 27,
+     "rss_growth_mb": 4.67,
+     "seconds": 0.002,
+     "wall_seconds": 0.611
+    },
+    "graph": {
+     "cells": 48,
+     "memo_nodes": 15,
+     "peak_rss_mb": 8.0,
+     "permissive_volume": 27,
+     "restrictive_volume": 27,
+     "rss_growth_mb": 3.09,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0013,
+     "wall_seconds": 0.014
+    },
+    "graph_tree": {
+     "cells": 48,
+     "peak_rss_mb": 7.83,
+     "permissive_volume": 27,
+     "restrictive_volume": 27,
+     "rss_growth_mb": 2.95,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0013,
+     "wall_seconds": 0.7019
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.0,
+     "permissive": true,
+     "restrictive": true,
+     "rss_growth_mb": 52.12,
+     "seconds": 0.0728,
+     "wall_seconds": 19.0972
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 512,
+    "drift_points_seen": 54,
+    "mismatches": 0,
+    "permissive_points_seen": 27,
+    "points": "all",
+    "requests": 256
    },
    "operator": "change_literal",
    "permissive": true,
@@ -1243,42 +2267,64 @@
    "gates": {
     "bdd": {
      "nodes": 775,
+     "peak_rss_mb": 8.88,
      "permissive_volume": 0,
      "restrictive_volume": 10323075,
-     "seconds": 0.0015
+     "rss_growth_mb": 3.96,
+     "seconds": 0.002,
+     "wall_seconds": 0.002
     },
     "dense": null,
     "graph": {
      "cells": 729,
+     "memo_nodes": 44,
+     "peak_rss_mb": 9.09,
      "permissive_volume": 0,
      "restrictive_volume": 10323075,
+     "rss_growth_mb": 4.17,
      "rules_new": 7,
      "rules_old": 7,
-     "seconds": 0.0091
+     "seconds": 0.0028,
+     "wall_seconds": 0.5316
+    },
+    "graph_tree": {
+     "cells": 729,
+     "peak_rss_mb": 8.61,
+     "permissive_volume": 0,
+     "restrictive_volume": 10323075,
+     "rss_growth_mb": 3.72,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0087,
+     "wall_seconds": 0.858
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.05,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0464
+     "rss_growth_mb": 53.16,
+     "seconds": 0.0794,
+     "wall_seconds": 5.9268
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 3976,
-    "drift_points_seen": 1304,
+    "decisions": 3964,
+    "drift_points_seen": 1311,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 1988
+    "requests": 1982
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -1311,42 +2357,64 @@
    "gates": {
     "bdd": {
      "nodes": 792,
+     "peak_rss_mb": 9.7,
      "permissive_volume": 3991589,
      "restrictive_volume": 0,
-     "seconds": 0.0014
+     "rss_growth_mb": 4.75,
+     "seconds": 0.0052,
+     "wall_seconds": 3.9616
     },
     "dense": null,
     "graph": {
      "cells": 486,
+     "memo_nodes": 40,
+     "peak_rss_mb": 9.44,
      "permissive_volume": 3991589,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.5,
      "rules_new": 5,
      "rules_old": 7,
-     "seconds": 0.0074
+     "seconds": 0.0023,
+     "wall_seconds": 0.1703
+    },
+    "graph_tree": {
+     "cells": 486,
+     "peak_rss_mb": 8.86,
+     "permissive_volume": 3991589,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.92,
+     "rules_new": 5,
+     "rules_old": 7,
+     "seconds": 0.0087,
+     "wall_seconds": 3.1091
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.84,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.0374
+     "rss_growth_mb": 53.86,
+     "seconds": 0.0878,
+     "wall_seconds": 21.2245
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 3928,
-    "drift_points_seen": 1238,
+    "decisions": 3926,
+    "drift_points_seen": 1245,
     "mismatches": 0,
-    "permissive_points_seen": 1238,
+    "permissive_points_seen": 1245,
     "points": "cells+boundary+random",
-    "requests": 1964
+    "requests": 1963
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -1369,30 +2437,52 @@
    "gates": {
     "bdd": {
      "nodes": 1299,
+     "peak_rss_mb": 8.86,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0032
+     "rss_growth_mb": 4.0,
+     "seconds": 0.0048,
+     "wall_seconds": 3.0595
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.59,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.7,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 0.0012
+     "seconds": 0.0024,
+     "wall_seconds": 2.1992
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.61,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 0.0017,
+     "wall_seconds": 1.5942
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 53.95,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0382
+     "rss_growth_mb": 49.04,
+     "seconds": 0.0814,
+     "wall_seconds": 30.135
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1427,36 +2517,64 @@
    "gates": {
     "bdd": {
      "nodes": 1968,
+     "peak_rss_mb": 9.42,
      "permissive_volume": 29275531075,
      "restrictive_volume": 22662808552,
-     "seconds": 0.0067
+     "rss_growth_mb": 4.5,
+     "seconds": 0.0106,
+     "wall_seconds": 2.8083
     },
     "dense": null,
     "graph": {
-     "timeout": 120
+     "cells": 5098496,
+     "memo_nodes": 279,
+     "peak_rss_mb": 11.11,
+     "permissive_volume": 29275531075,
+     "restrictive_volume": 22662808552,
+     "rss_growth_mb": 6.2,
+     "rules_new": 25,
+     "rules_old": 13,
+     "seconds": 0.0148,
+     "wall_seconds": 8.1784
+    },
+    "graph_tree": {
+     "cells": 5098496,
+     "peak_rss_mb": 372.23,
+     "permissive_volume": 29275531075,
+     "restrictive_volume": 22662808552,
+     "rss_growth_mb": 367.29,
+     "rules_new": 25,
+     "rules_old": 13,
+     "seconds": 57.9436,
+     "wall_seconds": 11317.392
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 53.86,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.1279
+     "rss_growth_mb": 48.92,
+     "seconds": 0.1568,
+     "wall_seconds": 35.4632
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 206,
+    "decisions": 3820,
+    "drift_points_seen": 1568,
     "mismatches": 0,
-    "permissive_points_seen": 115,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1473,
+    "points": "cells+boundary+random",
+    "requests": 1910
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -1479,42 +2597,64 @@
    "gates": {
     "bdd": {
      "nodes": 1340,
+     "peak_rss_mb": 8.97,
      "permissive_volume": 11226773915,
      "restrictive_volume": 0,
-     "seconds": 0.0024
+     "rss_growth_mb": 4.05,
+     "seconds": 0.0033,
+     "wall_seconds": 0.0043
     },
     "dense": null,
     "graph": {
      "cells": 46656,
+     "memo_nodes": 80,
+     "peak_rss_mb": 9.59,
      "permissive_volume": 11226773915,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.67,
      "rules_new": 9,
      "rules_old": 13,
-     "seconds": 2.4042
+     "seconds": 0.0066,
+     "wall_seconds": 0.0518
+    },
+    "graph_tree": {
+     "cells": 46656,
+     "peak_rss_mb": 20.84,
+     "permissive_volume": 11226773915,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 15.93,
+     "rules_new": 9,
+     "rules_old": 13,
+     "seconds": 0.6531,
+     "wall_seconds": 148.9365
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 56.73,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.1999
+     "rss_growth_mb": 51.82,
+     "seconds": 0.0827,
+     "wall_seconds": 28.5429
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4026,
-    "drift_points_seen": 1453,
+    "decisions": 4034,
+    "drift_points_seen": 1482,
     "mismatches": 0,
-    "permissive_points_seen": 1453,
+    "permissive_points_seen": 1482,
     "points": "cells+boundary+random",
-    "requests": 2013
+    "requests": 2017
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -1537,30 +2677,52 @@
    "gates": {
     "bdd": {
      "nodes": 1299,
+     "peak_rss_mb": 9.55,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0033
+     "rss_growth_mb": 4.66,
+     "seconds": 0.0041,
+     "wall_seconds": 0.4921
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.86,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.95,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 0.0014
+     "seconds": 0.0034,
+     "wall_seconds": 3.7639
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.81,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 0.0016,
+     "wall_seconds": 0.0033
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 55.3,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.2938
+     "rss_growth_mb": 50.41,
+     "seconds": 0.0806,
+     "wall_seconds": 26.2165
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1581,6 +2743,1450 @@
    "usable": true
   },
   {
+   "bundle": "src/general/httpsonly",
+   "date": "2023-12-06",
+   "label": "history",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/general/httpsonly",
+   "date": "2022-09-07",
+   "label": "history",
+   "new_commit": "ca7562af547111f740d1e5eef14e15bffa6f7c49",
+   "old_commit": "49b1a6fd77afc1da297a7f2e9e7b280e724323bf",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/general/httpsonly",
+   "date": "2020-12-14",
+   "label": "history",
+   "new_commit": "a827d41eac4b7ef524475cd1792a4b8616b337d7",
+   "old_commit": "750ff6d983903fb9398372964d29346e8ecc652c",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "attributes": 8,
+   "bounded": false,
+   "bundle": "src/general/httpsonly",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2592,
+   "edit_sha256": "8405d15f137cdf21",
+   "entry": "k8shttpsonly.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 241,
+     "peak_rss_mb": 8.97,
+     "permissive_volume": 0,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 4.09,
+     "seconds": 0.0024,
+     "wall_seconds": 0.0048
+    },
+    "dense": {
+     "peak_rss_mb": 10.16,
+     "permissive_volume": 0,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 5.3,
+     "seconds": 0.0035,
+     "wall_seconds": 1.5778
+    },
+    "graph": {
+     "cells": 1,
+     "memo_nodes": 8,
+     "peak_rss_mb": 8.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 3.63,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0014,
+     "wall_seconds": 0.248
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 8.34,
+     "permissive_volume": 0,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 3.45,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0012
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.64,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 52.78,
+     "seconds": 0.088,
+     "wall_seconds": 31.0661
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 5184,
+    "drift_points_seen": 16,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 2592
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 8,
+   "bounded": false,
+   "bundle": "src/general/httpsonly",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2592,
+   "edit_sha256": "32d6fbbbe2e284f3",
+   "entry": "k8shttpsonly.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 247,
+     "peak_rss_mb": 8.92,
+     "permissive_volume": 8,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 4.0,
+     "seconds": 0.0019,
+     "wall_seconds": 0.1179
+    },
+    "dense": {
+     "peak_rss_mb": 10.17,
+     "permissive_volume": 8,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 5.25,
+     "seconds": 0.0036,
+     "wall_seconds": 4.1055
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 11,
+     "peak_rss_mb": 8.5,
+     "permissive_volume": 8,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 3.58,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0023,
+     "wall_seconds": 1.4385
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 8.39,
+     "permissive_volume": 8,
+     "restrictive_volume": 16,
+     "rss_growth_mb": 3.47,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0022,
+     "wall_seconds": 1.5072
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 58.28,
+     "permissive": true,
+     "restrictive": true,
+     "rss_growth_mb": 53.36,
+     "seconds": 0.0912,
+     "wall_seconds": 34.2318
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 5184,
+    "drift_points_seen": 24,
+    "mismatches": 0,
+    "permissive_points_seen": 8,
+    "points": "all",
+    "requests": 2592
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 8,
+   "bounded": false,
+   "bundle": "src/general/httpsonly",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2592,
+   "edit_sha256": "06b69d939e573e39",
+   "entry": "k8shttpsonly.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 205,
+     "peak_rss_mb": 8.53,
+     "permissive_volume": 8,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.58,
+     "seconds": 0.0019,
+     "wall_seconds": 0.6411
+    },
+    "dense": {
+     "peak_rss_mb": 10.05,
+     "permissive_volume": 8,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.1,
+     "seconds": 0.0033,
+     "wall_seconds": 0.7494
+    },
+    "graph": {
+     "cells": 1,
+     "memo_nodes": 8,
+     "peak_rss_mb": 8.38,
+     "permissive_volume": 8,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.4,
+     "rules_new": 7,
+     "rules_old": 8,
+     "seconds": 0.0024,
+     "wall_seconds": 2.6928
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 8.25,
+     "permissive_volume": 8,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.28,
+     "rules_new": 7,
+     "rules_old": 8,
+     "seconds": 0.0011,
+     "wall_seconds": 0.0039
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.55,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 52.58,
+     "seconds": 0.0811,
+     "wall_seconds": 28.3293
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 5184,
+    "drift_points_seen": 8,
+    "mismatches": 0,
+    "permissive_points_seen": 8,
+    "points": "all",
+    "requests": 2592
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 8,
+   "bounded": false,
+   "bundle": "src/general/httpsonly",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2592,
+   "edit_sha256": "7d4a1d081ef09603",
+   "entry": "k8shttpsonly.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 203,
+     "peak_rss_mb": 8.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.79,
+     "seconds": 0.0015,
+     "wall_seconds": 0.0013
+    },
+    "dense": {
+     "peak_rss_mb": 10.27,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.32,
+     "seconds": 0.0029,
+     "wall_seconds": 0.1236
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.45,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.47,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0023,
+     "wall_seconds": 1.8567
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.34,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.4,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0023,
+     "wall_seconds": 0.7325
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 56.72,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 51.77,
+     "seconds": 0.081,
+     "wall_seconds": 23.6848
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 5184,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 2592
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 8,
+   "bounded": false,
+   "bundle": "src/general/httpsonly",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 3456,
+   "edit_sha256": "1578632bb4666d45",
+   "entry": "k8shttpsonly.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 232,
+     "peak_rss_mb": 8.95,
+     "permissive_volume": 8,
+     "restrictive_volume": 8,
+     "rss_growth_mb": 4.11,
+     "seconds": 0.0023,
+     "wall_seconds": 0.2914
+    },
+    "dense": {
+     "peak_rss_mb": 10.23,
+     "permissive_volume": 8,
+     "restrictive_volume": 8,
+     "rss_growth_mb": 5.39,
+     "seconds": 0.0019,
+     "wall_seconds": 0.0054
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 11,
+     "peak_rss_mb": 8.55,
+     "permissive_volume": 8,
+     "restrictive_volume": 8,
+     "rss_growth_mb": 3.69,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0016,
+     "wall_seconds": 0.1368
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 8.34,
+     "permissive_volume": 8,
+     "restrictive_volume": 8,
+     "rss_growth_mb": 3.51,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0023,
+     "wall_seconds": 0.4212
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 58.55,
+     "permissive": true,
+     "restrictive": true,
+     "rss_growth_mb": 53.72,
+     "seconds": 0.0771,
+     "wall_seconds": 18.7007
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 6912,
+    "drift_points_seen": 16,
+    "mismatches": 0,
+    "permissive_points_seen": 8,
+    "points": "all",
+    "requests": 3456
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "bundle": "src/general/imagedigests",
+   "date": "2023-12-06",
+   "label": "history",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/general/imagedigests",
+   "date": "2022-05-18",
+   "label": "history",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/general/imagedigests",
+   "date": "2022-01-19",
+   "label": "history",
+   "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
+   "reason": "parse: OPA rejects the module in both dialects",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/imagedigests",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2985984,
+   "edit_sha256": "0922e552df02383d",
+   "entry": "k8simagedigests.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 509,
+     "peak_rss_mb": 9.41,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.49,
+     "seconds": 0.0029,
+     "wall_seconds": 0.8688
+    },
+    "dense": {
+     "peak_rss_mb": 21.91,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 16.99,
+     "seconds": 0.13,
+     "wall_seconds": 44.9509
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.45,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.51,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0018,
+     "wall_seconds": 0.0037
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.39,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.48,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.002,
+     "wall_seconds": 0.0038
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.98,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 51.07,
+     "seconds": 0.0775,
+     "wall_seconds": 24.8361
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/imagedigests",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2985984,
+   "edit_sha256": "1781b178fdc1b25c",
+   "entry": "k8simagedigests.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 533,
+     "peak_rss_mb": 10.2,
+     "permissive_volume": 274193,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.29,
+     "seconds": 0.0037,
+     "wall_seconds": 1.2465
+    },
+    "dense": {
+     "peak_rss_mb": 21.83,
+     "permissive_volume": 274193,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 16.95,
+     "seconds": 0.1186,
+     "wall_seconds": 23.057
+    },
+    "graph": {
+     "cells": 486,
+     "memo_nodes": 38,
+     "peak_rss_mb": 9.64,
+     "permissive_volume": 274193,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.69,
+     "rules_new": 5,
+     "rules_old": 7,
+     "seconds": 0.0043,
+     "wall_seconds": 0.0293
+    },
+    "graph_tree": {
+     "cells": 486,
+     "peak_rss_mb": 10.22,
+     "permissive_volume": 274193,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.31,
+     "rules_new": 5,
+     "rules_old": 7,
+     "seconds": 0.0094,
+     "wall_seconds": 0.0391
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 59.25,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 54.36,
+     "seconds": 0.0791,
+     "wall_seconds": 34.2098
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3944,
+    "drift_points_seen": 1268,
+    "mismatches": 0,
+    "permissive_points_seen": 1268,
+    "points": "cells+boundary+random",
+    "requests": 1972
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/imagedigests",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 2985984,
+   "edit_sha256": "c7e9d0f319212325",
+   "entry": "k8simagedigests.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 509,
+     "peak_rss_mb": 9.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.81,
+     "seconds": 0.0036,
+     "wall_seconds": 0.8006
+    },
+    "dense": {
+     "peak_rss_mb": 22.58,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 17.66,
+     "seconds": 0.1263,
+     "wall_seconds": 16.8814
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.42,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.47,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0018,
+     "wall_seconds": 0.3115
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.36,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.45,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0013,
+     "wall_seconds": 0.0012
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.66,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 50.75,
+     "seconds": 0.0806,
+     "wall_seconds": 40.4369
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bounded": true,
+   "bundle": "src/general/imagedigests",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 5308416,
+   "edit_sha256": "3b4666835f2f387c",
+   "entry": "k8simagedigests.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 529,
+     "peak_rss_mb": 10.36,
+     "permissive_volume": 0,
+     "restrictive_volume": 338709,
+     "rss_growth_mb": 5.5,
+     "seconds": 0.0038,
+     "wall_seconds": 0.4871
+    },
+    "dense": {
+     "peak_rss_mb": 30.62,
+     "permissive_volume": 0,
+     "restrictive_volume": 338709,
+     "rss_growth_mb": 25.74,
+     "seconds": 0.221,
+     "wall_seconds": 43.102
+    },
+    "graph": {
+     "cells": 729,
+     "memo_nodes": 45,
+     "peak_rss_mb": 10.28,
+     "permissive_volume": 0,
+     "restrictive_volume": 338709,
+     "rss_growth_mb": 5.4,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0036,
+     "wall_seconds": 0.3327
+    },
+    "graph_tree": {
+     "cells": 729,
+     "peak_rss_mb": 10.41,
+     "permissive_volume": 0,
+     "restrictive_volume": 338709,
+     "rss_growth_mb": 5.52,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.0124,
+     "wall_seconds": 2.7239
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 59.08,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 54.2,
+     "seconds": 0.0795,
+     "wall_seconds": 17.0957
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3942,
+    "drift_points_seen": 1246,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 1971
+   },
+   "operator": "change_literal",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": false,
+   "bundle": "src/general/replicalimits",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2023-12-06",
+   "decided": true,
+   "domain_points": 32,
+   "entry": "k8sreplicalimits.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 22,
+     "peak_rss_mb": 7.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.64,
+     "seconds": 0.0008,
+     "wall_seconds": 0.1399
+    },
+    "dense": {
+     "peak_rss_mb": 9.64,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.78,
+     "seconds": 0.0024,
+     "wall_seconds": 0.0394
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.89,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.98,
+     "rules_new": 4,
+     "rules_old": 4,
+     "seconds": 0.0014,
+     "wall_seconds": 0.916
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.8,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.92,
+     "rules_new": 4,
+     "rules_old": 4,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0007
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.5,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 50.62,
+     "seconds": 0.0735,
+     "wall_seconds": 28.8011
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "opa": {
+    "decisions": 64,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 32
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": false,
+   "bundle": "src/general/replicalimits",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2023-04-05",
+   "decided": true,
+   "domain_points": 32,
+   "entry": "k8sreplicalimits.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 23,
+     "peak_rss_mb": 7.52,
+     "permissive_volume": 3,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.6,
+     "seconds": 0.001,
+     "wall_seconds": 0.0324
+    },
+    "dense": {
+     "peak_rss_mb": 9.64,
+     "permissive_volume": 3,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.72,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0016
+    },
+    "graph": {
+     "cells": 3,
+     "memo_nodes": 5,
+     "peak_rss_mb": 7.95,
+     "permissive_volume": 3,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.03,
+     "rules_new": 4,
+     "rules_old": 4,
+     "seconds": 0.0014,
+     "wall_seconds": 0.6385
+    },
+    "graph_tree": {
+     "cells": 3,
+     "peak_rss_mb": 7.86,
+     "permissive_volume": 3,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.92,
+     "rules_new": 4,
+     "rules_old": 4,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0008
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 64.36,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 59.44,
+     "seconds": 0.0725,
+     "wall_seconds": 18.597
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "f4747916446c6da6a801c867c40cb3a9819b572d",
+   "old_commit": "94eb2149057844b67bbd152f87778ab6bc1c252e",
+   "opa": {
+    "decisions": 64,
+    "drift_points_seen": 3,
+    "mismatches": 0,
+    "permissive_points_seen": 3,
+    "points": "all",
+    "requests": 32
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 3,
+   "bounded": false,
+   "bundle": "src/general/replicalimits",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-02-04",
+   "decided": true,
+   "domain_points": 16,
+   "entry": "k8sreplicalimits.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 18,
+     "peak_rss_mb": 7.45,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.61,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0005
+    },
+    "dense": {
+     "peak_rss_mb": 9.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.63,
+     "seconds": 0.0024,
+     "wall_seconds": 1.5819
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.78,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.87,
+     "rules_new": 4,
+     "rules_old": 4,
+     "seconds": 0.0015,
+     "wall_seconds": 0.5448
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.69,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.85,
+     "rules_new": 4,
+     "rules_old": 4,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0006
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 54.3,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 49.41,
+     "seconds": 0.0712,
+     "wall_seconds": 23.0122
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "844b4718efbc6567029c060546a433ee385349f1",
+   "old_commit": "1d9a419f2094f8cc215867e84bd5f7e56b7d4824",
+   "opa": {
+    "decisions": 32,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 16
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 4,
+   "bounded": false,
+   "bundle": "src/general/replicalimits",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 32,
+   "edit_sha256": "404ffecc6480e9a9",
+   "entry": "k8sreplicalimits.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 30,
+     "peak_rss_mb": 7.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 1,
+     "rss_growth_mb": 2.82,
+     "seconds": 0.0009,
+     "wall_seconds": 0.0045
+    },
+    "dense": {
+     "peak_rss_mb": 9.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 1,
+     "rss_growth_mb": 4.81,
+     "seconds": 0.0024,
+     "wall_seconds": 0.0058
+    },
+    "graph": {
+     "cells": 1,
+     "memo_nodes": 5,
+     "peak_rss_mb": 8.28,
+     "permissive_volume": 0,
+     "restrictive_volume": 1,
+     "rss_growth_mb": 3.39,
+     "rules_new": 2,
+     "rules_old": 4,
+     "seconds": 0.0013,
+     "wall_seconds": 0.0965
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 7.94,
+     "permissive_volume": 0,
+     "restrictive_volume": 1,
+     "rss_growth_mb": 3.02,
+     "rules_new": 2,
+     "rules_old": 4,
+     "seconds": 0.0014,
+     "wall_seconds": 1.4911
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 56.59,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 51.68,
+     "seconds": 0.0775,
+     "wall_seconds": 26.8033
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 64,
+    "drift_points_seen": 1,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 32
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/verifydeprecatedapi",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 276480000,
+   "edit_sha256": "5964184c8c3b6593",
+   "entry": "verifydeprecatedapi.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 84397,
+     "peak_rss_mb": 50.05,
+     "permissive_volume": 0,
+     "restrictive_volume": 3749760,
+     "rss_growth_mb": 45.11,
+     "seconds": 0.193,
+     "wall_seconds": 50.1621
+    },
+    "dense": null,
+    "graph": {
+     "cells": 288,
+     "memo_nodes": 59,
+     "peak_rss_mb": 9.66,
+     "permissive_volume": 0,
+     "restrictive_volume": 3749760,
+     "rss_growth_mb": 4.75,
+     "rules_new": 9,
+     "rules_old": 9,
+     "seconds": 0.0257,
+     "wall_seconds": 9.4756
+    },
+    "graph_tree": {
+     "cells": 288,
+     "peak_rss_mb": 9.7,
+     "permissive_volume": 0,
+     "restrictive_volume": 3749760,
+     "rss_growth_mb": 4.78,
+     "rules_new": 9,
+     "rules_old": 9,
+     "seconds": 0.0301,
+     "wall_seconds": 9.4322
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 54.61,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 49.67,
+     "seconds": 0.1165,
+     "wall_seconds": 22.5224
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 3286,
+    "drift_points_seen": 800,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 1643
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/verifydeprecatedapi",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 276480000,
+   "edit_sha256": "00e29f70f329ecf7",
+   "entry": "verifydeprecatedapi.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 184671,
+     "peak_rss_mb": 68.36,
+     "permissive_volume": 1429680,
+     "restrictive_volume": 4359600,
+     "rss_growth_mb": 63.42,
+     "seconds": 0.5111,
+     "wall_seconds": 133.1971
+    },
+    "dense": null,
+    "graph": {
+     "cells": 2048,
+     "memo_nodes": 112,
+     "peak_rss_mb": 9.27,
+     "permissive_volume": 1429680,
+     "restrictive_volume": 4359600,
+     "rss_growth_mb": 4.35,
+     "rules_new": 17,
+     "rules_old": 9,
+     "seconds": 0.0313,
+     "wall_seconds": 12.9537
+    },
+    "graph_tree": {
+     "cells": 2048,
+     "peak_rss_mb": 8.7,
+     "permissive_volume": 1429680,
+     "restrictive_volume": 4359600,
+     "rss_growth_mb": 3.78,
+     "rules_new": 17,
+     "rules_old": 9,
+     "seconds": 0.0518,
+     "wall_seconds": 23.2436
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 51.88,
+     "permissive": true,
+     "restrictive": true,
+     "rss_growth_mb": 46.96,
+     "seconds": 0.1218,
+     "wall_seconds": 44.877
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 4128,
+    "drift_points_seen": 1113,
+    "mismatches": 0,
+    "permissive_points_seen": 965,
+    "points": "cells+boundary+random",
+    "requests": 2064
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bounded": true,
+   "bundle": "src/general/verifydeprecatedapi",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 276480000,
+   "edit_sha256": "dba69ae09495623c",
+   "entry": "verifydeprecatedapi.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 103898,
+     "peak_rss_mb": 69.72,
+     "permissive_volume": 747180,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 64.8,
+     "seconds": 0.3012,
+     "wall_seconds": 69.6479
+    },
+    "dense": null,
+    "graph": {
+     "cells": 120,
+     "memo_nodes": 47,
+     "peak_rss_mb": 10.31,
+     "permissive_volume": 747180,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.42,
+     "rules_new": 5,
+     "rules_old": 9,
+     "seconds": 0.0239,
+     "wall_seconds": 2.377
+    },
+    "graph_tree": {
+     "cells": 120,
+     "peak_rss_mb": 10.02,
+     "permissive_volume": 747180,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.14,
+     "rules_new": 5,
+     "rules_old": 9,
+     "seconds": 0.0225,
+     "wall_seconds": 2.217
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 56.39,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 51.48,
+     "seconds": 0.0916,
+     "wall_seconds": 17.3194
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "symbolic",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 1954,
+    "drift_points_seen": 299,
+    "mismatches": 0,
+    "permissive_points_seen": 299,
+    "points": "cells+boundary+random",
+    "requests": 977
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
    "attributes": 23,
    "bounded": true,
    "bundle": "src/pod-security-policy/allow-privilege-escalation",
@@ -1596,30 +4202,52 @@
    "gates": {
     "bdd": {
      "nodes": 1686,
+     "peak_rss_mb": 8.89,
      "permissive_volume": 1377603584,
      "restrictive_volume": 0,
-     "seconds": 0.0035
+     "rss_growth_mb": 3.97,
+     "seconds": 0.0059,
+     "wall_seconds": 1.8857
     },
     "dense": null,
     "graph": {
      "cells": 150750,
+     "memo_nodes": 110,
+     "peak_rss_mb": 11.11,
      "permissive_volume": 1377603584,
      "restrictive_volume": 0,
+     "rss_growth_mb": 6.19,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 7.6611
+     "seconds": 0.0064,
+     "wall_seconds": 0.2732
+    },
+    "graph_tree": {
+     "cells": 150750,
+     "peak_rss_mb": 49.78,
+     "permissive_volume": 1377603584,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 44.87,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 2.1875,
+     "wall_seconds": 514.0492
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 57.09,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.3133
+     "rss_growth_mb": 52.18,
+     "seconds": 0.0791,
+     "wall_seconds": 15.4265
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -1627,12 +4255,12 @@
    "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
    "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
    "opa": {
-    "decisions": 4180,
-    "drift_points_seen": 1566,
+    "decisions": 4176,
+    "drift_points_seen": 1557,
     "mismatches": 0,
-    "permissive_points_seen": 1566,
+    "permissive_points_seen": 1557,
     "points": "cells+boundary+random",
-    "requests": 2090
+    "requests": 2088
    },
    "permissive": true,
    "restrictive": false,
@@ -1654,30 +4282,52 @@
    "gates": {
     "bdd": {
      "nodes": 1067,
+     "peak_rss_mb": 8.7,
      "permissive_volume": 0,
      "restrictive_volume": 316915712,
-     "seconds": 0.002
+     "rss_growth_mb": 3.75,
+     "seconds": 0.0037,
+     "wall_seconds": 0.0078
     },
     "dense": null,
     "graph": {
      "cells": 18750,
+     "memo_nodes": 64,
+     "peak_rss_mb": 10.67,
      "permissive_volume": 0,
      "restrictive_volume": 316915712,
+     "rss_growth_mb": 5.7,
      "rules_new": 13,
      "rules_old": 9,
-     "seconds": 0.8184
+     "seconds": 0.0044,
+     "wall_seconds": 1.2676
+    },
+    "graph_tree": {
+     "cells": 18750,
+     "peak_rss_mb": 26.3,
+     "permissive_volume": 0,
+     "restrictive_volume": 316915712,
+     "rss_growth_mb": 21.3,
+     "rules_new": 13,
+     "rules_old": 9,
+     "seconds": 0.2913,
+     "wall_seconds": 51.0721
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 57.05,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.1282
+     "rss_growth_mb": 52.08,
+     "seconds": 0.0808,
+     "wall_seconds": 15.4178
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -1685,12 +4335,12 @@
    "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
    "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
    "opa": {
-    "decisions": 4106,
-    "drift_points_seen": 1470,
+    "decisions": 4132,
+    "drift_points_seen": 1480,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 2053
+    "requests": 2066
    },
    "permissive": false,
    "restrictive": true,
@@ -1713,28 +4363,52 @@
    "gates": {
     "bdd": {
      "nodes": 465,
+     "peak_rss_mb": 7.67,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0008
+     "rss_growth_mb": 2.79,
+     "seconds": 0.0017,
+     "wall_seconds": 0.002
     },
     "dense": {
+     "peak_rss_mb": 23.19,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0495
+     "rss_growth_mb": 18.28,
+     "seconds": 0.0456,
+     "wall_seconds": 5.8198
     },
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.45,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.56,
      "rules_new": 9,
      "rules_old": 9,
-     "seconds": 0.0004
+     "seconds": 0.0007,
+     "wall_seconds": 0.0007
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.34,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.46,
+     "rules_new": 9,
+     "rules_old": 9,
+     "seconds": 0.0007,
+     "wall_seconds": 0.0009
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 54.89,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0124
+     "rss_growth_mb": 50.0,
+     "seconds": 0.0666,
+     "wall_seconds": 15.6121
     }
    },
    "gates_agree": true,
@@ -1742,6 +4416,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -1776,36 +4451,57 @@
    "gates": {
     "bdd": {
      "nodes": 3283,
+     "peak_rss_mb": 24.34,
      "permissive_volume": 0,
      "restrictive_volume": 2881839328256,
-     "seconds": 0.0089
+     "rss_growth_mb": 19.42,
+     "seconds": 0.0321,
+     "wall_seconds": 0.4355
     },
     "dense": null,
     "graph": {
+     "cells": 1810016,
+     "memo_nodes": 270,
+     "peak_rss_mb": 24.03,
+     "permissive_volume": 0,
+     "restrictive_volume": 2881839328256,
+     "rss_growth_mb": 19.14,
+     "rules_new": 13,
+     "rules_old": 25,
+     "seconds": 0.0312,
+     "wall_seconds": 12.2096
+    },
+    "graph_tree": {
+     "peak_rss_mb": 119.09,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 64.22,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.035
+     "rss_growth_mb": 59.31,
+     "seconds": 0.123,
+     "wall_seconds": 4.5246
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 8,
+    "decisions": 4130,
+    "drift_points_seen": 1316,
     "mismatches": 0,
     "permissive_points_seen": 0,
-    "points": "random",
-    "requests": 512
+    "points": "cells+boundary+random",
+    "requests": 2065
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -1828,36 +4524,57 @@
    "gates": {
     "bdd": {
      "nodes": 3649,
+     "peak_rss_mb": 9.62,
      "permissive_volume": 33975311605760,
      "restrictive_volume": 2881839328256,
-     "seconds": 0.0076
+     "rss_growth_mb": 4.7,
+     "seconds": 0.0102,
+     "wall_seconds": 0.0269
     },
     "dense": null,
     "graph": {
+     "cells": 14035976,
+     "memo_nodes": 366,
+     "peak_rss_mb": 11.64,
+     "permissive_volume": 33975311605760,
+     "restrictive_volume": 2881839328256,
+     "rss_growth_mb": 6.72,
+     "rules_new": 13,
+     "rules_old": 25,
+     "seconds": 0.0192,
+     "wall_seconds": 6.0187
+    },
+    "graph_tree": {
+     "peak_rss_mb": 579.97,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.22,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0313
+     "rss_growth_mb": 53.3,
+     "seconds": 0.0831,
+     "wall_seconds": 2.9391
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 99,
+    "decisions": 4164,
+    "drift_points_seen": 1592,
     "mismatches": 0,
-    "permissive_points_seen": 91,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1587,
+    "points": "cells+boundary+random",
+    "requests": 2082
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -1880,36 +4597,57 @@
    "gates": {
     "bdd": {
      "nodes": 2838,
+     "peak_rss_mb": 10.11,
      "permissive_volume": 9356205064192,
      "restrictive_volume": 0,
-     "seconds": 0.0067
+     "rss_growth_mb": 5.14,
+     "seconds": 0.0112,
+     "wall_seconds": 0.1495
     },
     "dense": null,
     "graph": {
+     "cells": 1932612,
+     "memo_nodes": 135,
+     "peak_rss_mb": 10.94,
+     "permissive_volume": 9356205064192,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.94,
+     "rules_new": 17,
+     "rules_old": 25,
+     "seconds": 0.0113,
+     "wall_seconds": 3.8375
+    },
+    "graph_tree": {
+     "peak_rss_mb": 186.98,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 59.02,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.2109
+     "rss_growth_mb": 54.05,
+     "seconds": 0.0926,
+     "wall_seconds": 7.0809
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 24,
+    "decisions": 4182,
+    "drift_points_seen": 1432,
     "mismatches": 0,
-    "permissive_points_seen": 24,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1432,
+    "points": "cells+boundary+random",
+    "requests": 2091
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -1932,30 +4670,52 @@
    "gates": {
     "bdd": {
      "nodes": 2701,
+     "peak_rss_mb": 9.92,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0067
+     "rss_growth_mb": 4.98,
+     "seconds": 0.0073,
+     "wall_seconds": 0.6758
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.83,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 3.91,
      "rules_new": 25,
      "rules_old": 25,
-     "seconds": 0.0024
+     "seconds": 0.0043,
+     "wall_seconds": 2.017
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.8,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.86,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0045,
+     "wall_seconds": 2.3526
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 53.44,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.1881
+     "rss_growth_mb": 48.5,
+     "seconds": 0.0906,
+     "wall_seconds": 20.9847
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -1991,28 +4751,52 @@
    "gates": {
     "bdd": {
      "nodes": 3565,
+     "peak_rss_mb": 10.19,
      "permissive_volume": 12960,
      "restrictive_volume": 0,
-     "seconds": 0.0059
+     "rss_growth_mb": 5.24,
+     "seconds": 0.0075,
+     "wall_seconds": 2.2937
     },
     "dense": {
+     "peak_rss_mb": 23.22,
      "permissive_volume": 12960,
      "restrictive_volume": 0,
-     "seconds": 0.3517
+     "rss_growth_mb": 18.28,
+     "seconds": 0.066,
+     "wall_seconds": 14.3384
     },
     "graph": {
      "cells": 374,
+     "memo_nodes": 27,
+     "peak_rss_mb": 9.92,
      "permissive_volume": 12960,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.97,
      "rules_new": 47,
      "rules_old": 47,
-     "seconds": 0.0147
+     "seconds": 0.0076,
+     "wall_seconds": 1.6963
+    },
+    "graph_tree": {
+     "cells": 374,
+     "peak_rss_mb": 9.59,
+     "permissive_volume": 12960,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.65,
+     "rules_new": 47,
+     "rules_old": 47,
+     "seconds": 0.0183,
+     "wall_seconds": 4.3828
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.19,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.0846
+     "rss_growth_mb": 53.27,
+     "seconds": 0.0964,
+     "wall_seconds": 25.5808
     }
    },
    "gates_agree": true,
@@ -2020,6 +4804,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -2027,12 +4812,12 @@
    "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
    "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
    "opa": {
-    "decisions": 3828,
-    "drift_points_seen": 929,
+    "decisions": 3892,
+    "drift_points_seen": 974,
     "mismatches": 0,
-    "permissive_points_seen": 929,
+    "permissive_points_seen": 974,
     "points": "cells+boundary+random",
-    "requests": 1914
+    "requests": 1946
    },
    "permissive": true,
    "restrictive": false,
@@ -2054,28 +4839,52 @@
    "gates": {
     "bdd": {
      "nodes": 2631,
+     "peak_rss_mb": 9.97,
      "permissive_volume": 0,
      "restrictive_volume": 4080,
-     "seconds": 0.0047
+     "rss_growth_mb": 5.06,
+     "seconds": 0.0071,
+     "wall_seconds": 1.1244
     },
     "dense": {
+     "peak_rss_mb": 23.03,
      "permissive_volume": 0,
      "restrictive_volume": 4080,
-     "seconds": 0.0763
+     "rss_growth_mb": 18.15,
+     "seconds": 0.0519,
+     "wall_seconds": 7.1735
     },
     "graph": {
      "cells": 79,
+     "memo_nodes": 30,
+     "peak_rss_mb": 9.11,
      "permissive_volume": 0,
      "restrictive_volume": 4080,
+     "rss_growth_mb": 4.22,
      "rules_new": 3,
      "rules_old": 47,
-     "seconds": 0.0141
+     "seconds": 0.0043,
+     "wall_seconds": 0.0064
+    },
+    "graph_tree": {
+     "cells": 79,
+     "peak_rss_mb": 7.23,
+     "permissive_volume": 0,
+     "restrictive_volume": 4080,
+     "rss_growth_mb": 2.34,
+     "rules_new": 3,
+     "rules_old": 47,
+     "seconds": 0.0161,
+     "wall_seconds": 5.8974
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 50.81,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0403
+     "rss_growth_mb": 45.95,
+     "seconds": 0.0939,
+     "wall_seconds": 30.1852
     }
    },
    "gates_agree": true,
@@ -2083,22 +4892,1032 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "symbolic",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1652,
-    "drift_points_seen": 183,
+    "decisions": 1648,
+    "drift_points_seen": 181,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 826
+    "requests": 824
    },
    "operator": "drop_condition",
    "permissive": false,
    "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2024-12-30",
+   "decided": true,
+   "domain_points": 360,
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 120,
+     "peak_rss_mb": 8.28,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.31,
+     "seconds": 0.0026,
+     "wall_seconds": 1.3116
+    },
+    "dense": {
+     "peak_rss_mb": 9.95,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.0,
+     "seconds": 0.0015,
+     "wall_seconds": 0.0015
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.11,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.16,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0009,
+     "wall_seconds": 0.0011
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.02,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.08,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0021,
+     "wall_seconds": 0.7317
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.47,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 50.53,
+     "seconds": 0.0722,
+     "wall_seconds": 13.3999
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "a55ade4e938d75688d235dd1769e208369514189",
+   "old_commit": "8d0ab8d208c5c5be53c0aa1f97b5392d0102886d",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 360
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2023-12-06",
+   "decided": true,
+   "domain_points": 360,
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 120,
+     "peak_rss_mb": 7.81,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.89,
+     "seconds": 0.0015,
+     "wall_seconds": 0.1955
+    },
+    "dense": {
+     "peak_rss_mb": 9.91,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.97,
+     "seconds": 0.0025,
+     "wall_seconds": 0.4471
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.08,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.14,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.002,
+     "wall_seconds": 1.2913
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.03,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.09,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0019,
+     "wall_seconds": 0.916
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 54.25,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 49.31,
+     "seconds": 0.0782,
+     "wall_seconds": 16.138
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 360
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 360,
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 134,
+     "peak_rss_mb": 8.11,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.19,
+     "seconds": 0.0013,
+     "wall_seconds": 0.0021
+    },
+    "dense": {
+     "peak_rss_mb": 9.91,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.99,
+     "seconds": 0.0037,
+     "wall_seconds": 0.0473
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 7,
+     "peak_rss_mb": 8.27,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.35,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0011,
+     "wall_seconds": 0.1437
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 8.08,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.14,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0013,
+     "wall_seconds": 0.0515
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 63.94,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 59.02,
+     "seconds": 0.0819,
+     "wall_seconds": 16.5545
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 2,
+    "points": "all",
+    "requests": 360
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 360,
+   "edit_sha256": "6b072de43edbcdce",
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 132,
+     "peak_rss_mb": 8.2,
+     "permissive_volume": 0,
+     "restrictive_volume": 26,
+     "rss_growth_mb": 3.32,
+     "seconds": 0.0011,
+     "wall_seconds": 0.001
+    },
+    "dense": {
+     "peak_rss_mb": 9.91,
+     "permissive_volume": 0,
+     "restrictive_volume": 26,
+     "rss_growth_mb": 5.03,
+     "seconds": 0.0026,
+     "wall_seconds": 0.6736
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 8,
+     "peak_rss_mb": 8.23,
+     "permissive_volume": 0,
+     "restrictive_volume": 26,
+     "rss_growth_mb": 3.35,
+     "rules_new": 2,
+     "rules_old": 3,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0008
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 8.02,
+     "permissive_volume": 0,
+     "restrictive_volume": 26,
+     "rss_growth_mb": 3.14,
+     "rules_new": 2,
+     "rules_old": 3,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0007
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 63.58,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 58.7,
+     "seconds": 0.085,
+     "wall_seconds": 32.2746
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 26,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 360
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 360,
+   "edit_sha256": "5809bdb7371ae118",
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 120,
+     "peak_rss_mb": 7.77,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.88,
+     "seconds": 0.0017,
+     "wall_seconds": 1.2874
+    },
+    "dense": {
+     "peak_rss_mb": 9.97,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.08,
+     "seconds": 0.0023,
+     "wall_seconds": 0.3686
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 7,
+     "peak_rss_mb": 8.23,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.31,
+     "rules_new": 1,
+     "rules_old": 3,
+     "seconds": 0.0019,
+     "wall_seconds": 0.7727
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 8.0,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.11,
+     "rules_new": 1,
+     "rules_old": 3,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0006
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.23,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 52.32,
+     "seconds": 0.0734,
+     "wall_seconds": 23.3452
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 4,
+    "mismatches": 0,
+    "permissive_points_seen": 4,
+    "points": "all",
+    "requests": 360
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 360,
+   "edit_sha256": "793dd0ff59429933",
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 120,
+     "peak_rss_mb": 8.06,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.08,
+     "seconds": 0.0018,
+     "wall_seconds": 0.4404
+    },
+    "dense": {
+     "peak_rss_mb": 9.94,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.0,
+     "seconds": 0.0022,
+     "wall_seconds": 0.6487
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.11,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.09,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0025,
+     "wall_seconds": 1.3079
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.98,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.0,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0015,
+     "wall_seconds": 2.7776
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.42,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 50.47,
+     "seconds": 0.0732,
+     "wall_seconds": 19.9751
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 360
+   },
+   "operator": "drop_definition",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 360,
+   "edit_sha256": "1d42506a2b341691",
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 120,
+     "peak_rss_mb": 7.77,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.86,
+     "seconds": 0.0017,
+     "wall_seconds": 1.0152
+    },
+    "dense": {
+     "peak_rss_mb": 9.83,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.95,
+     "seconds": 0.0015,
+     "wall_seconds": 0.0015
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.05,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.16,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0008
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.11,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0013,
+     "wall_seconds": 0.2827
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 53.55,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 48.64,
+     "seconds": 0.0706,
+     "wall_seconds": 15.1685
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 360
+   },
+   "operator": "swap_conditions",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": false,
+   "bundle": "src/pod-security-policy/fsgroup",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 360,
+   "edit_sha256": "03133cce4136b668",
+   "entry": "k8spspfsgroup.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 120,
+     "peak_rss_mb": 7.88,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.99,
+     "seconds": 0.0009,
+     "wall_seconds": 0.001
+    },
+    "dense": {
+     "peak_rss_mb": 10.0,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.08,
+     "seconds": 0.0019,
+     "wall_seconds": 0.1437
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 7,
+     "peak_rss_mb": 8.27,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.33,
+     "rules_new": 1,
+     "rules_old": 3,
+     "seconds": 0.0014,
+     "wall_seconds": 0.0063
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 8.03,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.08,
+     "rules_new": 1,
+     "rules_old": 3,
+     "seconds": 0.0022,
+     "wall_seconds": 1.5045
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.23,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 52.31,
+     "seconds": 0.0694,
+     "wall_seconds": 10.5355
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 720,
+    "drift_points_seen": 4,
+    "mismatches": 0,
+    "permissive_points_seen": 4,
+    "points": "all",
+    "requests": 360
+   },
+   "operator": "change_literal",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "date": "2023-12-06",
+   "label": "history",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "reason": "builtin split",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "date": "2023-09-26",
+   "label": "history",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "reason": "builtin split",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "date": "2022-05-18",
+   "label": "history",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "reason": "builtin split",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "date": "2021-08-05",
+   "label": "history",
+   "new_commit": "3f73cca3243ed2eec490a93e06df331bfd790b99",
+   "old_commit": "24939534557fb3a2a002ce035d09aabac01c5fd1",
+   "reason": "builtin split",
+   "source": "history",
+   "usable": false
+  },
+  {
+   "attributes": 6,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 432,
+   "edit_sha256": "a2787b401939a6a2",
+   "entry": "k8spsphostfilesystem.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 86,
+     "peak_rss_mb": 7.05,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.14,
+     "seconds": 0.0005,
+     "wall_seconds": 0.0005
+    },
+    "dense": {
+     "peak_rss_mb": 9.34,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.43,
+     "seconds": 0.0025,
+     "wall_seconds": 1.0596
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.42,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.51,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0042
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.38,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.44,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0007,
+     "wall_seconds": 0.1622
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.3,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 50.39,
+     "seconds": 0.0724,
+     "wall_seconds": 25.0074
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 864,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 432
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 432,
+   "edit_sha256": "660e5ce8ff346249",
+   "entry": "k8spsphostfilesystem.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 86,
+     "peak_rss_mb": 7.11,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.14,
+     "seconds": 0.0008,
+     "wall_seconds": 0.002
+    },
+    "dense": {
+     "peak_rss_mb": 9.56,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.58,
+     "seconds": 0.0011,
+     "wall_seconds": 0.0011
+    },
+    "graph": {
+     "cells": 4,
+     "memo_nodes": 10,
+     "peak_rss_mb": 7.67,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.67,
+     "rules_new": 1,
+     "rules_old": 3,
+     "seconds": 0.0014,
+     "wall_seconds": 0.0264
+    },
+    "graph_tree": {
+     "cells": 4,
+     "peak_rss_mb": 7.55,
+     "permissive_volume": 16,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.6,
+     "rules_new": 1,
+     "rules_old": 3,
+     "seconds": 0.0022,
+     "wall_seconds": 1.0134
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.58,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 52.61,
+     "seconds": 0.07,
+     "wall_seconds": 15.8188
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 864,
+    "drift_points_seen": 16,
+    "mismatches": 0,
+    "permissive_points_seen": 16,
+    "points": "all",
+    "requests": 432
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-filesystem",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 432,
+   "edit_sha256": "d4f6410c3356346c",
+   "entry": "k8spsphostfilesystem.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 86,
+     "peak_rss_mb": 7.23,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.26,
+     "seconds": 0.001,
+     "wall_seconds": 0.0027
+    },
+    "dense": {
+     "peak_rss_mb": 9.48,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.53,
+     "seconds": 0.003,
+     "wall_seconds": 1.234
+    },
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.53,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.55,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0011,
+     "wall_seconds": 0.7675
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.47,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.49,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0015,
+     "wall_seconds": 1.0612
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 54.84,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 49.89,
+     "seconds": 0.0787,
+     "wall_seconds": 29.8389
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 864,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 432
+   },
+   "operator": "drop_definition",
+   "permissive": false,
+   "restrictive": false,
    "source": "controlled",
    "usable": true
   },
@@ -2118,28 +5937,52 @@
    "gates": {
     "bdd": {
      "nodes": 72,
+     "peak_rss_mb": 7.22,
      "permissive_volume": 5,
      "restrictive_volume": 0,
-     "seconds": 0.0003
+     "rss_growth_mb": 2.31,
+     "seconds": 0.0005,
+     "wall_seconds": 0.0005
     },
     "dense": {
+     "peak_rss_mb": 9.19,
      "permissive_volume": 5,
      "restrictive_volume": 0,
-     "seconds": 0.0012
+     "rss_growth_mb": 4.28,
+     "seconds": 0.0011,
+     "wall_seconds": 0.0106
     },
     "graph": {
      "cells": 3,
+     "memo_nodes": 8,
+     "peak_rss_mb": 7.64,
      "permissive_volume": 5,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.7,
      "rules_new": 3,
      "rules_old": 3,
-     "seconds": 0.0003
+     "seconds": 0.001,
+     "wall_seconds": 0.0164
+    },
+    "graph_tree": {
+     "cells": 3,
+     "peak_rss_mb": 7.27,
+     "permissive_volume": 5,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.38,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0006
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.59,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.0345
+     "rss_growth_mb": 53.67,
+     "seconds": 0.0763,
+     "wall_seconds": 20.3453
     }
    },
    "gates_agree": true,
@@ -2147,6 +5990,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -2181,28 +6025,52 @@
    "gates": {
     "bdd": {
      "nodes": 72,
+     "peak_rss_mb": 7.06,
      "permissive_volume": 0,
      "restrictive_volume": 5,
-     "seconds": 0.0005
+     "rss_growth_mb": 2.17,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0011
     },
     "dense": {
+     "peak_rss_mb": 9.2,
      "permissive_volume": 0,
      "restrictive_volume": 5,
-     "seconds": 0.0008
+     "rss_growth_mb": 4.29,
+     "seconds": 0.0016,
+     "wall_seconds": 0.0182
     },
     "graph": {
      "cells": 3,
+     "memo_nodes": 8,
+     "peak_rss_mb": 7.45,
      "permissive_volume": 0,
      "restrictive_volume": 5,
+     "rss_growth_mb": 2.57,
      "rules_new": 3,
      "rules_old": 3,
-     "seconds": 0.0005
+     "seconds": 0.0006,
+     "wall_seconds": 0.0006
+    },
+    "graph_tree": {
+     "cells": 3,
+     "peak_rss_mb": 7.25,
+     "permissive_volume": 0,
+     "restrictive_volume": 5,
+     "rss_growth_mb": 2.34,
+     "rules_new": 3,
+     "rules_old": 3,
+     "seconds": 0.0009,
+     "wall_seconds": 0.0023
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 57.83,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0342
+     "rss_growth_mb": 52.92,
+     "seconds": 0.0665,
+     "wall_seconds": 11.1152
     }
    },
    "gates_agree": true,
@@ -2210,6 +6078,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -2244,28 +6113,52 @@
    "gates": {
     "bdd": {
      "nodes": 75,
+     "peak_rss_mb": 7.14,
      "permissive_volume": 10,
      "restrictive_volume": 8,
-     "seconds": 0.0002
+     "rss_growth_mb": 2.17,
+     "seconds": 0.0009,
+     "wall_seconds": 0.0222
     },
     "dense": {
+     "peak_rss_mb": 9.36,
      "permissive_volume": 10,
      "restrictive_volume": 8,
-     "seconds": 0.0004
+     "rss_growth_mb": 4.41,
+     "seconds": 0.0014,
+     "wall_seconds": 0.0022
     },
     "graph": {
      "cells": 4,
+     "memo_nodes": 10,
+     "peak_rss_mb": 7.73,
      "permissive_volume": 10,
      "restrictive_volume": 8,
+     "rss_growth_mb": 2.76,
      "rules_new": 2,
      "rules_old": 3,
-     "seconds": 0.0002
+     "seconds": 0.0012,
+     "wall_seconds": 0.0031
+    },
+    "graph_tree": {
+     "cells": 4,
+     "peak_rss_mb": 7.44,
+     "permissive_volume": 10,
+     "restrictive_volume": 8,
+     "rss_growth_mb": 2.5,
+     "rules_new": 2,
+     "rules_old": 3,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0005
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 57.84,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.0165
+     "rss_growth_mb": 52.87,
+     "seconds": 0.0703,
+     "wall_seconds": 13.2155
     }
    },
    "gates_agree": true,
@@ -2273,6 +6166,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -2307,28 +6201,52 @@
    "gates": {
     "bdd": {
      "nodes": 73,
+     "peak_rss_mb": 7.14,
      "permissive_volume": 4,
      "restrictive_volume": 0,
-     "seconds": 0.0002
+     "rss_growth_mb": 2.19,
+     "seconds": 0.0004,
+     "wall_seconds": 0.0004
     },
     "dense": {
+     "peak_rss_mb": 9.39,
      "permissive_volume": 4,
      "restrictive_volume": 0,
-     "seconds": 0.0003
+     "rss_growth_mb": 4.45,
+     "seconds": 0.0013,
+     "wall_seconds": 0.0023
     },
     "graph": {
      "cells": 1,
+     "memo_nodes": 8,
+     "peak_rss_mb": 7.52,
      "permissive_volume": 4,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.57,
      "rules_new": 2,
      "rules_old": 3,
-     "seconds": 0.0002
+     "seconds": 0.0007,
+     "wall_seconds": 0.0013
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 7.33,
+     "permissive_volume": 4,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.38,
+     "rules_new": 2,
+     "rules_old": 3,
+     "seconds": 0.0009,
+     "wall_seconds": 0.0023
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.3,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.0379
+     "rss_growth_mb": 53.36,
+     "seconds": 0.0696,
+     "wall_seconds": 16.7421
     }
    },
    "gates_agree": true,
@@ -2336,6 +6254,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -2348,6 +6267,578 @@
     "permissive_points_seen": 4,
     "points": "all",
     "requests": 216
+   },
+   "operator": "drop_definition",
+   "permissive": true,
+   "restrictive": false,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 25,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2023-12-06",
+   "decided": true,
+   "domain_points": 105553116266496,
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 1096,
+     "peak_rss_mb": 9.75,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.84,
+     "seconds": 0.0067,
+     "wall_seconds": 2.3389
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 9.0,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.08,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0069,
+     "wall_seconds": 3.4315
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.91,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.97,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.005,
+     "wall_seconds": 0.9627
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 56.39,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 51.45,
+     "seconds": 0.0983,
+     "wall_seconds": 24.862
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "old_commit": "bc96399a73a00e831c44ea49be916cdd8c57b420",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 25,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "lib_exclude_update.rego",
+    "src.rego"
+   ],
+   "date": "2023-09-26",
+   "decided": true,
+   "domain_points": 105553116266496,
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1231,
+     "peak_rss_mb": 9.12,
+     "permissive_volume": 2229316382720,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.39,
+     "seconds": 0.0114,
+     "wall_seconds": 0.9904
+    },
+    "dense": null,
+    "graph": {
+     "cells": 758142504,
+     "memo_nodes": 128,
+     "peak_rss_mb": 10.88,
+     "permissive_volume": 2229316382720,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 5.91,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.0124,
+     "wall_seconds": 3.3299
+    },
+    "graph_tree": {
+     "peak_rss_mb": 1185.86,
+     "rss_growth_mb": null,
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 58.12,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 52.35,
+     "seconds": 0.1188,
+     "wall_seconds": 10.4098
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
+   "opa": {
+    "decisions": 3780,
+    "drift_points_seen": 1262,
+    "mismatches": 0,
+    "permissive_points_seen": 1262,
+    "points": "cells+boundary+random",
+    "requests": 1890
+   },
+   "permissive": true,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "src.rego"
+   ],
+   "date": "2022-05-18",
+   "decided": true,
+   "domain_points": 17592186044416,
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 1044,
+     "peak_rss_mb": 9.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 576362147840,
+     "rss_growth_mb": 4.52,
+     "seconds": 0.0147,
+     "wall_seconds": 2.4888
+    },
+    "dense": null,
+    "graph": {
+     "cells": 98018424,
+     "memo_nodes": 77,
+     "peak_rss_mb": 10.67,
+     "permissive_volume": 0,
+     "restrictive_volume": 576362147840,
+     "rss_growth_mb": 5.72,
+     "rules_new": 25,
+     "rules_old": 17,
+     "seconds": 0.0078,
+     "wall_seconds": 2.4353
+    },
+    "graph_tree": {
+     "peak_rss_mb": 1381.95,
+     "rss_growth_mb": null,
+     "timeout": 120
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 58.12,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 53.15,
+     "seconds": 0.0993,
+     "wall_seconds": 8.4534
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
+   "opa": {
+    "decisions": 4068,
+    "drift_points_seen": 1385,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 2034
+   },
+   "permissive": false,
+   "restrictive": true,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 16,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "lib_exempt_container.rego",
+    "src.rego"
+   ],
+   "date": "2022-01-19",
+   "decided": true,
+   "domain_points": 1073741824,
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": true,
+   "gates": {
+    "bdd": {
+     "nodes": 462,
+     "peak_rss_mb": 8.7,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.75,
+     "seconds": 0.0022,
+     "wall_seconds": 0.1138
+    },
+    "dense": null,
+    "graph": {
+     "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.55,
+     "rules_new": 17,
+     "rules_old": 17,
+     "seconds": 0.0025,
+     "wall_seconds": 0.4808
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.45,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.48,
+     "rules_new": 17,
+     "rules_old": 17,
+     "seconds": 0.003,
+     "wall_seconds": 1.0884
+    },
+    "smt": {
+     "equivalent": true,
+     "peak_rss_mb": 55.92,
+     "permissive": false,
+     "restrictive": false,
+     "rss_growth_mb": 50.97,
+     "seconds": 0.0822,
+     "wall_seconds": 20.9929
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "history",
+   "mode": "fixed_parameters",
+   "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
+   "opa": {
+    "decisions": 1024,
+    "drift_points_seen": 0,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "permissive": false,
+   "restrictive": false,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 5,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 72,
+   "edit_sha256": "733c35dc35c383cc",
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 47,
+     "peak_rss_mb": 7.03,
+     "permissive_volume": 0,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 2.06,
+     "seconds": 0.0003,
+     "wall_seconds": 0.0003
+    },
+    "dense": {
+     "peak_rss_mb": 9.31,
+     "permissive_volume": 0,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 4.33,
+     "seconds": 0.001,
+     "wall_seconds": 0.0227
+    },
+    "graph": {
+     "cells": 1,
+     "memo_nodes": 6,
+     "peak_rss_mb": 7.58,
+     "permissive_volume": 0,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 2.61,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0919
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 7.41,
+     "permissive_volume": 0,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 2.44,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0005,
+     "wall_seconds": 0.0005
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 57.92,
+     "permissive": false,
+     "restrictive": true,
+     "rss_growth_mb": 52.97,
+     "seconds": 0.0576,
+     "wall_seconds": 17.2718
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 144,
+    "drift_points_seen": 4,
+    "mismatches": 0,
+    "permissive_points_seen": 0,
+    "points": "all",
+    "requests": 72
+   },
+   "operator": "drop_condition",
+   "permissive": false,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 5,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 72,
+   "edit_sha256": "0739170b42f5ffd0",
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 53,
+     "peak_rss_mb": 7.33,
+     "permissive_volume": 2,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 2.44,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0005
+    },
+    "dense": {
+     "peak_rss_mb": 9.19,
+     "permissive_volume": 2,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 4.3,
+     "seconds": 0.001,
+     "wall_seconds": 0.0184
+    },
+    "graph": {
+     "cells": 2,
+     "memo_nodes": 8,
+     "peak_rss_mb": 7.42,
+     "permissive_volume": 2,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 2.5,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0811
+    },
+    "graph_tree": {
+     "cells": 2,
+     "peak_rss_mb": 7.31,
+     "permissive_volume": 2,
+     "restrictive_volume": 4,
+     "rss_growth_mb": 2.43,
+     "rules_new": 2,
+     "rules_old": 2,
+     "seconds": 0.0008,
+     "wall_seconds": 0.34
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 67.03,
+     "permissive": true,
+     "restrictive": true,
+     "rss_growth_mb": 62.14,
+     "seconds": 0.0574,
+     "wall_seconds": 10.9236
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 144,
+    "drift_points_seen": 6,
+    "mismatches": 0,
+    "permissive_points_seen": 2,
+    "points": "all",
+    "requests": 72
+   },
+   "operator": "negate_condition",
+   "permissive": true,
+   "restrictive": true,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 5,
+   "bounded": true,
+   "bundle": "src/pod-security-policy/host-network-ports",
+   "changed_files": [
+    "src.rego"
+   ],
+   "decided": true,
+   "domain_points": 72,
+   "edit_sha256": "bfc1b5145143faf1",
+   "entry": "k8spsphostnetworkingports.violation",
+   "equivalent": false,
+   "gates": {
+    "bdd": {
+     "nodes": 37,
+     "peak_rss_mb": 7.17,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.29,
+     "seconds": 0.0004,
+     "wall_seconds": 0.0004
+    },
+    "dense": {
+     "peak_rss_mb": 9.45,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.54,
+     "seconds": 0.0008,
+     "wall_seconds": 0.0008
+    },
+    "graph": {
+     "cells": 1,
+     "memo_nodes": 6,
+     "peak_rss_mb": 7.56,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.65,
+     "rules_new": 1,
+     "rules_old": 2,
+     "seconds": 0.0005,
+     "wall_seconds": 0.0005
+    },
+    "graph_tree": {
+     "cells": 1,
+     "peak_rss_mb": 7.39,
+     "permissive_volume": 2,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.5,
+     "rules_new": 1,
+     "rules_old": 2,
+     "seconds": 0.0006,
+     "wall_seconds": 0.0005
+    },
+    "smt": {
+     "equivalent": false,
+     "peak_rss_mb": 64.64,
+     "permissive": true,
+     "restrictive": false,
+     "rss_growth_mb": 59.75,
+     "seconds": 0.0642,
+     "wall_seconds": 17.3997
+    }
+   },
+   "gates_agree": true,
+   "gates_completed": [
+    "bdd",
+    "dense",
+    "graph",
+    "graph_tree",
+    "smt"
+   ],
+   "label": "controlled",
+   "mode": "fixed_parameters",
+   "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+   "opa": {
+    "decisions": 144,
+    "drift_points_seen": 2,
+    "mismatches": 0,
+    "permissive_points_seen": 2,
+    "points": "all",
+    "requests": 72
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -2370,42 +6861,64 @@
    "gates": {
     "bdd": {
      "nodes": 1161,
+     "peak_rss_mb": 8.86,
      "permissive_volume": 0,
      "restrictive_volume": 5625606,
-     "seconds": 0.0023
+     "rss_growth_mb": 3.86,
+     "seconds": 0.0029,
+     "wall_seconds": 0.0031
     },
     "dense": null,
     "graph": {
      "cells": 7938,
+     "memo_nodes": 133,
+     "peak_rss_mb": 9.72,
      "permissive_volume": 0,
      "restrictive_volume": 5625606,
+     "rss_growth_mb": 4.75,
      "rules_new": 8,
      "rules_old": 8,
-     "seconds": 0.1514
+     "seconds": 0.0047,
+     "wall_seconds": 2.2054
+    },
+    "graph_tree": {
+     "cells": 7938,
+     "peak_rss_mb": 11.0,
+     "permissive_volume": 0,
+     "restrictive_volume": 5625606,
+     "rss_growth_mb": 6.02,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.1006,
+     "wall_seconds": 15.2347
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.56,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.1627
+     "rss_growth_mb": 53.58,
+     "seconds": 0.0742,
+     "wall_seconds": 6.7239
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 3974,
-    "drift_points_seen": 1412,
+    "decisions": 3976,
+    "drift_points_seen": 1415,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 1987
+    "requests": 1988
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -2428,42 +6941,64 @@
    "gates": {
     "bdd": {
      "nodes": 1529,
+     "peak_rss_mb": 9.31,
      "permissive_volume": 4346290,
      "restrictive_volume": 10780840,
-     "seconds": 0.0032
+     "rss_growth_mb": 4.39,
+     "seconds": 0.0041,
+     "wall_seconds": 0.0516
     },
     "dense": null,
     "graph": {
      "cells": 8060,
+     "memo_nodes": 380,
+     "peak_rss_mb": 10.47,
      "permissive_volume": 4346290,
      "restrictive_volume": 10780840,
+     "rss_growth_mb": 5.53,
      "rules_new": 8,
      "rules_old": 8,
-     "seconds": 0.9231
+     "seconds": 0.0073,
+     "wall_seconds": 1.0172
+    },
+    "graph_tree": {
+     "cells": 8060,
+     "peak_rss_mb": 10.86,
+     "permissive_volume": 4346290,
+     "restrictive_volume": 10780840,
+     "rss_growth_mb": 5.94,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.2491,
+     "wall_seconds": 16.5552
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.47,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.1611
+     "rss_growth_mb": 53.55,
+     "seconds": 0.0715,
+     "wall_seconds": 14.4687
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4050,
-    "drift_points_seen": 1321,
+    "decisions": 4056,
+    "drift_points_seen": 1289,
     "mismatches": 0,
-    "permissive_points_seen": 1262,
+    "permissive_points_seen": 1232,
     "points": "cells+boundary+random",
-    "requests": 2025
+    "requests": 2028
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -2486,42 +7021,64 @@
    "gates": {
     "bdd": {
      "nodes": 786,
+     "peak_rss_mb": 8.31,
      "permissive_volume": 9376010,
      "restrictive_volume": 0,
-     "seconds": 0.0022
+     "rss_growth_mb": 3.33,
+     "seconds": 0.0016,
+     "wall_seconds": 0.0016
     },
     "dense": null,
     "graph": {
      "cells": 5292,
+     "memo_nodes": 132,
+     "peak_rss_mb": 10.84,
      "permissive_volume": 9376010,
      "restrictive_volume": 0,
+     "rss_growth_mb": 5.81,
      "rules_new": 2,
      "rules_old": 8,
-     "seconds": 0.1415
+     "seconds": 0.0043,
+     "wall_seconds": 0.0075
+    },
+    "graph_tree": {
+     "cells": 5292,
+     "peak_rss_mb": 9.83,
+     "permissive_volume": 9376010,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.86,
+     "rules_new": 2,
+     "rules_old": 8,
+     "seconds": 0.0925,
+     "wall_seconds": 14.5665
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 56.83,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.1281
+     "rss_growth_mb": 51.86,
+     "seconds": 0.0727,
+     "wall_seconds": 28.5576
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4028,
-    "drift_points_seen": 1390,
+    "decisions": 4042,
+    "drift_points_seen": 1395,
     "mismatches": 0,
-    "permissive_points_seen": 1390,
+    "permissive_points_seen": 1395,
     "points": "cells+boundary+random",
-    "requests": 2014
+    "requests": 2021
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -2544,30 +7101,52 @@
    "gates": {
     "bdd": {
      "nodes": 721,
+     "peak_rss_mb": 9.52,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0017
+     "rss_growth_mb": 4.54,
+     "seconds": 0.003,
+     "wall_seconds": 0.6545
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.73,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.75,
      "rules_new": 8,
      "rules_old": 8,
-     "seconds": 0.0007
+     "seconds": 0.0011,
+     "wall_seconds": 0.001
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.66,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.72,
+     "rules_new": 8,
+     "rules_old": 8,
+     "seconds": 0.0014,
+     "wall_seconds": 0.007
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 56.67,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0234
+     "rss_growth_mb": 51.7,
+     "seconds": 0.0764,
+     "wall_seconds": 11.7995
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -2603,30 +7182,52 @@
    "gates": {
     "bdd": {
      "nodes": 932,
+     "peak_rss_mb": 9.88,
      "permissive_volume": 32762555,
      "restrictive_volume": 0,
-     "seconds": 0.0022
+     "rss_growth_mb": 4.94,
+     "seconds": 0.0036,
+     "wall_seconds": 0.6361
     },
     "dense": null,
     "graph": {
      "cells": 9728,
+     "memo_nodes": 95,
+     "peak_rss_mb": 10.86,
      "permissive_volume": 32762555,
      "restrictive_volume": 0,
+     "rss_growth_mb": 5.88,
      "rules_new": 7,
      "rules_old": 7,
-     "seconds": 0.3078
+     "seconds": 0.0046,
+     "wall_seconds": 0.0314
+    },
+    "graph_tree": {
+     "cells": 9728,
+     "peak_rss_mb": 12.69,
+     "permissive_volume": 32762555,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 7.72,
+     "rules_new": 7,
+     "rules_old": 7,
+     "seconds": 0.1478,
+     "wall_seconds": 17.4379
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.67,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.1166
+     "rss_growth_mb": 53.72,
+     "seconds": 0.0749,
+     "wall_seconds": 21.0738
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -2635,9 +7236,9 @@
    "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
    "opa": {
     "decisions": 3942,
-    "drift_points_seen": 1385,
+    "drift_points_seen": 1398,
     "mismatches": 0,
-    "permissive_points_seen": 1385,
+    "permissive_points_seen": 1398,
     "points": "cells+boundary+random",
     "requests": 1971
    },
@@ -2661,30 +7262,52 @@
    "gates": {
     "bdd": {
      "nodes": 520,
+     "peak_rss_mb": 8.23,
      "permissive_volume": 0,
      "restrictive_volume": 10243835,
-     "seconds": 0.0012
+     "rss_growth_mb": 3.25,
+     "seconds": 0.002,
+     "wall_seconds": 1.5625
     },
     "dense": null,
     "graph": {
      "cells": 2048,
+     "memo_nodes": 56,
+     "peak_rss_mb": 9.77,
      "permissive_volume": 0,
      "restrictive_volume": 10243835,
+     "rss_growth_mb": 4.79,
      "rules_new": 7,
      "rules_old": 5,
-     "seconds": 0.0271
+     "seconds": 0.0042,
+     "wall_seconds": 2.4615
+    },
+    "graph_tree": {
+     "cells": 2048,
+     "peak_rss_mb": 23.11,
+     "permissive_volume": 0,
+     "restrictive_volume": 10243835,
+     "rss_growth_mb": 18.14,
+     "rules_new": 7,
+     "rules_old": 5,
+     "seconds": 0.0345,
+     "wall_seconds": 10.1027
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 62.92,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0257
+     "rss_growth_mb": 57.95,
+     "seconds": 0.0823,
+     "wall_seconds": 32.6484
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -2692,12 +7315,12 @@
    "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
    "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
    "opa": {
-    "decisions": 3978,
-    "drift_points_seen": 1299,
+    "decisions": 3974,
+    "drift_points_seen": 1318,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 1989
+    "requests": 1987
    },
    "permissive": false,
    "restrictive": true,
@@ -2720,28 +7343,52 @@
    "gates": {
     "bdd": {
      "nodes": 230,
+     "peak_rss_mb": 7.44,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0005
+     "rss_growth_mb": 2.49,
+     "seconds": 0.0007,
+     "wall_seconds": 0.0007
     },
     "dense": {
+     "peak_rss_mb": 12.81,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0131
+     "rss_growth_mb": 7.86,
+     "seconds": 0.012,
+     "wall_seconds": 0.1001
     },
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.67,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.69,
      "rules_new": 5,
      "rules_old": 5,
-     "seconds": 0.0003
+     "seconds": 0.0008,
+     "wall_seconds": 0.001
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.56,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.62,
+     "rules_new": 5,
+     "rules_old": 5,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0018
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 56.0,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0171
+     "rss_growth_mb": 51.05,
+     "seconds": 0.0668,
+     "wall_seconds": 8.7613
     }
    },
    "gates_agree": true,
@@ -2749,6 +7396,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -2756,12 +7404,12 @@
    "new_commit": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
    "old_commit": "de1818ffdb03b2005dc8ef4beb23bfbadb85a63f",
    "opa": {
-    "decisions": 1024,
+    "decisions": 1022,
     "drift_points_seen": 0,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 512
+    "requests": 511
    },
    "permissive": false,
    "restrictive": false,
@@ -2783,42 +7431,64 @@
    "gates": {
     "bdd": {
      "nodes": 2540,
+     "peak_rss_mb": 9.72,
      "permissive_volume": 0,
      "restrictive_volume": 416882622464,
-     "seconds": 0.006
+     "rss_growth_mb": 4.75,
+     "seconds": 0.007,
+     "wall_seconds": 1.1124
     },
     "dense": null,
     "graph": {
      "cells": 1070172,
+     "memo_nodes": 124,
+     "peak_rss_mb": 10.19,
      "permissive_volume": 0,
      "restrictive_volume": 416882622464,
+     "rss_growth_mb": 5.24,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 55.9299
+     "seconds": 0.0074,
+     "wall_seconds": 0.7906
+    },
+    "graph_tree": {
+     "cells": 1070172,
+     "peak_rss_mb": 356.47,
+     "permissive_volume": 0,
+     "restrictive_volume": 416882622464,
+     "rss_growth_mb": 351.5,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 18.4692,
+     "wall_seconds": 3534.8378
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.36,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.2472
+     "rss_growth_mb": 53.41,
+     "seconds": 0.0824,
+     "wall_seconds": 10.7583
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4032,
-    "drift_points_seen": 1453,
+    "decisions": 4024,
+    "drift_points_seen": 1468,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 2016
+    "requests": 2012
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -2841,42 +7511,64 @@
    "gates": {
     "bdd": {
      "nodes": 2878,
+     "peak_rss_mb": 9.81,
      "permissive_volume": 619874877440,
      "restrictive_volume": 1339696676864,
-     "seconds": 0.0066
+     "rss_growth_mb": 4.86,
+     "seconds": 0.0192,
+     "wall_seconds": 7.0884
     },
     "dense": null,
     "graph": {
      "cells": 1822912,
+     "memo_nodes": 330,
+     "peak_rss_mb": 11.05,
      "permissive_volume": 619874877440,
      "restrictive_volume": 1339696676864,
+     "rss_growth_mb": 6.1,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 115.2656
+     "seconds": 0.0101,
+     "wall_seconds": 3.6091
+    },
+    "graph_tree": {
+     "cells": 1822912,
+     "peak_rss_mb": 255.98,
+     "permissive_volume": 619874877440,
+     "restrictive_volume": 1339696676864,
+     "rss_growth_mb": 251.0,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 40.8144,
+     "wall_seconds": 7494.7682
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 50.08,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.1846
+     "rss_growth_mb": 45.13,
+     "seconds": 0.1767,
+     "wall_seconds": 74.2867
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4058,
-    "drift_points_seen": 1434,
+    "decisions": 4074,
+    "drift_points_seen": 1419,
     "mismatches": 0,
-    "permissive_points_seen": 1397,
+    "permissive_points_seen": 1376,
     "points": "cells+boundary+random",
-    "requests": 2029
+    "requests": 2037
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -2899,42 +7591,64 @@
    "gates": {
     "bdd": {
      "nodes": 1926,
+     "peak_rss_mb": 9.28,
      "permissive_volume": 264113225728,
      "restrictive_volume": 0,
-     "seconds": 0.0035
+     "rss_growth_mb": 4.33,
+     "seconds": 0.0047,
+     "wall_seconds": 0.5907
     },
     "dense": null,
     "graph": {
      "cells": 236196,
+     "memo_nodes": 120,
+     "peak_rss_mb": 10.64,
      "permissive_volume": 264113225728,
      "restrictive_volume": 0,
+     "rss_growth_mb": 5.66,
      "rules_new": 9,
      "rules_old": 13,
-     "seconds": 31.2979
+     "seconds": 0.0081,
+     "wall_seconds": 0.7869
+    },
+    "graph_tree": {
+     "cells": 236196,
+     "peak_rss_mb": 83.97,
+     "permissive_volume": 264113225728,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 79.02,
+     "rules_new": 9,
+     "rules_old": 13,
+     "seconds": 10.6974,
+     "wall_seconds": 1721.8199
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.33,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.042
+     "rss_growth_mb": 53.38,
+     "seconds": 0.0948,
+     "wall_seconds": 20.6117
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 4100,
-    "drift_points_seen": 1322,
+    "decisions": 4130,
+    "drift_points_seen": 1344,
     "mismatches": 0,
-    "permissive_points_seen": 1322,
+    "permissive_points_seen": 1344,
     "points": "cells+boundary+random",
-    "requests": 2050
+    "requests": 2065
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -2957,30 +7671,52 @@
    "gates": {
     "bdd": {
      "nodes": 1914,
+     "peak_rss_mb": 10.52,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0045
+     "rss_growth_mb": 5.54,
+     "seconds": 0.0078,
+     "wall_seconds": 1.5339
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 9.48,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.46,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 0.0024
+     "seconds": 0.0047,
+     "wall_seconds": 0.6409
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 9.39,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.41,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 0.0047,
+     "wall_seconds": 1.237
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 51.88,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0273
+     "rss_growth_mb": 46.91,
+     "seconds": 0.1598,
+     "wall_seconds": 52.3779
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -3016,30 +7752,52 @@
    "gates": {
     "bdd": {
      "nodes": 1686,
+     "peak_rss_mb": 9.81,
      "permissive_volume": 1377603584,
      "restrictive_volume": 0,
-     "seconds": 0.0032
+     "rss_growth_mb": 4.86,
+     "seconds": 0.0058,
+     "wall_seconds": 1.0111
     },
     "dense": null,
     "graph": {
      "cells": 150750,
+     "memo_nodes": 110,
+     "peak_rss_mb": 10.27,
      "permissive_volume": 1377603584,
      "restrictive_volume": 0,
+     "rss_growth_mb": 5.25,
      "rules_new": 13,
      "rules_old": 13,
-     "seconds": 5.7463
+     "seconds": 0.0056,
+     "wall_seconds": 0.4096
+    },
+    "graph_tree": {
+     "cells": 150750,
+     "peak_rss_mb": 49.69,
+     "permissive_volume": 1377603584,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 44.75,
+     "rules_new": 13,
+     "rules_old": 13,
+     "seconds": 2.0001,
+     "wall_seconds": 368.8434
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 57.44,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.0654
+     "rss_growth_mb": 52.52,
+     "seconds": 0.1372,
+     "wall_seconds": 48.7686
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -3047,12 +7805,12 @@
    "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
    "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
    "opa": {
-    "decisions": 4180,
-    "drift_points_seen": 1560,
+    "decisions": 4176,
+    "drift_points_seen": 1556,
     "mismatches": 0,
-    "permissive_points_seen": 1560,
+    "permissive_points_seen": 1556,
     "points": "cells+boundary+random",
-    "requests": 2090
+    "requests": 2088
    },
    "permissive": true,
    "restrictive": false,
@@ -3074,30 +7832,52 @@
    "gates": {
     "bdd": {
      "nodes": 1067,
+     "peak_rss_mb": 10.42,
      "permissive_volume": 0,
      "restrictive_volume": 316915712,
-     "seconds": 0.0018
+     "rss_growth_mb": 5.39,
+     "seconds": 0.0051,
+     "wall_seconds": 2.4802
     },
     "dense": null,
     "graph": {
      "cells": 18750,
+     "memo_nodes": 64,
+     "peak_rss_mb": 10.06,
      "permissive_volume": 0,
      "restrictive_volume": 316915712,
+     "rss_growth_mb": 5.01,
      "rules_new": 13,
      "rules_old": 9,
-     "seconds": 0.547
+     "seconds": 0.0067,
+     "wall_seconds": 2.9568
+    },
+    "graph_tree": {
+     "cells": 18750,
+     "peak_rss_mb": 10.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 316915712,
+     "rss_growth_mb": 5.68,
+     "rules_new": 13,
+     "rules_old": 9,
+     "seconds": 0.2405,
+     "wall_seconds": 52.7071
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 55.23,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0875
+     "rss_growth_mb": 50.23,
+     "seconds": 0.1246,
+     "wall_seconds": 46.5253
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -3105,12 +7885,12 @@
    "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
    "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
    "opa": {
-    "decisions": 4128,
-    "drift_points_seen": 1474,
+    "decisions": 4126,
+    "drift_points_seen": 1493,
     "mismatches": 0,
     "permissive_points_seen": 0,
     "points": "cells+boundary+random",
-    "requests": 2064
+    "requests": 2063
    },
    "permissive": false,
    "restrictive": true,
@@ -3133,28 +7913,52 @@
    "gates": {
     "bdd": {
      "nodes": 465,
+     "peak_rss_mb": 8.08,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0009
+     "rss_growth_mb": 3.08,
+     "seconds": 0.0012,
+     "wall_seconds": 0.0012
     },
     "dense": {
+     "peak_rss_mb": 21.91,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.1106
+     "rss_growth_mb": 16.91,
+     "seconds": 0.0447,
+     "wall_seconds": 7.3174
     },
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 7.83,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 2.8,
      "rules_new": 9,
      "rules_old": 9,
-     "seconds": 0.0004
+     "seconds": 0.0008,
+     "wall_seconds": 0.0008
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 7.73,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 2.73,
+     "rules_new": 9,
+     "rules_old": 9,
+     "seconds": 0.0012,
+     "wall_seconds": 0.6975
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 54.77,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.025
+     "rss_growth_mb": 49.77,
+     "seconds": 0.1331,
+     "wall_seconds": 45.3599
     }
    },
    "gates_agree": true,
@@ -3162,6 +7966,7 @@
     "bdd",
     "dense",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -3196,36 +8001,57 @@
    "gates": {
     "bdd": {
      "nodes": 2000,
+     "peak_rss_mb": 9.3,
      "permissive_volume": 0,
      "restrictive_volume": 657760428416,
-     "seconds": 0.0123
+     "rss_growth_mb": 4.36,
+     "seconds": 0.0052,
+     "wall_seconds": 0.0112
     },
     "dense": null,
     "graph": {
+     "cells": 1810016,
+     "memo_nodes": 270,
+     "peak_rss_mb": 10.47,
+     "permissive_volume": 0,
+     "restrictive_volume": 657760428416,
+     "rss_growth_mb": 5.5,
+     "rules_new": 13,
+     "rules_old": 25,
+     "seconds": 0.0107,
+     "wall_seconds": 3.1824
+    },
+    "graph_tree": {
+     "peak_rss_mb": 184.72,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.45,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.0348
+     "rss_growth_mb": 53.53,
+     "seconds": 0.0674,
+     "wall_seconds": 0.8774
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 2,
+    "decisions": 4156,
+    "drift_points_seen": 1324,
     "mismatches": 0,
     "permissive_points_seen": 0,
-    "points": "random",
-    "requests": 512
+    "points": "cells+boundary+random",
+    "requests": 2078
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -3248,36 +8074,57 @@
    "gates": {
     "bdd": {
      "nodes": 2249,
+     "peak_rss_mb": 9.55,
      "permissive_volume": 6623366371328,
      "restrictive_volume": 657760428416,
-     "seconds": 0.0055
+     "rss_growth_mb": 4.52,
+     "seconds": 0.0051,
+     "wall_seconds": 0.1361
     },
     "dense": null,
     "graph": {
+     "cells": 14035976,
+     "memo_nodes": 366,
+     "peak_rss_mb": 11.81,
+     "permissive_volume": 6623366371328,
+     "restrictive_volume": 657760428416,
+     "rss_growth_mb": 6.76,
+     "rules_new": 13,
+     "rules_old": 25,
+     "seconds": 0.019,
+     "wall_seconds": 7.2796
+    },
+    "graph_tree": {
+     "peak_rss_mb": 1244.83,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 59.73,
      "permissive": true,
      "restrictive": true,
-     "seconds": 0.112
+     "rss_growth_mb": 54.7,
+     "seconds": 0.0786,
+     "wall_seconds": 3.5266
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 73,
+    "decisions": 4190,
+    "drift_points_seen": 1578,
     "mismatches": 0,
-    "permissive_points_seen": 67,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1563,
+    "points": "cells+boundary+random",
+    "requests": 2095
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -3300,36 +8147,57 @@
    "gates": {
     "bdd": {
      "nodes": 2046,
+     "peak_rss_mb": 9.86,
      "permissive_volume": 1447841554432,
      "restrictive_volume": 0,
-     "seconds": 0.0043
+     "rss_growth_mb": 4.95,
+     "seconds": 0.0073,
+     "wall_seconds": 0.4786
     },
     "dense": null,
     "graph": {
+     "cells": 2098332,
+     "memo_nodes": 270,
+     "peak_rss_mb": 11.45,
+     "permissive_volume": 1447841554432,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 6.56,
+     "rules_new": 13,
+     "rules_old": 25,
+     "seconds": 0.0137,
+     "wall_seconds": 0.8125
+    },
+    "graph_tree": {
+     "peak_rss_mb": 388.58,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.53,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.0603
+     "rss_growth_mb": 53.61,
+     "seconds": 0.0857,
+     "wall_seconds": 4.2939
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 8,
+    "decisions": 4164,
+    "drift_points_seen": 1331,
     "mismatches": 0,
-    "permissive_points_seen": 8,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1331,
+    "points": "cells+boundary+random",
+    "requests": 2082
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -3352,30 +8220,52 @@
    "gates": {
     "bdd": {
      "nodes": 1596,
+     "peak_rss_mb": 10.22,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0036
+     "rss_growth_mb": 5.33,
+     "seconds": 0.0042,
+     "wall_seconds": 0.1759
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.55,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 3.66,
      "rules_new": 25,
      "rules_old": 25,
-     "seconds": 0.0023
+     "seconds": 0.0024,
+     "wall_seconds": 0.0425
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.48,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.57,
+     "rules_new": 25,
+     "rules_old": 25,
+     "seconds": 0.003,
+     "wall_seconds": 0.1764
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 56.38,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.05
+     "rss_growth_mb": 51.47,
+     "seconds": 0.0722,
+     "wall_seconds": 4.8592
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -3410,30 +8300,52 @@
    "gates": {
     "bdd": {
      "nodes": 3586,
+     "peak_rss_mb": 10.86,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0131
+     "rss_growth_mb": 5.89,
+     "seconds": 0.0123,
+     "wall_seconds": 0.3501
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 9.17,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.23,
      "rules_new": 29,
      "rules_old": 29,
-     "seconds": 0.0144
+     "seconds": 0.0123,
+     "wall_seconds": 0.6969
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 9.08,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.14,
+     "rules_new": 29,
+     "rules_old": 29,
+     "seconds": 0.0135,
+     "wall_seconds": 0.7758
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 56.45,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.1746
+     "rss_growth_mb": 51.48,
+     "seconds": 0.1278,
+     "wall_seconds": 4.4687
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -3468,30 +8380,52 @@
    "gates": {
     "bdd": {
      "nodes": 3586,
+     "peak_rss_mb": 10.17,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0133
+     "rss_growth_mb": 5.25,
+     "seconds": 0.0121,
+     "wall_seconds": 0.5575
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 9.14,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 4.22,
      "rules_new": 29,
      "rules_old": 29,
-     "seconds": 0.0141
+     "seconds": 0.0137,
+     "wall_seconds": 0.1929
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 9.08,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 4.19,
+     "rules_new": 29,
+     "rules_old": 29,
+     "seconds": 0.0129,
+     "wall_seconds": 0.6021
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 55.89,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.1485
+     "rss_growth_mb": 50.97,
+     "seconds": 0.1158,
+     "wall_seconds": 2.9944
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -3527,24 +8461,45 @@
    "gates": {
     "bdd": {
      "nodes": 4357,
+     "peak_rss_mb": 11.52,
      "permissive_volume": 18238255013292965016794575,
      "restrictive_volume": 0,
-     "seconds": 0.0202
+     "rss_growth_mb": 6.6,
+     "seconds": 0.0172,
+     "wall_seconds": 0.1116
     },
     "dense": null,
     "graph": {
+     "cells": 14384043195,
+     "memo_nodes": 281,
+     "peak_rss_mb": 15.56,
+     "permissive_volume": 18238255013292965016794575,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 10.64,
+     "rules_new": 29,
+     "rules_old": 29,
+     "seconds": 0.0316,
+     "wall_seconds": 1.1182
+    },
+    "graph_tree": {
+     "peak_rss_mb": 2842.7,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 59.42,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.2452
+     "rss_growth_mb": 54.5,
+     "seconds": 0.161,
+     "wall_seconds": 1.5721
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "history",
@@ -3552,12 +8507,12 @@
    "new_commit": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
    "old_commit": "83e5cf3193411a3c2592c25036e1a24b48c8f999",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 10,
+    "decisions": 4140,
+    "drift_points_seen": 1513,
     "mismatches": 0,
-    "permissive_points_seen": 10,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1513,
+    "points": "cells+boundary+random",
+    "requests": 2070
    },
    "permissive": true,
    "restrictive": false,
@@ -3579,24 +8534,45 @@
    "gates": {
     "bdd": {
      "nodes": 3299,
+     "peak_rss_mb": 9.89,
      "permissive_volume": 0,
      "restrictive_volume": 2816612305471426547316175,
-     "seconds": 0.0093
+     "rss_growth_mb": 4.91,
+     "seconds": 0.0089,
+     "wall_seconds": 0.0166
     },
     "dense": null,
     "graph": {
+     "cells": 222848910,
+     "memo_nodes": 160,
+     "peak_rss_mb": 12.47,
+     "permissive_volume": 0,
+     "restrictive_volume": 2816612305471426547316175,
+     "rss_growth_mb": 7.5,
+     "rules_new": 29,
+     "rules_old": 21,
+     "seconds": 0.0212,
+     "wall_seconds": 1.2224
+    },
+    "graph_tree": {
+     "peak_rss_mb": 3211.95,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 58.73,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.2075
+     "rss_growth_mb": 53.75,
+     "seconds": 0.1321,
+     "wall_seconds": 1.4124
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "history",
@@ -3604,12 +8580,12 @@
    "new_commit": "408222b6c2a8c0587b41130abe406aabb0b7470e",
    "old_commit": "b2900eea6b948a379e9c2e7a196f086a64c6c663",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 6,
+    "decisions": 4130,
+    "drift_points_seen": 1483,
     "mismatches": 0,
     "permissive_points_seen": 0,
-    "points": "random",
-    "requests": 512
+    "points": "cells+boundary+random",
+    "requests": 2065
    },
    "permissive": false,
    "restrictive": true,
@@ -3632,30 +8608,52 @@
    "gates": {
     "bdd": {
      "nodes": 1804,
+     "peak_rss_mb": 9.23,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.0055
+     "rss_growth_mb": 4.31,
+     "seconds": 0.0062,
+     "wall_seconds": 0.2906
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 8.42,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 3.47,
      "rules_new": 21,
      "rules_old": 21,
-     "seconds": 0.0053
+     "seconds": 0.0053,
+     "wall_seconds": 0.0812
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 8.38,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 3.46,
+     "rules_new": 21,
+     "rules_old": 21,
+     "seconds": 0.0059,
+     "wall_seconds": 0.4995
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 56.23,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.0441
+     "rss_growth_mb": 51.28,
+     "seconds": 0.0895,
+     "wall_seconds": 4.0801
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "history",
@@ -3690,36 +8688,57 @@
    "gates": {
     "bdd": {
      "nodes": 15929,
+     "peak_rss_mb": 29.27,
      "permissive_volume": 0,
      "restrictive_volume": 1228166898065315418341376,
-     "seconds": 0.0501
+     "rss_growth_mb": 24.3,
+     "seconds": 0.0557,
+     "wall_seconds": 0.1594
     },
     "dense": null,
     "graph": {
+     "cells": 14666979512529,
+     "memo_nodes": 283,
+     "peak_rss_mb": 140.52,
+     "permissive_volume": 0,
+     "restrictive_volume": 1228166898065315418341376,
+     "rss_growth_mb": 135.58,
+     "rules_new": 589,
+     "rules_old": 589,
+     "seconds": 0.6272,
+     "wall_seconds": 24.5233
+    },
+    "graph_tree": {
+     "peak_rss_mb": 220.31,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 59.67,
      "permissive": false,
      "restrictive": true,
-     "seconds": 0.4191
+     "rss_growth_mb": 54.72,
+     "seconds": 0.2453,
+     "wall_seconds": 1.2152
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 4,
+    "decisions": 3894,
+    "drift_points_seen": 1372,
     "mismatches": 0,
     "permissive_points_seen": 0,
-    "points": "random",
-    "requests": 512
+    "points": "cells+boundary+random",
+    "requests": 1947
    },
    "operator": "drop_condition",
    "permissive": false,
@@ -3742,36 +8761,57 @@
    "gates": {
     "bdd": {
      "nodes": 15417,
+     "peak_rss_mb": 17.02,
      "permissive_volume": 2263083353794410391976454,
      "restrictive_volume": 0,
-     "seconds": 0.1379
+     "rss_growth_mb": 12.08,
+     "seconds": 0.0435,
+     "wall_seconds": 0.1529
     },
     "dense": null,
     "graph": {
+     "cells": 2264473813014,
+     "memo_nodes": 268,
+     "peak_rss_mb": 99.53,
+     "permissive_volume": 2263083353794410391976454,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 94.56,
+     "rules_new": 85,
+     "rules_old": 589,
+     "seconds": 0.3791,
+     "wall_seconds": 11.7237
+    },
+    "graph_tree": {
+     "peak_rss_mb": 80.42,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 60.53,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.6888
+     "rss_growth_mb": 55.58,
+     "seconds": 0.2532,
+     "wall_seconds": 1.1366
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 11,
+    "decisions": 4146,
+    "drift_points_seen": 1490,
     "mismatches": 0,
-    "permissive_points_seen": 11,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1490,
+    "points": "cells+boundary+random",
+    "requests": 2073
    },
    "operator": "negate_condition",
    "permissive": true,
@@ -3794,36 +8834,57 @@
    "gates": {
     "bdd": {
      "nodes": 15198,
+     "peak_rss_mb": 16.55,
      "permissive_volume": 719392565032078399487622,
      "restrictive_volume": 0,
-     "seconds": 0.0821
+     "rss_growth_mb": 11.58,
+     "seconds": 0.0455,
+     "wall_seconds": 0.1586
     },
     "dense": null,
     "graph": {
+     "cells": 207705201102,
+     "memo_nodes": 164,
+     "peak_rss_mb": 99.34,
+     "permissive_volume": 719392565032078399487622,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 94.39,
+     "rules_new": 421,
+     "rules_old": 589,
+     "seconds": 0.3968,
+     "wall_seconds": 11.4958
+    },
+    "graph_tree": {
+     "peak_rss_mb": 13.14,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 60.62,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.4866
+     "rss_growth_mb": 55.67,
+     "seconds": 0.2181,
+     "wall_seconds": 0.8184
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 2,
+    "decisions": 4154,
+    "drift_points_seen": 1433,
     "mismatches": 0,
-    "permissive_points_seen": 2,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1433,
+    "points": "cells+boundary+random",
+    "requests": 2077
    },
    "operator": "drop_definition",
    "permissive": true,
@@ -3846,30 +8907,52 @@
    "gates": {
     "bdd": {
      "nodes": 14924,
+     "peak_rss_mb": 16.11,
      "permissive_volume": 0,
      "restrictive_volume": 0,
-     "seconds": 0.1776
+     "rss_growth_mb": 11.08,
+     "seconds": 0.0412,
+     "wall_seconds": 0.4977
     },
     "dense": null,
     "graph": {
      "cells": 0,
+     "memo_nodes": 0,
+     "peak_rss_mb": 12.52,
      "permissive_volume": 0,
      "restrictive_volume": 0,
+     "rss_growth_mb": 7.49,
      "rules_new": 589,
      "rules_old": 589,
-     "seconds": 0.5348
+     "seconds": 0.204,
+     "wall_seconds": 6.1446
+    },
+    "graph_tree": {
+     "cells": 0,
+     "peak_rss_mb": 12.47,
+     "permissive_volume": 0,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 7.44,
+     "rules_new": 589,
+     "rules_old": 589,
+     "seconds": 0.2067,
+     "wall_seconds": 6.9446
     },
     "smt": {
      "equivalent": true,
+     "peak_rss_mb": 57.41,
      "permissive": false,
      "restrictive": false,
-     "seconds": 0.5785
+     "rss_growth_mb": 52.36,
+     "seconds": 0.2287,
+     "wall_seconds": 3.8558
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
     "graph",
+    "graph_tree",
     "smt"
    ],
    "label": "controlled",
@@ -3904,36 +8987,57 @@
    "gates": {
     "bdd": {
      "nodes": 16236,
+     "peak_rss_mb": 17.7,
      "permissive_volume": 4269979268222969900417508,
      "restrictive_volume": 0,
-     "seconds": 0.2105
+     "rss_growth_mb": 12.73,
+     "seconds": 0.0382,
+     "wall_seconds": 0.0423
     },
     "dense": null,
     "graph": {
+     "cells": 756640375443,
+     "memo_nodes": 284,
+     "peak_rss_mb": 125.14,
+     "permissive_volume": 4269979268222969900417508,
+     "restrictive_volume": 0,
+     "rss_growth_mb": 120.14,
+     "rules_new": 589,
+     "rules_old": 589,
+     "seconds": 0.5755,
+     "wall_seconds": 12.0934
+    },
+    "graph_tree": {
+     "peak_rss_mb": 13.48,
+     "rss_growth_mb": null,
      "timeout": 120
     },
     "smt": {
      "equivalent": false,
+     "peak_rss_mb": 60.75,
      "permissive": true,
      "restrictive": false,
-     "seconds": 0.5042
+     "rss_growth_mb": 55.78,
+     "seconds": 0.2096,
+     "wall_seconds": 0.2962
     }
    },
    "gates_agree": true,
    "gates_completed": [
     "bdd",
+    "graph",
     "smt"
    ],
    "label": "controlled",
    "mode": "fixed_parameters",
    "old_commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
    "opa": {
-    "decisions": 1024,
-    "drift_points_seen": 2,
+    "decisions": 4210,
+    "drift_points_seen": 1464,
     "mismatches": 0,
-    "permissive_points_seen": 2,
-    "points": "random",
-    "requests": 512
+    "permissive_points_seen": 1464,
+    "points": "cells+boundary+random",
+    "requests": 2105
    },
    "operator": "change_literal",
    "permissive": true,
@@ -3943,25 +9047,26 @@
   }
  ],
  "summary": {
-  "bundles_with_history_pairs": 7,
+  "bundles_with_history_pairs": 10,
   "completed_by_gate": {
-   "bdd": 67,
-   "dense": 21,
-   "graph": 53,
-   "smt": 67
+   "bdd": 107,
+   "dense": 52,
+   "graph": 107,
+   "graph_tree": 93,
+   "smt": 107
   },
-  "controlled_usable": 48,
-  "decided": 67,
-  "equivalent": 18,
-  "gates_agree": 67,
-  "history_candidates": 19,
-  "history_usable": 19,
-  "opa_decisions": 129508,
+  "controlled_usable": 78,
+  "decided": 107,
+  "equivalent": 31,
+  "gates_agree": 107,
+  "history_candidates": 42,
+  "history_usable": 29,
+  "opa_decisions": 248306,
   "opa_mismatches": 0,
-  "opa_requests": 64754,
-  "pairs": 69,
-  "permissive": 31,
-  "restrictive": 30,
-  "usable": 67
+  "opa_requests": 124153,
+  "pairs": 122,
+  "permissive": 49,
+  "restrictive": 45,
+  "usable": 107
  }
 }

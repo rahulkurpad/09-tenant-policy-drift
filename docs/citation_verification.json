@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-24",
+  "checked_on": "2026-12-30",
   "entries": {
     "alshaer2004anomalies": {
       "errors": [],
@@ -710,6 +710,19 @@
         "status": 200,
         "title": "Header Space Analysis: Static Checking for Networks",
         "year": 2013
+      },
+      "source": "web"
+    },
+    "kiro2026": {
+      "errors": [],
+      "ok": true,
+      "record": {
+        "authors": [],
+        "page_contains": "Kiro",
+        "source_url": "https://kiro.dev/",
+        "status": 200,
+        "title": "Kiro: {AI}-assisted development environment and coding agent",
+        "year": 2026
       },
       "source": "web"
     },

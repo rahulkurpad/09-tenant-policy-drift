@@ -1,0 +1,94 @@
+{
+ "isolation_spec": "Billing data is tenant-private. The one sanctioned exception is a platform support engineer reading under a break-glass incident ticket of the form INC- followed by exactly six digits.",
+ "package": "billing",
+ "policy_package": "billing.authz",
+ "provenance": "author-created for this study; not taken from any system",
+ "scenario": "billing",
+ "spec_package": "billing.spec",
+ "variants": [
+  {
+   "change_kind": "admin_exception",
+   "description": "Accept any number of ticket digits.",
+   "edits": [
+    {
+     "new": "regex.match(\"^INC-[0-9]+$\", input.context.ticket)\n}\n\nsame_tenant",
+     "old": "regex.match(\"^INC-[0-9]{6}$\", input.context.ticket)\n}\n\nsame_tenant"
+    }
+   ],
+   "id": "ticket_regex_loosened",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "admin_exception",
+   "description": "Break-glass also allows write.",
+   "edits": [
+    {
+     "new": "\tinput.action in {\"read\", \"write\"}\n\tregex.match",
+     "old": "\tinput.action == \"read\"\n\tregex.match"
+    }
+   ],
+   "id": "break_glass_write",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "threshold",
+   "description": "Refunds over 500 need a finance lead.",
+   "edits": [
+    {
+     "new": "input.resource.amount > 500",
+     "old": "input.resource.amount > 1000"
+    }
+   ],
+   "id": "refund_threshold",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "role_change",
+   "description": "Auditors read inside their tenant.",
+   "edits": [
+    {
+     "new": "grant if {\n\tsame_tenant\n\tinput.action == \"read\"\n\t\"auditor\" in input.subject.roles\n}\n\ngrant if support_break_glass",
+     "old": "grant if support_break_glass"
+    }
+   ],
+   "id": "auditor_read",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "refactor",
+   "description": "Write the finance viewer action test as set membership.",
+   "edits": [
+    {
+     "new": "\tinput.action in {\"read\"}\n\t\"finance_viewer\"",
+     "old": "\tinput.action == \"read\"\n\t\"finance_viewer\""
+    }
+   ],
+   "id": "read_as_set",
+   "intended_label": "equivalent"
+  },
+  {
+   "change_kind": "admin_exception",
+   "description": "Break-glass also needs an approval flag.",
+   "edits": [
+    {
+     "new": "\tregex.match(\"^INC-[0-9]{6}$\", input.context.ticket)\n\tinput.context.approved == true\n}\n\nsame_tenant",
+     "old": "\tregex.match(\"^INC-[0-9]{6}$\", input.context.ticket)\n}\n\nsame_tenant"
+    }
+   ],
+   "id": "break_glass_approval",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "latent_escalation",
+   "description": "The grant drops the ticket test; a new deny refuses cross-tenant requests without a valid ticket.",
+   "edits": [
+    {
+     "new": "\tinput.action == \"read\"\n}\n\ndeny if {\n\tnot same_tenant\n\tnot regex.match(\"^INC-[0-9]{6}$\", input.context.ticket)\n}\n\nsame_tenant",
+     "old": "\tinput.action == \"read\"\n\tregex.match(\"^INC-[0-9]{6}$\", input.context.ticket)\n}\n\nsame_tenant"
+    }
+   ],
+   "id": "ticketless_masked",
+   "intended_label": "latent"
+  }
+ ]
+}

@@ -24,7 +24,10 @@ from itertools import product
 
 import json
 
-from .formula import (BOUND, FALSE, LEN, TRUE, UNDEF, Const, In, Same, Str, conj, defined, disj, key, neg, unkey)
+from . import relang
+
+from .formula import (BOUND, FALSE, LEN, TRUE, UNDEF, Const, In, Same, Str, conj, defined, disj, key, neg, opa_order,
+                      test_holds, type_name, unkey)
 
 
 class Unsupported(ValueError):
@@ -57,7 +60,17 @@ def _literal(t):
     raise Unsupported("non-literal term", ty)
 
 
-ABSENT = object()       # a fixed input field that is absent
+class _Absent:
+    """Marker for a fixed input field that is absent; pickles to the module's single instance."""
+
+    def __repr__(self):
+        return "ABSENT"
+
+    def __reduce__(self):
+        return "ABSENT"
+
+
+ABSENT = _Absent()
 
 
 class PathV:
@@ -79,6 +92,35 @@ class GetV:
 
 class OutV:
     """A value that is defined (definedness is carried in the condition) but not modelled."""
+
+
+class LenV:
+    """count(x) for the input array at ``path`` (bounded: arrays have at most ``formula.BOUND`` elements)."""
+    def __init__(self, path):
+        self.path = tuple(path)
+
+
+class BoolV:
+    """A Boolean computed by a test (comparison, regex, string or type test): ``true`` where formula ``t`` holds,
+    ``false`` where ``d`` holds and ``t`` does not, undefined outside ``d``."""
+    def __init__(self, t, d):
+        self.t, self.d = t, d
+
+
+ORDER = {"gt": "gt", "lt": "lt", "gte": "ge", "lte": "le"}
+FLIP = {"gt": "lt", "lt": "gt", "ge": "le", "le": "ge"}
+TYPE_TESTS = {"is_string": "string", "is_number": "number", "is_boolean": "boolean", "is_null": "null",
+              "is_array": "array", "is_object": "object"}
+TESTS = set(ORDER) | set(TYPE_TESTS) | {"regex.match", "startswith", "endswith", "contains",
+                                         "strings.any_prefix_match", "strings.any_suffix_match", "equal", "neq"}
+
+
+def _order_holds(a, op, b) -> bool:
+    try:
+        c = opa_order(a, b)
+    except ValueError:
+        raise Unsupported("order comparison of composite literals")
+    return {"lt": c < 0, "le": c <= 0, "gt": c > 0, "ge": c >= 0}[op]
 
 
 def _len_in(path, lo):
@@ -127,6 +169,21 @@ def _fold_call(name, vals):
     if name == "count" and len(vals) == 1 and isinstance(vals[0], (str, list, dict)):
         return key(len(vals[0]))
     raise Unsupported("builtin " + name, "on these literal arguments")
+
+
+def _merge_literals(alts):
+    """Alternatives with the same literal value merged into one (keeps formulas as small as before)."""
+    out, lit = [], {}
+    for c, v in alts:
+        if isinstance(v, LitV):
+            if v.k not in lit:
+                lit[v.k] = len(out)
+                out.append([c, v])
+            else:
+                out[lit[v.k]][0] = disj(out[lit[v.k]][0], c)
+        else:
+            out.append([c, v])
+    return [(c, v) for c, v in out]
 
 
 FOLDABLE = {"startswith", "endswith", "contains", "trim_suffix", "trim_prefix", "lower", "upper", "count"}
@@ -207,7 +264,7 @@ class Bundle:
 
     # ---------------------------------------------------------------- rules
     def rule_formula(self, pkg, name):
-        """'rule is true' for a complete rule, 'set is non-empty' for a partial set rule."""
+        """'rule is true' (defined and not false) for a complete rule, 'set is non-empty' for a partial set rule."""
         ck = ("f", pkg, name)
         if ck in self._cache:
             return self._cache[ck]
@@ -216,34 +273,100 @@ class Bundle:
         if self.is_set_rule(pkg, name):
             res = disj(*[c for c, _ in self.set_elements(pkg, name)])
         else:
-            self._guard(ck)
-            try:
-                parts = []
-                for r, m in self._defs(pkg, name):
-                    h = r["head"]
-                    self._check_def(r)
-                    if r.get("default"):
-                        continue
-                    if "key" in h:
-                        raise Unsupported("partial object rule")
-                    v = h.get("value")
-                    if not (v and v["type"] == "boolean" and v["value"] is True):
-                        raise Unsupported("non-boolean rule value")
-                    parts.append(self.body_formula(r.get("body", []), {}, self.scope(pkg, m)))
-                res = disj(*parts)
-            finally:
-                self._active.discard(ck)
+            res = disj(*[conj(c, self.truthy(v)) for c, v in self.rule_values(pkg, name)])
         self._cache[ck] = res
         self.translated.add((pkg, name))
         return res
 
+    def rule_values(self, pkg, name):
+        """[(condition, value)] of a complete rule: one entry per value literal (conditions merged), one per
+        modelled non-literal value, and the default value under 'no definition succeeds'. Refused when two
+        definitions can produce different values for one input (OPA reports a conflict error there)."""
+        ck = ("v", pkg, name)
+        if ck in self._cache:
+            return self._cache[ck]
+        self._guard(ck)
+        try:
+            alts, default = [], None
+            for r, m in self._defs(pkg, name):
+                h = r["head"]
+                if r.get("default"):
+                    default = self._default_value(r)
+                    continue
+                if "key" in h:
+                    raise Unsupported("partial object rule")
+                alts += self._value_alts(r, m, {}, pkg)
+            if any(not (isinstance(v, LitV) and v.k == key(True)) for _, v in alts):
+                self.note("rule value")
+            self._no_conflict(alts, "rule with conflicting values")
+            if default is not None:
+                if default != key(False):
+                    self.note("default value")
+                alts.append((neg(disj(*[c for c, _ in alts])), LitV(default)))
+            res = _merge_literals(alts)
+        finally:
+            self._active.discard(ck)
+        self._cache[ck] = res
+        self.translated.add((pkg, name))
+        return res
+
+    def _default_value(self, r):
+        v = r["head"].get("value")
+        try:
+            return key(_literal(v))
+        except (Unsupported, TypeError):
+            raise Unsupported("non-literal default")
+
+    def _value_alts(self, r, m, env, pkg):
+        """[(condition, value)] for one definition and its ``else`` chain: a link applies when its body succeeds
+        and no earlier link's body did."""
+        sc = self.scope(pkg, m)
+        out, prior, link = [], FALSE, r
+        while link is not None:
+            v = link["head"].get("value") or {"type": "boolean", "value": True}
+            here = []
+            for c, benv in self.body(link.get("body", []), env, sc):
+                for s, cv, _ in self.term(v, benv, sc):
+                    if isinstance(s, OutV) and link is not r:
+                        raise Unsupported("else with an unmodelled value")
+                    here.append((conj(c, cv, self._def_of(s)), s))
+            out += [(conj(neg(prior), c), s) for c, s in here]
+            prior = disj(prior, *[c for c, _ in here])
+            link = link.get("else")
+            if link is not None:
+                self.note("else")
+        return out
+
+    def _no_conflict(self, alts, what):
+        """Refuse when two alternatives can hold at once with different values (decided exactly over the finite
+        domain of the conflict formula, with the BDD gate)."""
+        conflicts = []
+        for i, (ci, si) in enumerate(alts):
+            for cj, sj in alts[i + 1:]:
+                if isinstance(si, LitV) and isinstance(sj, LitV) and si.k == sj.k:
+                    continue
+                try:
+                    same = TRUE if si is sj else self._cmp(si, sj, True)
+                except Unsupported:
+                    same = FALSE
+                f = conj(ci, cj, neg(same))
+                if f != FALSE:
+                    conflicts.append(f)
+        if not conflicts:
+            return
+        from . import gates
+        from .formula import DomainError
+        try:
+            sat = gates.satisfiable(disj(*conflicts), self.fixed)
+        except DomainError as ex:
+            raise Unsupported(what, "conflict check: " + str(ex)[:40])
+        if sat:
+            raise Unsupported(what)
+        self.note("several values, checked conflict-free")
+
     def _check_def(self, r):
         if r.get("else"):
-            raise Unsupported("else")
-        if r.get("default"):
-            v = r["head"].get("value")
-            if not (v and v["type"] == "boolean" and v["value"] is False):
-                raise Unsupported("non-false default")
+            raise Unsupported("else on a set rule")
 
     def set_elements(self, pkg, name):
         """List of (condition, element value) for a partial set rule."""
@@ -271,15 +394,15 @@ class Bundle:
         return out
 
     def function_values(self, pkg, name, args):
-        """List of (condition, value) for a call of a user function with symbolic arguments."""
-        alts = []
-        boolean = True
+        """List of (condition, value) for a call of a user function with symbolic arguments. Definitions that can
+        return different values for the same arguments are refused (``_no_conflict``)."""
+        alts, default = [], None
         for r, m in self._defs(pkg, name):
             h = r["head"]
             if not h.get("args"):
                 raise Unsupported("call of a non-function rule")
-            self._check_def(r)
             if r.get("default"):
+                default = self._default_value(r)
                 continue
             if len(h["args"]) != len(args):
                 raise Unsupported("arity")
@@ -289,22 +412,18 @@ class Bundle:
                     raise Unsupported("function argument pattern")
                 if p["value"] != "_" and not p["value"].startswith("$"):
                     env[p["value"]] = a
-            v = h.get("value") or {"type": "boolean", "value": True}
-            if not (v["type"] == "boolean" and v["value"] is True):
-                boolean = False
             ck = ("c", pkg, name, id(r))
             self._guard(ck)
             try:
-                sc = self.scope(pkg, m)
-                for c, benv in self.body(r.get("body", []), env, sc):
-                    for s, cv, _ in self.term(v, benv, sc):
-                        alts.append((conj(c, cv), s))
+                alts += self._value_alts(r, m, env, pkg)
             finally:
                 self._active.discard(ck)
-        if not boolean:
+        if any(not (isinstance(v, LitV) and v.k == key(True)) for _, v in alts):
             self.note("function value")
-            if len(self._defs(pkg, name)) > 1 or len(alts) > 1:
-                raise Unsupported("function with several value-producing branches")
+            self._no_conflict(alts, "function with conflicting values")
+        if default is not None:
+            self.note("default value")
+            alts.append((neg(disj(*[c for c, _ in alts])), LitV(default)))
         self.translated.add((pkg, name))
         return alts
 
@@ -312,6 +431,10 @@ class Bundle:
     def _def_of(self, s):
         if isinstance(s, PathV) and s.path and not isinstance(s.path[-1], int):
             return defined(s.path)
+        if isinstance(s, LenV):
+            return In(s.path + (LEN,), frozenset({UNDEF}), True)
+        if isinstance(s, BoolV):
+            return s.d
         return TRUE
 
     def term(self, t, env, scope):
@@ -380,17 +503,17 @@ class Bundle:
             if self.is_function(pkg, name):
                 raise Unsupported("function used as a value")
             if not self.is_set_rule(pkg, name):
-                if rest:
-                    raise Unsupported("rule value index")
-                return [(LitV(key(True)), self.rule_formula(pkg, name), {})]
-            if not rest:
+                start = [(v, c, {}) for c, v in self.rule_values(pkg, name)]
+                self.translated.add((pkg, name))
+            elif not rest:
                 raise Unsupported("set rule used as a value")
-            kind, v = rest[0]
-            if kind != "var":
-                raise Unsupported("set membership by key")
-            self.note("set-rule iteration")
-            start = [(s, c, {} if v == "_" else {v: s}) for c, s in self.set_elements(pkg, name)]
-            rest = rest[1:]
+            else:
+                kind, v = rest[0]
+                if kind != "var":
+                    raise Unsupported("set membership by key")
+                self.note("set-rule iteration")
+                start = [(s, c, {} if v == "_" else {v: s}) for c, s in self.set_elements(pkg, name)]
+                rest = rest[1:]
         out = [(self._fold(s), c, b) for s, c, b in start]
         out = [x for x in out if x[0] is not None]
         for kind, v in rest:
@@ -492,6 +615,32 @@ class Bundle:
                 g = self._fold(GetV(base.path + ks, d))
                 out.append((g, conj(c, self._def_of(base)), b))
             return out
+        if name == "count" and len(args) == 1:
+            out = []
+            for base, c, b in self.term(args[0], env, scope):
+                base = self._as_base(base)
+                if isinstance(base, LitV):
+                    self.note("builtin on literals")
+                    r = _fold_call("count", [unkey(base.k)])
+                    if r is not None:
+                        out.append((LitV(r), c, b))
+                elif isinstance(base, PathV) and base.path:
+                    self.note("array length")
+                    lv = LenV(base.path)
+                    out.append((lv, conj(c, self._def_of(lv)), b))
+                else:
+                    raise Unsupported("count of a non-input value")
+            return out
+        if name in TESTS:
+            out = []
+            for syms, c, b in self._args(args, env, scope):
+                t, d = self.test_call(name, syms)
+                self.note("Boolean value")
+                if isinstance(t, Const) and d == TRUE:
+                    out.append((LitV(key(t.val)), c, b))
+                else:
+                    out.append((BoolV(t, d), conj(c, d), b))
+            return out
         if name in FOLDABLE:
             out = []
             for syms, c, b in self._args(args, env, scope):
@@ -510,6 +659,109 @@ class Bundle:
                     out.append((s, conj(c, cf), b))
             return out
         raise Unsupported("builtin " + name)
+
+    # ---------------------------------------------------------------- tests: comparisons, regex, strings, types
+    def test_call(self, name, syms):
+        """(truth, definedness) of a built-in test on modelled arguments whose own definedness is already in the
+        caller's condition. Order comparisons and type tests are total in OPA; string tests and ``regex.match`` are
+        undefined (a type error) on a non-string value."""
+        if name in ("equal", "neq"):
+            return self._cmp(syms[0], syms[1], name == "equal"), TRUE
+        if name in ORDER:
+            a, b = syms
+            op = ORDER[name]
+            if isinstance(a, LitV) and isinstance(b, LitV):
+                self.note("builtin on literals")
+                return Const(_order_holds(unkey(a.k), op, unkey(b.k))), TRUE
+            if isinstance(a, LitV):
+                a, b, op = b, a, FLIP[op]
+            if not isinstance(b, LitV):
+                raise Unsupported("order comparison of two input values")
+            t = unkey(b.k)
+            if isinstance(t, bool) or not isinstance(t, (int, float)):
+                raise Unsupported("order comparison with a non-numeric literal")
+            self.note("numeric comparison")
+            return self._order_atom(a, op, b.k), TRUE
+        if name in TYPE_TESTS:
+            (a,) = syms
+            tn = TYPE_TESTS[name]
+            self.note("type test")
+            if isinstance(a, LitV):
+                return Const(type_name(unkey(a.k)) == tn), TRUE
+            if isinstance(a, PathV) and a.path:
+                return Str(a.path, "type", tn), TRUE
+            if isinstance(a, GetV):
+                return disj(Str(a.path, "type", tn),
+                            conj(In(a.path, frozenset({UNDEF})), Const(type_name(unkey(a.default)) == tn))), TRUE
+            if isinstance(a, LenV):
+                return Const(tn == "number"), TRUE
+            if isinstance(a, BoolV):
+                return Const(tn == "boolean"), TRUE
+            raise Unsupported("type test on an unmodelled value")
+        if name == "regex.match":
+            pat, v = syms
+            if not (isinstance(pat, LitV) and isinstance(unkey(pat.k), str)):
+                raise Unsupported("regex.match with a non-literal pattern")
+            pattern = unkey(pat.k)
+            try:
+                relang.parse(pattern)
+            except relang.RegexUnsupported as ex:
+                raise Unsupported("regex syntax", str(ex))
+            self.note("regular expression")
+            return self._string_test(v, "regex", pattern)
+        if name in ("startswith", "endswith", "contains"):
+            a, b = syms
+            return self._affix(name, a, b)
+        if name in ("strings.any_prefix_match", "strings.any_suffix_match"):
+            a, b = syms
+            if not isinstance(b, LitV):
+                raise Unsupported("builtin " + name, "with a non-literal base")
+            bases = unkey(b.k)
+            bases = [bases] if isinstance(bases, str) else bases
+            if not isinstance(bases, list) or not all(isinstance(x, str) for x in bases):
+                raise Unsupported("builtin " + name, "with a non-string base")
+            op = "prefix" if "prefix" in name else "suffix"
+            self.note("any prefix or suffix match")
+            if isinstance(a, LitV):
+                v = unkey(a.k)
+                vs = [v] if isinstance(v, str) else v
+                if not isinstance(vs, list) or not all(isinstance(x, str) for x in vs):
+                    return FALSE, FALSE
+                hit = any((x.startswith(y) if op == "prefix" else x.endswith(y)) for x in vs for y in bases)
+                return Const(hit), TRUE
+            ts = [self._string_test(a, op, y) for y in bases]
+            return disj(*[t for t, _ in ts]), self._string_test(a, "prefix", "")[1]
+        raise Unsupported("builtin " + name)
+
+    def _string_test(self, a, op, lit):
+        """(truth, definedness) of a string test of ``a``; definedness is 'a is a string'."""
+        if isinstance(a, LitV):
+            v = unkey(a.k)
+            if not isinstance(v, str):
+                return FALSE, FALSE
+            return Const(test_holds(a.k, op, lit)), TRUE
+        if isinstance(a, PathV) and a.path:
+            return Str(a.path, op, lit), Str(a.path, "prefix", "")
+        if isinstance(a, GetV):
+            dv = unkey(a.default)
+            und = In(a.path, frozenset({UNDEF}))
+            return (disj(Str(a.path, op, lit), conj(und, Const(isinstance(dv, str) and test_holds(a.default, op, lit)))),
+                    disj(Str(a.path, "prefix", ""), conj(und, Const(isinstance(dv, str)))))
+        raise Unsupported("string test on an unmodelled value")
+
+    def _order_atom(self, a, op, k):
+        t = unkey(k)
+        if isinstance(a, PathV) and a.path:
+            return Str(a.path, op, k)
+        if isinstance(a, GetV):
+            return disj(Str(a.path, op, k), conj(In(a.path, frozenset({UNDEF})),
+                                                 Const(_order_holds(unkey(a.default), op, t))))
+        if isinstance(a, LenV):
+            return In(a.path + (LEN,), frozenset(key(n) for n in range(BOUND + 1) if _order_holds(n, op, t)))
+        if isinstance(a, BoolV):
+            return disj(conj(a.t, Const(_order_holds(True, op, t))),
+                        conj(a.d, neg(a.t), Const(_order_holds(False, op, t))))
+        raise Unsupported("order comparison of an unmodelled value")
 
     def _user_call(self, op, scope):
         if not all(x["type"] in ("var", "string") for x in op["value"]):
@@ -582,9 +834,9 @@ class Bundle:
         ts = e["terms"]
         if isinstance(ts, dict):
             if "domain" in ts:
-                raise Unsupported("every")
+                return self.every(ts, env, scope)
             if "symbols" in ts:
-                raise Unsupported("some")
+                return self.some_decl(ts, env, scope)
             ty = ts.get("type")
             if ty == "boolean":
                 return [(Const(bool(ts["value"])), env)]
@@ -622,10 +874,11 @@ class Bundle:
         if name == "object.get":
             return [(conj(c, self.truthy(x)), {**env, **b})
                     for x, c, b in self.term({"type": "call", "value": ts}, env, scope)]
-        if name in ("startswith", "endswith") and len(args) == 2:
+        if name in TESTS:
             out = []
-            for (a, bb), c, b in self._args(args, env, scope):
-                out.append((conj(c, self._affix(name, a, bb)), {**env, **b}))
+            for syms, c, b in self._args(args, env, scope):
+                t, _ = self.test_call(name, syms)
+                out.append((conj(c, t), {**env, **b}))
             return out
         if name in FOLDABLE:
             out = []
@@ -639,21 +892,20 @@ class Bundle:
         raise Unsupported("builtin " + name)
 
     def _affix(self, name, a, b):
-        op = "prefix" if name == "startswith" else "suffix"
+        """(truth, definedness) of startswith / endswith / contains with a literal second argument."""
+        op = {"startswith": "prefix", "endswith": "suffix", "contains": "contains"}[name]
         if isinstance(a, LitV) and isinstance(b, LitV):
             self.note("builtin on literals")
             r = _fold_call(name, [unkey(a.k), unkey(b.k)])
-            return Const(r == key(True))
+            return Const(r == key(True)), Const(r is not None)
         if not (isinstance(b, LitV) and isinstance(unkey(b.k), str)):
             raise Unsupported("builtin " + name, "with a non-literal affix")
-        self.note("startswith/endswith with a literal")
+        self.note("startswith/endswith with a literal" if op != "contains" else "contains with a literal")
         lit = unkey(b.k)
         if isinstance(a, PathV) and a.path:
-            return Str(a.path, op, lit)
+            return Str(a.path, op, lit), Str(a.path, "prefix", "")
         if isinstance(a, GetV):
-            d = unkey(a.default)
-            dv = isinstance(d, str) and (d.startswith(lit) if op == "prefix" else d.endswith(lit))
-            return disj(Str(a.path, op, lit), conj(In(a.path, frozenset({UNDEF})), Const(dv)))
+            return self._string_test(a, op, lit)
         raise Unsupported("builtin " + name, "on an unmodelled value")
 
     def hoisted(self, ts, env, scope):
@@ -725,6 +977,10 @@ class Bundle:
         if isinstance(s, GetV):
             return disj(In(s.path, frozenset({UNDEF, f}), True),
                         conj(In(s.path, frozenset({UNDEF})), Const(s.default != f)))
+        if isinstance(s, LenV):
+            return self._def_of(s)
+        if isinstance(s, BoolV):
+            return conj(s.d, s.t)
         return TRUE
 
     def compare(self, lt, rt, eq, env, scope):
@@ -741,6 +997,13 @@ class Bundle:
             raise Unsupported("comparison with an unmodelled value")
         if isinstance(a, LitV):
             return Const((a.k == b.k) == eq)
+        if isinstance(a, LenV) and isinstance(b, LitV):
+            self.note("array length")
+            p = a.path + (LEN,)
+            return In(p, frozenset({b.k})) if eq else In(p, frozenset({b.k, UNDEF}), True)
+        if isinstance(a, BoolV) and isinstance(b, LitV):
+            hit = a.t if b.k == key(True) else conj(a.d, neg(a.t)) if b.k == key(False) else FALSE
+            return conj(a.d, hit) if eq else conj(a.d, neg(hit))
         if isinstance(a, PathV) and not a.path or isinstance(b, PathV) and not b.path:
             raise Unsupported("comparison of the whole input")
         if isinstance(a, PathV) and isinstance(b, LitV):
@@ -772,6 +1035,8 @@ class Bundle:
                 keys = frozenset(e for _, e in _items(alts[0][0].k))
             elif not alts:
                 return []
+            elif all(isinstance(self._as_base(s), PathV) and self._as_base(s).path for s, _, _ in alts):
+                return self._member_input(lt, alts, env, scope)
             else:
                 raise Unsupported("membership in a non-literal collection")
         self.note("membership")
@@ -789,6 +1054,98 @@ class Bundle:
         return out
 
 
+    def _member_input(self, lt, colls, env, scope):
+        """``x in input.arr``: some element of the input array equals x (bounded, like iteration)."""
+        self.note("membership in an input array")
+        out = []
+        for a, ca, ba in self.term(lt, env, scope):
+            if isinstance(a, OutV):
+                raise Unsupported("membership of an unmodelled value")
+            parts = []
+            for s, cs, _ in colls:
+                path = self._as_base(s).path
+                for i in range(BOUND):
+                    parts.append(conj(cs, _len_in(path, i + 1), self._cmp(a, PathV(path + (i,)), True)))
+            out.append((conj(ca, self._def_of(a), disj(*parts)), {**env, **ba}))
+        return out
+
+    # ---------------------------------------------------------------- some ... in, every
+    def some_decl(self, ts, env, scope):
+        syms = ts["symbols"]
+        if all(x["type"] == "var" for x in syms):
+            self.note("some declaration")
+            names = {x["value"] for x in syms}
+            return [(TRUE, {k: v for k, v in env.items() if k not in names})]
+        if len(syms) != 1 or syms[0]["type"] != "call":
+            raise Unsupported("some")
+        call = syms[0]["value"]
+        name = _ref_name(call[0])
+        if name == "internal.member_2":
+            kvar, vvar, coll = None, call[1], call[2]
+        elif name == "internal.member_3":
+            kvar, vvar, coll = call[1], call[2], call[3]
+        else:
+            raise Unsupported("some")
+        for v in (kvar, vvar):
+            if v is not None and v["type"] != "var":
+                raise Unsupported("some with a pattern")
+        self.note("some ... in")
+        base = {k: v for k, v in env.items() if k not in {x["value"] for x in (kvar, vvar) if x}}
+        idx = kvar["value"] if kvar is not None else "_"
+        if coll["type"] == "var":
+            coll = {"type": "ref", "value": [coll]}
+        if coll["type"] != "ref":
+            raise Unsupported("some over a non-reference collection")
+        ref = {"type": "ref", "value": coll["value"] + [{"type": "var", "value": idx}]}
+        out = []
+        for s, c, b in self.term(ref, base, scope):
+            en = {**base, **b}
+            if vvar["value"] != "_":
+                en[vvar["value"]] = s
+            out.append((conj(c, self._def_of(s)), en))
+        return out
+
+    def every(self, ts, env, scope):
+        """``every k, v in coll { body }``: the collection is defined and every element satisfies the body.
+        Over an input array the quantifier is bounded like iteration: exact for at most ``formula.BOUND``
+        elements."""
+        self.note("every")
+        kv = ts.get("key")
+        vv = ts["value"]
+        for v in (kv, vv):
+            if v is not None and v["type"] != "var":
+                raise Unsupported("every with a pattern")
+        alts = self.term(ts["domain"], env, scope)
+        out = []
+        for s, c, b in alts:
+            en = {**env, **b}
+            s = self._as_base(s)
+
+            def holds(elem, idx):
+                e2 = dict(en)
+                if vv["value"] != "_":
+                    e2[vv["value"]] = elem
+                if kv is not None and kv["value"] != "_":
+                    e2[kv["value"]] = idx
+                return self.body_formula(ts["body"], e2, scope)
+            if isinstance(s, LitV):
+                items = _items(s.k)
+                if items is None:
+                    out.append((FALSE, en))
+                    continue
+                f = conj(*[holds(LitV(ek), LitV(ik)) for ik, ek in items])
+                out.append((conj(c, f), en))
+            elif isinstance(s, PathV) and s.path:
+                self.note("array iteration")
+                parts = [In(s.path + (LEN,), frozenset({UNDEF}), True)]
+                for i in range(BOUND):
+                    parts.append(disj(neg(_len_in(s.path, i + 1)), holds(PathV(s.path + (i,)), LitV(key(i)))))
+                out.append((conj(c, *parts), en))
+            else:
+                raise Unsupported("every over a non-input collection")
+        return [(disj(*[c for c, _ in out]), env)]
+
+
 ENTRY_NAMES = ("violation", "deny", "allow")
 
 
@@ -801,7 +1158,10 @@ def allowed_formula(bundle: Bundle, pkg, name):
     if name == "allow":
         if bundle.is_set_rule(pkg, name):
             raise Unsupported("allow as a set rule")
-        return bundle.rule_formula(pkg, name)
+        if bundle.is_function(pkg, name):
+            raise Unsupported("function used as a value")
+        t = LitV(key(True))
+        return disj(*[conj(c, bundle._cmp(v, t, True)) for c, v in bundle.rule_values(pkg, name)])
     return neg(bundle.rule_formula(pkg, name))
 
 

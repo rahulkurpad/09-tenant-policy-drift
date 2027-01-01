@@ -1,0 +1,12 @@
+\begin{tabular}{rrrrrrrr}
+\toprule
+Tenants & Rules & Attr. & graph (memoised) & graph (plain tree) & BDD & Z3 & dense \\
+\midrule
+4 & 12 & 7 & 23\,ms (9/9) & 26\,ms (9/9) & 3.9\,ms (9/9) & 90\,ms (9/9) & 7.1\,ms (9/9) \\
+8 & 20 & 7 & 364\,ms (9/9) & 374\,ms (9/9) & 9.6\,ms (9/9) & 127\,ms (9/9) & 19\,ms (9/9) \\
+16 & 36 & 7 & 802\,ms (9/9) & 800\,ms (9/9) & 17\,ms (9/9) & 150\,ms (9/9) & 67\,ms (9/9) \\
+32 & 68 & 7 & -- (0/9) & -- (0/9) & 37\,ms (9/9) & 204\,ms (9/9) & 263\,ms (9/9) \\
+64 & 132 & 7 & not run & not run & 96\,ms (9/9) & 326\,ms (9/9) & 1.1\,s (9/9) \\
+128 & 260 & 7 & not run & not run & 320\,ms (9/9) & 595\,ms (9/9) & 7.7\,s (9/9) \\
+\bottomrule
+\end{tabular}

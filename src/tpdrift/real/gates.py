@@ -22,6 +22,19 @@ import numpy as np
 from .formula import And, Const, Domain, In, Not, Or, Same, Str, str_holds
 
 
+def same_pairs(dom: Domain, a):
+    """Index pairs (i, j) at which the values of ``a.a`` and ``a.b`` are equal (the lists may differ by ``UNDEF``)."""
+    vb = {v: j for j, v in enumerate(dom.values[a.b])}
+    return [(i, vb[v]) for i, v in enumerate(dom.values[a.a]) if v in vb]
+
+
+def satisfiable(f, fixed=None) -> bool:
+    """Whether some input satisfies ``f``, decided exactly with the BDD gate over the formula's own domain."""
+    dom = Domain([f], fixed)
+    m = BDD(dom)
+    return m.build(dom.simplify(f)) != 0
+
+
 def atom_values(dom: Domain, a) -> set:
     """Indices of the values of ``a.path`` at which a single-path atom holds."""
     vals = dom.values[a.path]
@@ -44,9 +57,10 @@ class Fused:
             ja, ia = self.index[a.a]
             jb, ib = self.index[a.b]
             assert ja == jb
+            va, vb = self.dom.values[a.a], self.dom.values[a.b]
             m = 0
             for n, c in enumerate(self.combos[ja]):
-                if c[ia] == c[ib]:
+                if va[c[ia]] == vb[c[ib]]:
                     m |= 1 << n
             return ja, m
         j, i = self.index[a.path]
@@ -62,8 +76,25 @@ class TooLarge(RuntimeError):
     pass
 
 
+ABSORB_ABOVE = 2000
+
+
+def absorb(cubes):
+    """Drop every cube contained in another (the union is unchanged). Larger cubes are kept first."""
+    order = sorted(dict.fromkeys(cubes), key=lambda c: -sum(m.bit_count() for m in c))
+    keep = []
+    for c in order:
+        if not any(all(x & ~y == 0 for x, y in zip(c, k)) for k in keep):
+            keep.append(c)
+    return keep
+
+
 def dnf(f, fz: Fused, limit=20000):
-    """List of mask vectors whose union is the formula (negations pushed to atoms, which are complemented)."""
+    """List of mask vectors whose union is the formula (negations pushed to atoms, which are complemented).
+
+    Lists longer than ``ABSORB_ABOVE`` are reduced by absorption before the next product step and before the term
+    limit is checked; shorter lists are left exactly as generated, so small policies get the same rules as before.
+    """
     full = fz.full
 
     def go(g, pos):
@@ -94,9 +125,13 @@ def dnf(f, fz: Fused, limit=20000):
                         if all(t):
                             nxt.append(t)
                 out = list(dict.fromkeys(nxt))
+                if len(out) > ABSORB_ABOVE:
+                    out = absorb(out)
                 if len(out) > limit:
                     raise TooLarge(len(out))
         out = list(dict.fromkeys(out))
+        if len(out) > ABSORB_ABOVE:
+            out = absorb(out)
         if len(out) > limit:
             raise TooLarge(len(out))
         return out
@@ -163,8 +198,85 @@ def _refine(parts, mask):
     return out
 
 
+class Dag:
+    """The refinement tree of ``diff_cells`` with identical subproblems shared.
+
+    A subproblem is the attribute level ``k`` with the old and new rules restricted to the current region; its
+    cells below level ``k`` depend only on each rule's allow flag and its masks from ``k`` on, so that projection is
+    the memo key. Two subproblems with equal projections are solved once; a subproblem whose two projected rule
+    sets are equal has no drift (the decisions agree everywhere in it) and is pruned, which is the rule-identity
+    prune of ``diff_cells`` applied after projection. ``cells()`` yields exactly the cells of ``diff_cells`` in the
+    same order; volumes and the cell count are summed over the DAG without listing cells.
+    """
+
+    def __init__(self, old: GPolicy, new: GPolicy):
+        self.full = old.full
+        self.na = len(self.full)
+        self.nodes = {}
+        self.root = None if old.rids == new.rids else self._solve(0, list(old.rules), list(new.rules))
+
+    def _solve(self, k, A, B):
+        full, na = self.full, self.na
+        ka = frozenset((r.allow, r.masks[k:]) for r in A)
+        kb = frozenset((r.allow, r.masks[k:]) for r in B)
+        if ka == kb:
+            return None
+        mk = (k, ka, kb)
+        if mk in self.nodes:
+            return mk if self.nodes[mk] is not None else None
+        da, db = _const(A, k), _const(B, k)
+        if da is not None and db is not None:
+            if da == db:
+                self.nodes[mk] = None
+                return None
+            v = 1
+            for m in full[k:]:
+                v *= m.bit_count()
+            self.nodes[mk] = ("leaf", da, db, (v if db else 0, 0 if db else v, 1))
+            return mk
+        assert k < na
+        parts, seen = [full[k]], set()
+        for r in A + B:
+            m = r.masks[k]
+            if m != full[k] and m not in seen:
+                seen.add(m)
+                parts = _refine(parts, m)
+        kids, p, q, c = [], 0, 0, 0
+        for part in parts:
+            ch = self._solve(k + 1, [r for r in A if r.masks[k] & part], [r for r in B if r.masks[k] & part])
+            if ch is None:
+                continue
+            x, y, z = self.nodes[ch][-1]
+            n = part.bit_count()
+            p, q, c = p + n * x, q + n * y, c + z
+            kids.append((part, ch))
+        self.nodes[mk] = ("node", kids, (p, q, c)) if kids else None
+        return mk if kids else None
+
+    def totals(self):
+        """(permissive volume, restrictive volume, cell count)."""
+        if self.root is None:
+            return 0, 0, 0
+        return self.nodes[self.root][-1]
+
+    def cells(self):
+        """Cells (masks, old_allow, new_allow) in the order of ``diff_cells``."""
+        if self.root is None:
+            return
+        stack = [(self.root, ())]
+        while stack:
+            mk, prefix = stack.pop()
+            node = self.nodes[mk]
+            if node[0] == "leaf":
+                yield prefix + self.full[mk[0]:], node[1], node[2]
+                continue
+            for part, ch in reversed(node[1]):
+                stack.append((ch, prefix + (part,)))
+
+
 def diff_cells(old: GPolicy, new: GPolicy) -> list:
-    """Same algorithm as ``engine.diff_cells``; cells are (masks, old_allow, new_allow)."""
+    """Same algorithm as ``engine.diff_cells``; cells are (masks, old_allow, new_allow). Kept as the reference
+    for ``Dag``, which gives the same cells without walking repeated subproblems."""
     full = old.full
     na = len(full)
     cells = []
@@ -200,19 +312,32 @@ def cell_volume(masks) -> int:
     return v
 
 
-def graph_compare(dom, f_old, f_new, kind):
-    """kind 'deny' when the formulas are 'allowed' = not violation; the violation formula is passed negated back."""
+def graph_compare(dom, f_old, f_new, kind, memo=True, max_cells=None):
+    """kind 'deny' when the formulas are 'allowed' = not violation; the violation formula is passed negated back.
+
+    ``memo=True`` uses ``Dag``; ``memo=False`` the plain refinement tree (``diff_cells``), as in earlier runs.
+    The cell list returned is cut to ``max_cells`` when given (the totals always cover every cell)."""
     fz = Fused(dom)
     inter = {}
     if kind == "deny":
         go, gn = graph_policy(_unneg(f_old), "deny", fz, inter), graph_policy(_unneg(f_new), "deny", fz, inter)
     else:
         go, gn = graph_policy(f_old, "allow", fz, inter), graph_policy(f_new, "allow", fz, inter)
-    cells = diff_cells(go, gn)
-    perm = sum(cell_volume(m) for m, a, b in cells if b and not a)
-    restr = sum(cell_volume(m) for m, a, b in cells if a and not b)
-    return {"permissive_volume": perm, "restrictive_volume": restr, "cells": len(cells),
-            "rules_old": len(go.rules), "rules_new": len(gn.rules)}, cells, fz
+    if memo:
+        dag = Dag(go, gn)
+        perm, restr, n = dag.totals()
+        it = dag.cells()
+        cells = [c for _, c in zip(range(max_cells), it)] if max_cells is not None else list(it)
+        extra = {"memo_nodes": len(dag.nodes)}
+    else:
+        cells = diff_cells(go, gn)
+        perm = sum(cell_volume(m) for m, a, b in cells if b and not a)
+        restr = sum(cell_volume(m) for m, a, b in cells if a and not b)
+        n = len(cells)
+        cells = cells[:max_cells] if max_cells is not None else cells
+        extra = {}
+    return {"permissive_volume": perm, "restrictive_volume": restr, "cells": n,
+            "rules_old": len(go.rules), "rules_new": len(gn.rules), **extra}, cells, fz
 
 
 def _unneg(f):
@@ -300,8 +425,8 @@ class BDD:
         if isinstance(f, Same):
             ja, jb = dom.paths.index(f.a), dom.paths.index(f.b)
             r = 0
-            for i in range(dom.sizes[ja]):
-                r = self.apply("or", r, self.apply("and", self.vset(ja, {i}), self.vset(jb, {i})))
+            for i, j in same_pairs(dom, f):
+                r = self.apply("or", r, self.apply("and", self.vset(ja, {i}), self.vset(jb, {j})))
             return self.apply("and", self.valid, r)
         if isinstance(f, Not):
             return self.apply("diff", self.valid, self.build(f.item))
@@ -349,7 +474,8 @@ def smt_compare(dom, f_old, f_new):
             x = xs[dom.paths.index(f.path)]
             return z3.Or(*[x == i for i in sorted(atom_values(dom, f))]) if atom_values(dom, f) else z3.BoolVal(False)
         if isinstance(f, Same):
-            return xs[dom.paths.index(f.a)] == xs[dom.paths.index(f.b)]
+            xa, xb = xs[dom.paths.index(f.a)], xs[dom.paths.index(f.b)]
+            return z3.Or(*[z3.And(xa == i, xb == j) for i, j in same_pairs(dom, f)])
         if isinstance(f, Not):
             return z3.Not(enc(f.item))
         return (z3.And if isinstance(f, And) else z3.Or)(*[enc(g) for g in f.items])
@@ -392,9 +518,12 @@ def dense_compare(dom, f_old, f_new):
             return np.broadcast_to(axis(j, [i in ok for i in range(shape[j])]), shape)
         if isinstance(f, Same):
             ja, jb = dom.paths.index(f.a), dom.paths.index(f.b)
-            ia = np.arange(shape[ja]).reshape([shape[ja] if k == ja else 1 for k in range(nd)])
-            ib = np.arange(shape[jb]).reshape([shape[jb] if k == jb else 1 for k in range(nd)])
-            return np.broadcast_to(ia == ib, shape)
+            eq = np.zeros((shape[ja], shape[jb]), bool)
+            for i, j in same_pairs(dom, f):
+                eq[i, j] = True
+            if ja > jb:
+                ja, jb, eq = jb, ja, eq.T
+            return np.broadcast_to(eq.reshape([shape[k] if k in (ja, jb) else 1 for k in range(nd)]), shape)
         if isinstance(f, Not):
             return ~ev(f.item)
         r = ev(f.items[0])

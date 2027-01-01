@@ -54,3 +54,28 @@
    the README so agreement is limited to the pairs each gate finished, with the completion counts, and kept OPA
    agreement as a separate statement. Added a claim check in `tests/test_docs.py` that reads the counts from
    `results/real_pairs.json`. No experiment was rerun.
+12. Owner-approved revision. Front end: ranked the blockers of the 54 refused public files and added order comparisons
+   with numeric literals in OPA's total order of values, `count` of input arrays, `regex.match` in a stated RE2 subset
+   compiled to automata (`relang.py`), `contains` and `strings.any_prefix_match`/`any_suffix_match`, type tests,
+   Boolean values, several-valued rules and functions with `else` chains and literal defaults (accepted only when the
+   BDD shows the OPA conflict condition unsatisfiable), membership in input arrays, `some ... in` and bounded `every`.
+   Each construct has a test against OPA at every domain point; a randomized test checks domain witnesses against
+   random JSON values. Coverage went from 38 to 46 of 92 files with 0 OPA mismatches on 74,456 requests. Profiling the
+   14 graph-gate failures showed the time was in the refinement (1.8 million cells on 13-rule DNFs), not in building the
+   DNF as item 10 said; a memoised DAG over repeated subproblems and absorption of long DNFs fixed it, with a test that
+   the memoised gate returns the plain tree's cells in order. Gates now run in forked children under a CPU-time budget
+   (the host was heavily loaded), with peak memory recorded. Rerun of the version pairs: 107 usable (67 before plus 40
+   from newly supported bundles); the memoised graph gate finished all 107 and the plain tree 93; 0 OPA mismatches on
+   124,153 requests. Added an author-created tenant corpus (8 scenarios, 58 variants; 4 computed labels differ from my
+   intent and are reported) and a tenant scaling benchmark (graph gates stop beyond 16 tenants under a 30 s budget). The
+   first scaling run under a 120 s budget was stopped at 32 tenants because the loaded host made it too slow, and was
+   rerun with 30 s. OPA validation of the synthetic policies was rerun (0 mismatches); the synthetic experiment was not
+   rerun. Added the Kiro citation and an author biography for the IEEE Access guidelines.
+13. IEEE Access format. Ported `paper/paper.tex` from IEEEtran to `ieeeaccess.cls` from the official template
+   `ACCESS_latex_template_20260513-1-1.zip` (SHA-256 `60c7efc9...e45a67`, re-downloaded 2026-12-31) without changing any
+   claim, number or result. Algorithm 1 is set with `float` and `tabbing` because the algorithm packages are not in the
+   TeX Live image; keywords are now alphabetical. `scripts/build_access.sh` builds with pdfLaTeX and BibTeX in the Finch
+   image `research-texlive:2026`, fails on undefined citations or references and on overfull boxes other than the
+   class's own (measured on the template sample in the same run), and writes the source bundle, `source.zip` and
+   checksums; the zip rebuilds to the same PDF bytes. 14 pages. The synthetic and real-policy experiments were not
+   rerun; reports regenerated from the existing results give the same files.

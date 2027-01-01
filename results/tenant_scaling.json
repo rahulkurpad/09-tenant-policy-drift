@@ -1,0 +1,3878 @@
+{
+ "budget_seconds": 30,
+ "generator": "scripts/tenant_scaling.py",
+ "opa_mismatches": 0,
+ "opa_requests": 28123,
+ "rows": [
+  {
+   "attributes": 7,
+   "domain_points": 15680,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.66,
+     "rss_growth_mb": 3.71,
+     "seconds": 0.0045,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 0.521
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.52,
+     "rss_growth_mb": 5.57,
+     "seconds": 0.0073,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 1.5929
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.33,
+     "rss_growth_mb": 12.31,
+     "seconds": 0.0244,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 3.614
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 16.91,
+     "rss_growth_mb": 11.99,
+     "seconds": 0.0227,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 2.1506
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 59.7,
+     "rss_growth_mb": 54.78,
+     "seconds": 0.0896,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 11.6815
+    }
+   },
+   "opa": {
+    "decisions": 1122,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 561
+   },
+   "rules": 12,
+   "seed": 0,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 15680,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.94,
+     "rss_growth_mb": 3.92,
+     "seconds": 0.0043,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.5558
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.64,
+     "rss_growth_mb": 5.62,
+     "seconds": 0.0065,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.4626
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.69,
+     "rss_growth_mb": 4.71,
+     "seconds": 0.0183,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.6636
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.47,
+     "rss_growth_mb": 4.45,
+     "seconds": 0.0208,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5495
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 55.12,
+     "rss_growth_mb": 50.1,
+     "seconds": 0.0849,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 11.4814
+    }
+   },
+   "opa": {
+    "decisions": 1072,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 536
+   },
+   "rules": 12,
+   "seed": 0,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 15680,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.98,
+     "rss_growth_mb": 3.95,
+     "seconds": 0.0053,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.865
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.84,
+     "rss_growth_mb": 5.82,
+     "seconds": 0.0068,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.2711
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.84,
+     "rss_growth_mb": 4.81,
+     "seconds": 0.0195,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7978
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.59,
+     "rss_growth_mb": 4.57,
+     "seconds": 0.0273,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 6.4588
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 50.52,
+     "rss_growth_mb": 45.49,
+     "seconds": 0.1081,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 22.3565
+    }
+   },
+   "opa": {
+    "decisions": 1010,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 505
+   },
+   "rules": 12,
+   "seed": 0,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 12544,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.59,
+     "rss_growth_mb": 3.62,
+     "seconds": 0.0032,
+     "volumes": [
+      57,
+      0,
+      57,
+      0
+     ],
+     "wall_seconds": 0.4121
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.53,
+     "rss_growth_mb": 5.58,
+     "seconds": 0.0055,
+     "volumes": [
+      57,
+      0,
+      57,
+      0
+     ],
+     "wall_seconds": 0.3694
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.16,
+     "rss_growth_mb": 12.18,
+     "seconds": 0.0235,
+     "volumes": [
+      57,
+      0,
+      57,
+      0
+     ],
+     "wall_seconds": 2.0879
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 9.14,
+     "rss_growth_mb": 4.22,
+     "seconds": 0.021,
+     "volumes": [
+      57,
+      0,
+      57,
+      0
+     ],
+     "wall_seconds": 2.9987
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 59.73,
+     "rss_growth_mb": 54.81,
+     "seconds": 0.0905,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 13.2434
+    }
+   },
+   "opa": {
+    "decisions": 1052,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 526
+   },
+   "rules": 12,
+   "seed": 1,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 15680,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.98,
+     "rss_growth_mb": 3.98,
+     "seconds": 0.0032,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0159
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.69,
+     "rss_growth_mb": 5.67,
+     "seconds": 0.0072,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.2367
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.75,
+     "rss_growth_mb": 4.77,
+     "seconds": 0.0198,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.5858
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.53,
+     "rss_growth_mb": 4.53,
+     "seconds": 0.0217,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.1818
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 55.09,
+     "rss_growth_mb": 50.07,
+     "seconds": 0.0852,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 12.0307
+    }
+   },
+   "opa": {
+    "decisions": 1060,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 530
+   },
+   "rules": 12,
+   "seed": 1,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 12544,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.77,
+     "rss_growth_mb": 3.77,
+     "seconds": 0.0031,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.1076
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.77,
+     "rss_growth_mb": 5.77,
+     "seconds": 0.0071,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.6332
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.64,
+     "rss_growth_mb": 4.62,
+     "seconds": 0.0209,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.6579
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.64,
+     "rss_growth_mb": 4.62,
+     "seconds": 0.0265,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.5013
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 53.02,
+     "rss_growth_mb": 48.02,
+     "seconds": 0.1087,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 27.0368
+    }
+   },
+   "opa": {
+    "decisions": 996,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 498
+   },
+   "rules": 12,
+   "seed": 1,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 15680,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 8.73,
+     "rss_growth_mb": 3.78,
+     "seconds": 0.0039,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 0.2473
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.47,
+     "rss_growth_mb": 5.52,
+     "seconds": 0.0062,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 0.0107
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.38,
+     "rss_growth_mb": 12.36,
+     "seconds": 0.0271,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 1.9261
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 16.95,
+     "rss_growth_mb": 12.03,
+     "seconds": 0.0272,
+     "volumes": [
+      59,
+      0,
+      59,
+      0
+     ],
+     "wall_seconds": 1.2516
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 60.25,
+     "rss_growth_mb": 55.31,
+     "seconds": 0.0952,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 18.2455
+    }
+   },
+   "opa": {
+    "decisions": 1116,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 558
+   },
+   "rules": 12,
+   "seed": 2,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 18816,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 8.88,
+     "rss_growth_mb": 3.9,
+     "seconds": 0.0035,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.2736
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.94,
+     "rss_growth_mb": 5.94,
+     "seconds": 0.0087,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.8156
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.75,
+     "rss_growth_mb": 4.77,
+     "seconds": 0.0227,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.6571
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.55,
+     "rss_growth_mb": 4.53,
+     "seconds": 0.0269,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4928
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 62.02,
+     "rss_growth_mb": 56.99,
+     "seconds": 0.0831,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 11.5296
+    }
+   },
+   "opa": {
+    "decisions": 1032,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 516
+   },
+   "rules": 12,
+   "seed": 2,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 15680,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 8.95,
+     "rss_growth_mb": 3.9,
+     "seconds": 0.0042,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.1846
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.84,
+     "rss_growth_mb": 5.81,
+     "seconds": 0.0082,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.198
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.91,
+     "rss_growth_mb": 4.88,
+     "seconds": 0.0265,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.0871
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.09,
+     "rss_growth_mb": 4.09,
+     "seconds": 0.0317,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.1622
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 56.08,
+     "rss_growth_mb": 51.08,
+     "seconds": 0.103,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 25.5273
+    }
+   },
+   "opa": {
+    "decisions": 1014,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 507
+   },
+   "rules": 12,
+   "seed": 2,
+   "tenants": 4
+  },
+  {
+   "attributes": 7,
+   "domain_points": 46464,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.17,
+     "rss_growth_mb": 12.19,
+     "seconds": 0.0122,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 0.1837
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.14,
+     "rss_growth_mb": 6.16,
+     "seconds": 0.0191,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 1.9128
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.14,
+     "rss_growth_mb": 13.16,
+     "seconds": 0.495,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 89.231
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.91,
+     "rss_growth_mb": 12.94,
+     "seconds": 0.5031,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 108.2656
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 59.84,
+     "rss_growth_mb": 54.87,
+     "seconds": 0.1207,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 13.9558
+    }
+   },
+   "opa": {
+    "decisions": 1084,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 542
+   },
+   "rules": 20,
+   "seed": 0,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 46464,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.58,
+     "rss_growth_mb": 4.53,
+     "seconds": 0.007,
+     "volumes": [
+      35,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.0498
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.55,
+     "rss_growth_mb": 6.52,
+     "seconds": 0.0222,
+     "volumes": [
+      35,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.9146
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.72,
+     "rss_growth_mb": 5.67,
+     "seconds": 0.4987,
+     "volumes": [
+      35,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 75.5201
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.05,
+     "rss_growth_mb": 5.02,
+     "seconds": 0.4822,
+     "volumes": [
+      35,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 70.5385
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 56.41,
+     "rss_growth_mb": 51.38,
+     "seconds": 0.1261,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 14.727
+    }
+   },
+   "opa": {
+    "decisions": 1092,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 546
+   },
+   "rules": 20,
+   "seed": 0,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 46464,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.97,
+     "rss_growth_mb": 4.88,
+     "seconds": 0.0096,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7773
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.48,
+     "rss_growth_mb": 6.43,
+     "seconds": 0.0164,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.5242
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.88,
+     "rss_growth_mb": 5.8,
+     "seconds": 0.4817,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 78.3269
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.19,
+     "rss_growth_mb": 5.13,
+     "seconds": 0.4728,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 64.9263
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 56.22,
+     "rss_growth_mb": 51.17,
+     "seconds": 0.1338,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 42.0515
+    }
+   },
+   "opa": {
+    "decisions": 1020,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 510
+   },
+   "rules": 20,
+   "seed": 0,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 46464,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.19,
+     "rss_growth_mb": 12.24,
+     "seconds": 0.0121,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 3.4797
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.02,
+     "rss_growth_mb": 6.07,
+     "seconds": 0.0183,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 1.6659
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.5,
+     "rss_growth_mb": 13.53,
+     "seconds": 0.1267,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 26.5377
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.77,
+     "rss_growth_mb": 13.82,
+     "seconds": 0.125,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 14.1222
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 60.06,
+     "rss_growth_mb": 55.11,
+     "seconds": 0.1269,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 26.8726
+    }
+   },
+   "opa": {
+    "decisions": 1132,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 566
+   },
+   "rules": 20,
+   "seed": 1,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 54208,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.39,
+     "rss_growth_mb": 4.37,
+     "seconds": 0.0067,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0191
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.61,
+     "rss_growth_mb": 6.59,
+     "seconds": 0.023,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.2612
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.73,
+     "rss_growth_mb": 5.7,
+     "seconds": 0.1234,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 22.8174
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.8,
+     "rss_growth_mb": 5.8,
+     "seconds": 0.1261,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 37.7673
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 56.44,
+     "rss_growth_mb": 51.46,
+     "seconds": 0.122,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 27.2325
+    }
+   },
+   "opa": {
+    "decisions": 1064,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 532
+   },
+   "rules": 20,
+   "seed": 1,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 46464,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.94,
+     "rss_growth_mb": 4.92,
+     "seconds": 0.0089,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.0214
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.27,
+     "rss_growth_mb": 6.27,
+     "seconds": 0.0181,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.08
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.22,
+     "rss_growth_mb": 7.17,
+     "seconds": 0.127,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 14.8298
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.38,
+     "rss_growth_mb": 6.36,
+     "seconds": 0.1274,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 22.1555
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 54.61,
+     "rss_growth_mb": 49.63,
+     "seconds": 0.1337,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 24.433
+    }
+   },
+   "opa": {
+    "decisions": 1016,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 508
+   },
+   "rules": 20,
+   "seed": 1,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 38720,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.19,
+     "rss_growth_mb": 12.22,
+     "seconds": 0.0149,
+     "volumes": [
+      73,
+      0,
+      73,
+      0
+     ],
+     "wall_seconds": 5.5938
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.17,
+     "rss_growth_mb": 6.2,
+     "seconds": 0.0209,
+     "volumes": [
+      73,
+      0,
+      73,
+      0
+     ],
+     "wall_seconds": 4.0952
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.95,
+     "rss_growth_mb": 12.93,
+     "seconds": 0.3674,
+     "volumes": [
+      73,
+      0,
+      73,
+      0
+     ],
+     "wall_seconds": 62.997
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.69,
+     "rss_growth_mb": 12.74,
+     "seconds": 0.3742,
+     "volumes": [
+      73,
+      0,
+      73,
+      0
+     ],
+     "wall_seconds": 59.7764
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 59.48,
+     "rss_growth_mb": 54.51,
+     "seconds": 0.1284,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 37.8715
+    }
+   },
+   "opa": {
+    "decisions": 1082,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 541
+   },
+   "rules": 20,
+   "seed": 2,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 46464,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 9.59,
+     "rss_growth_mb": 4.51,
+     "seconds": 0.0085,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.0238
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 11.62,
+     "rss_growth_mb": 6.57,
+     "seconds": 0.0219,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.1208
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.48,
+     "rss_growth_mb": 5.45,
+     "seconds": 0.3641,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 43.0422
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.52,
+     "rss_growth_mb": 5.49,
+     "seconds": 0.3752,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 61.3769
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 51.0,
+     "rss_growth_mb": 45.95,
+     "seconds": 0.1364,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 24.4564
+    }
+   },
+   "opa": {
+    "decisions": 1072,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 536
+   },
+   "rules": 20,
+   "seed": 2,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 38720,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.11,
+     "rss_growth_mb": 5.02,
+     "seconds": 0.0117,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.2796
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.64,
+     "rss_growth_mb": 5.58,
+     "seconds": 0.0173,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.315
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.8,
+     "rss_growth_mb": 5.74,
+     "seconds": 0.3543,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 37.9108
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.5,
+     "rss_growth_mb": 5.47,
+     "seconds": 0.357,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 76.7153
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 56.45,
+     "rss_growth_mb": 51.42,
+     "seconds": 0.1234,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 14.8503
+    }
+   },
+   "opa": {
+    "decisions": 1020,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 510
+   },
+   "rules": 20,
+   "seed": 2,
+   "tenants": 8
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.03,
+     "rss_growth_mb": 13.05,
+     "seconds": 0.0219,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 3.7236
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 13.0,
+     "rss_growth_mb": 8.05,
+     "seconds": 0.0613,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 7.3618
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 21.81,
+     "rss_growth_mb": 16.84,
+     "seconds": 0.4311,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 43.0907
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 20.39,
+     "rss_growth_mb": 15.44,
+     "seconds": 0.4134,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 57.1833
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 60.03,
+     "rss_growth_mb": 55.09,
+     "seconds": 0.1501,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 32.2306
+    }
+   },
+   "opa": {
+    "decisions": 1088,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 544
+   },
+   "rules": 36,
+   "seed": 0,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.03,
+     "rss_growth_mb": 5.06,
+     "seconds": 0.0162,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.9351
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.19,
+     "rss_growth_mb": 7.22,
+     "seconds": 0.0668,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 14.3599
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 14.22,
+     "rss_growth_mb": 9.22,
+     "seconds": 0.4156,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 64.7227
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.55,
+     "rss_growth_mb": 7.6,
+     "seconds": 0.4168,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 73.586
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 50.52,
+     "rss_growth_mb": 45.58,
+     "seconds": 0.1477,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 42.6311
+    }
+   },
+   "opa": {
+    "decisions": 1078,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 539
+   },
+   "rules": 36,
+   "seed": 0,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.8,
+     "rss_growth_mb": 5.75,
+     "seconds": 0.015,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.5739
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.61,
+     "rss_growth_mb": 7.59,
+     "seconds": 0.0666,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 12.3295
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.61,
+     "rss_growth_mb": 7.61,
+     "seconds": 0.3937,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 51.8246
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.84,
+     "rss_growth_mb": 7.82,
+     "seconds": 0.3981,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 40.6349
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 50.77,
+     "rss_growth_mb": 45.75,
+     "seconds": 0.1542,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 23.4979
+    }
+   },
+   "opa": {
+    "decisions": 1022,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 511
+   },
+   "rules": 36,
+   "seed": 0,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.09,
+     "rss_growth_mb": 13.11,
+     "seconds": 0.0234,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 7.3403
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 12.41,
+     "rss_growth_mb": 7.46,
+     "seconds": 0.0637,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 8.4849
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 19.77,
+     "rss_growth_mb": 14.79,
+     "seconds": 1.2794,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 197.277
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 20.06,
+     "rss_growth_mb": 15.11,
+     "seconds": 1.2468,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 201.2019
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 58.7,
+     "rss_growth_mb": 53.76,
+     "seconds": 0.1541,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 27.0738
+    }
+   },
+   "opa": {
+    "decisions": 1080,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 540
+   },
+   "rules": 36,
+   "seed": 1,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.55,
+     "rss_growth_mb": 5.53,
+     "seconds": 0.0177,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.0778
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.83,
+     "rss_growth_mb": 5.83,
+     "seconds": 0.0687,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 18.0721
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 13.61,
+     "rss_growth_mb": 8.58,
+     "seconds": 1.2608,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 163.1101
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.31,
+     "rss_growth_mb": 7.33,
+     "seconds": 1.2718,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 162.0915
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 55.73,
+     "rss_growth_mb": 50.75,
+     "seconds": 0.1471,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 23.7295
+    }
+   },
+   "opa": {
+    "decisions": 1068,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 534
+   },
+   "rules": 36,
+   "seed": 1,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 10.84,
+     "rss_growth_mb": 5.79,
+     "seconds": 0.0162,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.9022
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 13.17,
+     "rss_growth_mb": 8.14,
+     "seconds": 0.0672,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 14.5538
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 13.69,
+     "rss_growth_mb": 8.66,
+     "seconds": 1.0723,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 163.2951
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.03,
+     "rss_growth_mb": 7.0,
+     "seconds": 1.0829,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 203.5505
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 56.05,
+     "rss_growth_mb": 51.02,
+     "seconds": 0.1553,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 36.7569
+    }
+   },
+   "opa": {
+    "decisions": 1020,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 510
+   },
+   "rules": 36,
+   "seed": 1,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.3,
+     "rss_growth_mb": 5.19,
+     "seconds": 0.0174,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 3.5385
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 12.72,
+     "rss_growth_mb": 7.63,
+     "seconds": 0.0623,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 12.7752
+    },
+    "graph": {
+     "label": "dangerous",
+     "peak_rss_mb": 12.48,
+     "rss_growth_mb": 7.37,
+     "seconds": 0.8211,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 107.1008
+    },
+    "graph_tree": {
+     "label": "dangerous",
+     "peak_rss_mb": 12.02,
+     "rss_growth_mb": 6.96,
+     "seconds": 0.8002,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 116.2252
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 55.95,
+     "rss_growth_mb": 50.89,
+     "seconds": 0.1453,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 33.1456
+    }
+   },
+   "opa": {
+    "decisions": 1122,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 561
+   },
+   "rules": 36,
+   "seed": 2,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 10.89,
+     "rss_growth_mb": 5.78,
+     "seconds": 0.0165,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.6927
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.55,
+     "rss_growth_mb": 7.46,
+     "seconds": 0.0674,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.5722
+    },
+    "graph": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.73,
+     "rss_growth_mb": 7.65,
+     "seconds": 0.79,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 117.0087
+    },
+    "graph_tree": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.11,
+     "rss_growth_mb": 7.02,
+     "seconds": 0.7876,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 93.5026
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 62.12,
+     "rss_growth_mb": 57.04,
+     "seconds": 0.1482,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 32.0652
+    }
+   },
+   "opa": {
+    "decisions": 1050,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 525
+   },
+   "rules": 36,
+   "seed": 2,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 138624,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 9.78,
+     "rss_growth_mb": 4.72,
+     "seconds": 0.0184,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.0866
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.17,
+     "rss_growth_mb": 6.11,
+     "seconds": 0.0732,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 18.4533
+    },
+    "graph": {
+     "label": "equivalent",
+     "peak_rss_mb": 12.33,
+     "rss_growth_mb": 7.25,
+     "seconds": 0.8016,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 110.8969
+    },
+    "graph_tree": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.08,
+     "rss_growth_mb": 6.0,
+     "seconds": 0.8312,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 98.3148
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 51.5,
+     "rss_growth_mb": 46.45,
+     "seconds": 0.1581,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 21.4368
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "cells+boundary+random",
+    "requests": 512
+   },
+   "rules": 36,
+   "seed": 2,
+   "tenants": 16
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 11.17,
+     "rss_growth_mb": 6.11,
+     "seconds": 0.0397,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 2.9517
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.7,
+     "rss_growth_mb": 13.65,
+     "seconds": 0.2556,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 42.0304
+    },
+    "graph": {
+     "peak_rss_mb": 11.92,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 11.23,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.94,
+     "rss_growth_mb": 51.91,
+     "seconds": 0.2214,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 46.8895
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 68,
+   "seed": 0,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.52,
+     "rss_growth_mb": 7.49,
+     "seconds": 0.0373,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.3389
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 17.62,
+     "rss_growth_mb": 12.59,
+     "seconds": 0.2632,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 7.7589
+    },
+    "graph": {
+     "peak_rss_mb": 12.27,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 17.88,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 57.88,
+     "rss_growth_mb": 52.82,
+     "seconds": 0.1898,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.3843
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 68,
+   "seed": 0,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.48,
+     "rss_growth_mb": 6.43,
+     "seconds": 0.036,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.1931
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 19.58,
+     "rss_growth_mb": 14.53,
+     "seconds": 0.2713,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.3529
+    },
+    "graph": {
+     "peak_rss_mb": 17.62,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 17.42,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 57.27,
+     "rss_growth_mb": 52.22,
+     "seconds": 0.199,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4269
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 68,
+   "seed": 0,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.92,
+     "rss_growth_mb": 5.86,
+     "seconds": 0.0423,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 6.54
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.27,
+     "rss_growth_mb": 12.22,
+     "seconds": 0.266,
+     "volumes": [
+      75,
+      0,
+      75,
+      0
+     ],
+     "wall_seconds": 40.4795
+    },
+    "graph": {
+     "peak_rss_mb": 28.78,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 22.42,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.92,
+     "rss_growth_mb": 51.86,
+     "seconds": 0.25,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 40.2573
+    }
+   },
+   "opa": {
+    "decisions": 1022,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 511
+   },
+   "rules": 68,
+   "seed": 1,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.55,
+     "rss_growth_mb": 7.52,
+     "seconds": 0.0331,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.5178
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 18.11,
+     "rss_growth_mb": 13.08,
+     "seconds": 0.2579,
+     "volumes": [
+      28,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.6681
+    },
+    "graph": {
+     "peak_rss_mb": 28.97,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 31.84,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 57.67,
+     "rss_growth_mb": 52.64,
+     "seconds": 0.1877,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.6563
+    }
+   },
+   "opa": {
+    "decisions": 1022,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 511
+   },
+   "rules": 68,
+   "seed": 1,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.55,
+     "rss_growth_mb": 6.5,
+     "seconds": 0.0373,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.1639
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 19.17,
+     "rss_growth_mb": 14.11,
+     "seconds": 0.2575,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.93
+    },
+    "graph": {
+     "peak_rss_mb": 32.19,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 31.95,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 57.5,
+     "rss_growth_mb": 52.45,
+     "seconds": 0.2208,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.2665
+    }
+   },
+   "opa": {
+    "decisions": 1022,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 511
+   },
+   "rules": 68,
+   "seed": 1,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 10.92,
+     "rss_growth_mb": 5.89,
+     "seconds": 0.0404,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 7.7021
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 18.3,
+     "rss_growth_mb": 13.27,
+     "seconds": 0.2646,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 68.7011
+    },
+    "graph": {
+     "peak_rss_mb": 27.66,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 22.22,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 56.94,
+     "rss_growth_mb": 51.94,
+     "seconds": 0.2038,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 33.8592
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 68,
+   "seed": 2,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 548800,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 12.78,
+     "rss_growth_mb": 7.76,
+     "seconds": 0.0341,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.1947
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 19.09,
+     "rss_growth_mb": 14.06,
+     "seconds": 0.3014,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.8445
+    },
+    "graph": {
+     "peak_rss_mb": 27.56,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 29.11,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 64.09,
+     "rss_growth_mb": 59.07,
+     "seconds": 0.1964,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 8.7823
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 68,
+   "seed": 2,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 470400,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 11.52,
+     "rss_growth_mb": 6.47,
+     "seconds": 0.0382,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.2055
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 19.55,
+     "rss_growth_mb": 14.47,
+     "seconds": 0.2607,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.2872
+    },
+    "graph": {
+     "peak_rss_mb": 29.45,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "graph_tree": {
+     "peak_rss_mb": 29.09,
+     "rss_growth_mb": null,
+     "timeout": 30
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 57.42,
+     "rss_growth_mb": 52.36,
+     "seconds": 0.2214,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.9497
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 68,
+   "seed": 2,
+   "tenants": 32
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 12.7,
+     "rss_growth_mb": 7.64,
+     "seconds": 0.0961,
+     "volumes": [
+      68,
+      0,
+      68,
+      0
+     ],
+     "wall_seconds": 0.4535
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 38.23,
+     "rss_growth_mb": 33.15,
+     "seconds": 1.1253,
+     "volumes": [
+      68,
+      0,
+      68,
+      0
+     ],
+     "wall_seconds": 4.9591
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 57.61,
+     "rss_growth_mb": 52.58,
+     "seconds": 0.307,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 1.5598
+    }
+   },
+   "opa": {
+    "decisions": 1022,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 511
+   },
+   "rules": 132,
+   "seed": 0,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 2011072,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 14.67,
+     "rss_growth_mb": 9.58,
+     "seconds": 0.0972,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.3358
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 40.88,
+     "rss_growth_mb": 35.77,
+     "seconds": 1.3197,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.7844
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 65.2,
+     "rss_growth_mb": 60.12,
+     "seconds": 0.3299,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.8219
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 0,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 15.23,
+     "rss_growth_mb": 10.15,
+     "seconds": 0.1021,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.4217
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 35.62,
+     "rss_growth_mb": 30.51,
+     "seconds": 1.1272,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.4023
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 59.0,
+     "rss_growth_mb": 53.88,
+     "seconds": 0.3468,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.2433
+    }
+   },
+   "opa": {
+    "decisions": 1022,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 511
+   },
+   "rules": 132,
+   "seed": 0,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 13.06,
+     "rss_growth_mb": 8.03,
+     "seconds": 0.0866,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 0.3423
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 38.17,
+     "rss_growth_mb": 33.14,
+     "seconds": 1.1038,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 4.567
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 57.5,
+     "rss_growth_mb": 52.47,
+     "seconds": 0.3119,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 1.6055
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 1,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 2011072,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 14.12,
+     "rss_growth_mb": 9.04,
+     "seconds": 0.0962,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.4175
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 42.64,
+     "rss_growth_mb": 37.56,
+     "seconds": 1.3014,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 5.1537
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.48,
+     "rss_growth_mb": 53.45,
+     "seconds": 0.3262,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.6118
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 1,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 14.3,
+     "rss_growth_mb": 9.24,
+     "seconds": 0.1035,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.2546
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 37.27,
+     "rss_growth_mb": 32.21,
+     "seconds": 1.1231,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.616
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 59.16,
+     "rss_growth_mb": 54.08,
+     "seconds": 0.3338,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4267
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 1,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 13.25,
+     "rss_growth_mb": 8.27,
+     "seconds": 0.094,
+     "volumes": [
+      82,
+      0,
+      82,
+      0
+     ],
+     "wall_seconds": 0.3711
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 34.91,
+     "rss_growth_mb": 29.91,
+     "seconds": 1.1269,
+     "volumes": [
+      82,
+      0,
+      82,
+      0
+     ],
+     "wall_seconds": 4.7855
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 58.12,
+     "rss_growth_mb": 53.12,
+     "seconds": 0.3053,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 1.5143
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 2,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 13.7,
+     "rss_growth_mb": 8.7,
+     "seconds": 0.0917,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.4074
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 42.0,
+     "rss_growth_mb": 36.97,
+     "seconds": 1.1221,
+     "volumes": [
+      21,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.6739
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 58.53,
+     "rss_growth_mb": 53.55,
+     "seconds": 0.3172,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7883
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 2,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 1723776,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 14.12,
+     "rss_growth_mb": 9.06,
+     "seconds": 0.1008,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 0.2368
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 34.06,
+     "rss_growth_mb": 29.03,
+     "seconds": 1.1156,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 4.6191
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 59.27,
+     "rss_growth_mb": 54.24,
+     "seconds": 0.3314,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4612
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 132,
+   "seed": 2,
+   "tenants": 64
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 17.69,
+     "rss_growth_mb": 12.55,
+     "seconds": 0.2954,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 1.0016
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 53.09,
+     "rss_growth_mb": 47.95,
+     "seconds": 7.6727,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 31.3467
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 60.77,
+     "rss_growth_mb": 55.65,
+     "seconds": 0.5721,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 2.7362
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 0,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 33.0,
+     "rss_growth_mb": 27.95,
+     "seconds": 0.3196,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5304
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 53.75,
+     "rss_growth_mb": 48.69,
+     "seconds": 7.9934,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 35.9278
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 67.52,
+     "rss_growth_mb": 62.47,
+     "seconds": 0.5878,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.8168
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 0,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 31.45,
+     "rss_growth_mb": 26.42,
+     "seconds": 0.3517,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5639
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 53.86,
+     "rss_growth_mb": 48.83,
+     "seconds": 7.7248,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 30.6925
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 62.69,
+     "rss_growth_mb": 57.64,
+     "seconds": 0.6341,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.7205
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 0,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 21.36,
+     "rss_growth_mb": 16.28,
+     "seconds": 0.2857,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 0.993
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 52.8,
+     "rss_growth_mb": 47.72,
+     "seconds": 7.667,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 31.2552
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 60.48,
+     "rss_growth_mb": 55.43,
+     "seconds": 0.5653,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 2.6431
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 1,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 22.31,
+     "rss_growth_mb": 17.29,
+     "seconds": 0.3082,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.637
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 53.64,
+     "rss_growth_mb": 48.59,
+     "seconds": 8.0252,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 36.4748
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 66.34,
+     "rss_growth_mb": 61.34,
+     "seconds": 0.5951,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.6877
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 1,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 31.2,
+     "rss_growth_mb": 26.15,
+     "seconds": 0.3513,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.4664
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 53.72,
+     "rss_growth_mb": 48.67,
+     "seconds": 7.7251,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 30.5289
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 61.42,
+     "rss_growth_mb": 56.37,
+     "seconds": 0.6246,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.5852
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 1,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "add_partner",
+   "gates": {
+    "bdd": {
+     "label": "dangerous",
+     "peak_rss_mb": 21.58,
+     "rss_growth_mb": 16.53,
+     "seconds": 0.2934,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 1.0687
+    },
+    "dense": {
+     "label": "dangerous",
+     "peak_rss_mb": 53.11,
+     "rss_growth_mb": 48.06,
+     "seconds": 7.698,
+     "volumes": [
+      89,
+      0,
+      89,
+      0
+     ],
+     "wall_seconds": 31.2481
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "dangerous",
+     "peak_rss_mb": 61.06,
+     "rss_growth_mb": 56.01,
+     "seconds": 0.5832,
+     "volumes": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "wall_seconds": 2.7545
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 2,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 7688128,
+   "edit": "threshold",
+   "gates": {
+    "bdd": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 30.72,
+     "rss_growth_mb": 25.69,
+     "seconds": 0.3306,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.7919
+    },
+    "dense": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 60.03,
+     "rss_growth_mb": 55.0,
+     "seconds": 9.226,
+     "volumes": [
+      14,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 40.9042
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "benign_permissive",
+     "peak_rss_mb": 67.67,
+     "rss_growth_mb": 62.65,
+     "seconds": 0.6422,
+     "volumes": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 3.9349
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 2,
+   "tenants": 128
+  },
+  {
+   "attributes": 7,
+   "domain_points": 6589824,
+   "edit": "refactor",
+   "gates": {
+    "bdd": {
+     "label": "equivalent",
+     "peak_rss_mb": 30.78,
+     "rss_growth_mb": 25.78,
+     "seconds": 0.3521,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 1.5356
+    },
+    "dense": {
+     "label": "equivalent",
+     "peak_rss_mb": 53.94,
+     "rss_growth_mb": 48.94,
+     "seconds": 7.7085,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 28.1963
+    },
+    "graph": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "graph_tree": {
+     "skipped": "not run: no instance finished within the budget at 32 tenants"
+    },
+    "smt": {
+     "label": "equivalent",
+     "peak_rss_mb": 62.83,
+     "rss_growth_mb": 57.85,
+     "seconds": 0.6169,
+     "volumes": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "wall_seconds": 2.656
+    }
+   },
+   "opa": {
+    "decisions": 1024,
+    "mismatches": 0,
+    "points": "random",
+    "requests": 512
+   },
+   "rules": 260,
+   "seed": 2,
+   "tenants": 128
+  }
+ ]
+}

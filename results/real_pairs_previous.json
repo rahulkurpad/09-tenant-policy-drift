@@ -1,0 +1,911 @@
+{
+ "commit": "ed70ef090927582c0814f568587f55d1ab2a1a53",
+ "note": "Graph-gate outcomes of the previous run (plain refinement tree, 120 s budget, signal timer), kept to compare completion on the same pairs.",
+ "pairs": [
+  {
+   "attributes": 15,
+   "bdd_seconds": 0.0046,
+   "bundle": "src/general/allowedreposv2",
+   "domain_points": 2176782336,
+   "graph": {
+    "seconds": 0.0117
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.2085,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bdd_seconds": 0.0374,
+   "bundle": "src/general/allowedreposv2",
+   "domain_points": 2176782336,
+   "graph": {
+    "seconds": 0.3489
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.3109,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bdd_seconds": 0.0031,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "domain_points": 3869835264,
+   "graph": {
+    "seconds": 0.168
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.3112,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 18,
+   "bdd_seconds": 0.0025,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "domain_points": 644972544,
+   "graph": {
+    "seconds": 0.0013
+   },
+   "key": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "smt_seconds": 0.0452,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 18,
+   "bdd_seconds": 0.002,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "domain_points": 644972544,
+   "graph": {
+    "seconds": 0.0012
+   },
+   "key": "844b4718efbc6567029c060546a433ee385349f1",
+   "smt_seconds": 0.0404,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bdd_seconds": 0.0033,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "domain_points": 3869835264,
+   "graph": {
+    "seconds": 0.1903
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.2392,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bdd_seconds": 0.0032,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "domain_points": 3869835264,
+   "graph": {
+    "too_large": 22388
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.0552,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 20,
+   "bdd_seconds": 0.0028,
+   "bundle": "src/general/automount-serviceaccount-token",
+   "domain_points": 3869835264,
+   "graph": {
+    "seconds": 0.0927
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.1347,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.001,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "domain_points": 12582912,
+   "graph": {
+    "seconds": 1.0014
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.1622,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "key": "negate_condition",
+   "source": "controlled",
+   "usable": false
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.0012,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "domain_points": 12582912,
+   "graph": {
+    "seconds": 0.1878
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.2791,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.0014,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "domain_points": 12582912,
+   "graph": {
+    "seconds": 0.0012
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.0374,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.0008,
+   "bundle": "src/general/block-endpoint-edit-default-role",
+   "domain_points": 16777216,
+   "graph": {
+    "seconds": 1.0161
+   },
+   "key": "change_literal",
+   "smt_seconds": 0.217,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-loadbalancer-services",
+   "domain_points": 9,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.0369,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-loadbalancer-services",
+   "domain_points": 9,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.0273,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-loadbalancer-services",
+   "domain_points": 9,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.0298,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-loadbalancer-services",
+   "domain_points": 12,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "change_literal",
+   "smt_seconds": 0.0088,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-nodeport-services",
+   "domain_points": 9,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.04,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-nodeport-services",
+   "domain_points": 9,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.0347,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-nodeport-services",
+   "domain_points": 9,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.0266,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 2,
+   "bdd_seconds": 0.0001,
+   "bundle": "src/general/block-nodeport-services",
+   "domain_points": 12,
+   "graph": {
+    "seconds": 0.0001
+   },
+   "key": "change_literal",
+   "smt_seconds": 0.0292,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 15,
+   "bdd_seconds": 0.0015,
+   "bundle": "src/general/disallowedrepos",
+   "domain_points": 64000000,
+   "graph": {
+    "seconds": 0.0091
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.0464,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "bundle": "src/general/disallowedrepos",
+   "key": "negate_condition",
+   "source": "controlled",
+   "usable": false
+  },
+  {
+   "attributes": 15,
+   "bdd_seconds": 0.0014,
+   "bundle": "src/general/disallowedrepos",
+   "domain_points": 64000000,
+   "graph": {
+    "seconds": 0.0074
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.0374,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bdd_seconds": 0.0032,
+   "bundle": "src/general/disallowinteractive",
+   "domain_points": 139314069504,
+   "graph": {
+    "seconds": 0.0012
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.0382,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bdd_seconds": 0.0067,
+   "bundle": "src/general/disallowinteractive",
+   "domain_points": 139314069504,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.1279,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bdd_seconds": 0.0024,
+   "bundle": "src/general/disallowinteractive",
+   "domain_points": 139314069504,
+   "graph": {
+    "seconds": 2.4042
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.1999,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 27,
+   "bdd_seconds": 0.0033,
+   "bundle": "src/general/disallowinteractive",
+   "domain_points": 139314069504,
+   "graph": {
+    "seconds": 0.0014
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.2938,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bdd_seconds": 0.0035,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 13060694016,
+   "graph": {
+    "seconds": 7.6611
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.3133,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 21,
+   "bdd_seconds": 0.002,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 2176782336,
+   "graph": {
+    "seconds": 0.8184
+   },
+   "key": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "smt_seconds": 0.1282,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.0008,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 1679616,
+   "graph": {
+    "seconds": 0.0004
+   },
+   "key": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "smt_seconds": 0.0124,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0089,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 204073344000000,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.035,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0076,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 204073344000000,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.0313,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0067,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 204073344000000,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.2109,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0067,
+   "bundle": "src/pod-security-policy/allow-privilege-escalation",
+   "domain_points": 204073344000000,
+   "graph": {
+    "seconds": 0.0024
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.1881,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 11,
+   "bdd_seconds": 0.0059,
+   "bundle": "src/pod-security-policy/flexvolume-drivers",
+   "domain_points": 1080000,
+   "graph": {
+    "seconds": 0.0147
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.0846,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 11,
+   "bdd_seconds": 0.0047,
+   "bundle": "src/pod-security-policy/flexvolume-drivers",
+   "domain_points": 1080000,
+   "graph": {
+    "seconds": 0.0141
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.0403,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bdd_seconds": 0.0003,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "domain_points": 216,
+   "graph": {
+    "seconds": 0.0003
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.0345,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bdd_seconds": 0.0005,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "domain_points": 216,
+   "graph": {
+    "seconds": 0.0005
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.0342,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bdd_seconds": 0.0002,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "domain_points": 216,
+   "graph": {
+    "seconds": 0.0002
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.0165,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 6,
+   "bdd_seconds": 0.0002,
+   "bundle": "src/pod-security-policy/host-namespaces",
+   "domain_points": 216,
+   "graph": {
+    "seconds": 0.0002
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.0379,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bdd_seconds": 0.0023,
+   "bundle": "src/pod-security-policy/host-process",
+   "domain_points": 107495424,
+   "graph": {
+    "seconds": 0.1514
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.1627,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bdd_seconds": 0.0032,
+   "bundle": "src/pod-security-policy/host-process",
+   "domain_points": 107495424,
+   "graph": {
+    "seconds": 0.9231
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.1611,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bdd_seconds": 0.0022,
+   "bundle": "src/pod-security-policy/host-process",
+   "domain_points": 107495424,
+   "graph": {
+    "seconds": 0.1415
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.1281,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 19,
+   "bdd_seconds": 0.0017,
+   "bundle": "src/pod-security-policy/host-process",
+   "domain_points": 107495424,
+   "graph": {
+    "seconds": 0.0007
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.0234,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bdd_seconds": 0.0022,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 1146617856,
+   "graph": {
+    "seconds": 0.3078
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.1166,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 21,
+   "bdd_seconds": 0.0012,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 191102976,
+   "graph": {
+    "seconds": 0.0271
+   },
+   "key": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "smt_seconds": 0.0257,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.0005,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 331776,
+   "graph": {
+    "seconds": 0.0003
+   },
+   "key": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "smt_seconds": 0.0171,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.006,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 17915904000000,
+   "graph": {
+    "seconds": 55.9299
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.2472,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0066,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 17915904000000,
+   "graph": {
+    "seconds": 115.2656
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.1846,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0035,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 17915904000000,
+   "graph": {
+    "seconds": 31.2979
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.042,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0045,
+   "bundle": "src/pod-security-policy/privileged-containers",
+   "domain_points": 17915904000000,
+   "graph": {
+    "seconds": 0.0024
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.0273,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 23,
+   "bdd_seconds": 0.0032,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 13060694016,
+   "graph": {
+    "seconds": 5.7463
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.0654,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 21,
+   "bdd_seconds": 0.0018,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 2176782336,
+   "graph": {
+    "seconds": 0.547
+   },
+   "key": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "smt_seconds": 0.0875,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 14,
+   "bdd_seconds": 0.0009,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 1679616,
+   "graph": {
+    "seconds": 0.0004
+   },
+   "key": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "smt_seconds": 0.025,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0123,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 53496602689536,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.0348,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0055,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 53496602689536,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.112,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0043,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 53496602689536,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.0603,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 29,
+   "bdd_seconds": 0.0036,
+   "bundle": "src/pod-security-policy/read-only-root-filesystem",
+   "domain_points": 53496602689536,
+   "graph": {
+    "seconds": 0.0023
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.05,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.0131,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 991470287811447751905902592,
+   "graph": {
+    "seconds": 0.0144
+   },
+   "key": "eba78be3d8f26155ee5e4a6f97080f179fcba912",
+   "smt_seconds": 0.1746,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.0133,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 991470287811447751905902592,
+   "graph": {
+    "seconds": 0.0141
+   },
+   "key": "3f72d582297a2b224b866035b3fb21844f5e5cbd",
+   "smt_seconds": 0.1485,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.0202,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 991470287811447751905902592,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "bd942ad8afd316743fbe97a69c5019d349c1a5c1",
+   "smt_seconds": 0.2452,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 52,
+   "bdd_seconds": 0.0093,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 165245047968574625317650432,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "408222b6c2a8c0587b41130abe406aabb0b7470e",
+   "smt_seconds": 0.2075,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 37,
+   "bdd_seconds": 0.0055,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 4377498837804122112,
+   "graph": {
+    "seconds": 0.0053
+   },
+   "key": "1d3c1e50397d6b15c24f39321a7706b5185011fa",
+   "smt_seconds": 0.0441,
+   "source": "history",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.0501,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 118531171268601505055244288,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "drop_condition",
+   "smt_seconds": 0.4191,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.1379,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 118531171268601505055244288,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "negate_condition",
+   "smt_seconds": 0.6888,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.0821,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 118531171268601505055244288,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "drop_definition",
+   "smt_seconds": 0.4866,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 54,
+   "bdd_seconds": 0.1776,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 118531171268601505055244288,
+   "graph": {
+    "seconds": 0.5348
+   },
+   "key": "swap_conditions",
+   "smt_seconds": 0.5785,
+   "source": "controlled",
+   "usable": true
+  },
+  {
+   "attributes": 55,
+   "bdd_seconds": 0.2105,
+   "bundle": "src/pod-security-policy/selinux",
+   "domain_points": 355593513805804515165732864,
+   "graph": {
+    "timeout": 120
+   },
+   "key": "change_literal",
+   "smt_seconds": 0.5042,
+   "source": "controlled",
+   "usable": true
+  }
+ ],
+ "summary": {
+  "bundles_with_history_pairs": 7,
+  "completed_by_gate": {
+   "bdd": 67,
+   "dense": 21,
+   "graph": 53,
+   "smt": 67
+  },
+  "controlled_usable": 48,
+  "decided": 67,
+  "equivalent": 18,
+  "gates_agree": 67,
+  "history_candidates": 19,
+  "history_usable": 19,
+  "opa_decisions": 129508,
+  "opa_mismatches": 0,
+  "opa_requests": 64754,
+  "pairs": 69,
+  "permissive": 31,
+  "restrictive": 30,
+  "usable": 67
+ }
+}

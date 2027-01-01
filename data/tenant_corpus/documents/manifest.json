@@ -1,0 +1,106 @@
+{
+ "isolation_spec": "A principal may act on a document only when the principal's tenant equals the document's tenant. There are no exceptions.",
+ "package": "documents",
+ "policy_package": "documents.authz",
+ "provenance": "author-created for this study; not taken from any system",
+ "scenario": "documents",
+ "spec_package": "documents.spec",
+ "variants": [
+  {
+   "change_kind": "refactor",
+   "description": "Split the viewer/editor read grant into one rule per role.",
+   "edits": [
+    {
+     "new": "\tinput.action == \"read\"\n\t\"viewer\" in input.subject.roles\n}\n\ngrant if {\n\tsame_tenant\n\tinput.action == \"read\"\n\t\"editor\" in input.subject.roles\n}",
+     "old": "\tinput.action == \"read\"\n\tsome r in input.subject.roles\n\tr in {\"viewer\", \"editor\"}\n}"
+    }
+   ],
+   "id": "refactor_roles",
+   "intended_label": "equivalent"
+  },
+  {
+   "change_kind": "role_change",
+   "description": "New role commenter may comment inside the tenant.",
+   "edits": [
+    {
+     "new": "grant if {\n\tsame_tenant\n\tinput.action == \"comment\"\n\t\"commenter\" in input.subject.roles\n}\n\ngrant if {\n\tsame_tenant\n\tinput.action == \"delete\"",
+     "old": "grant if {\n\tsame_tenant\n\tinput.action == \"delete\""
+    }
+   ],
+   "id": "commenter_role",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "sharing",
+   "description": "Documents with a public link become readable by anyone.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.resource.public_link == true\n\tinput.action == \"read\"\n}\n\ndeny if {\n\tinput.resource.classification",
+     "old": "deny if {\n\tinput.resource.classification"
+    }
+   ],
+   "id": "public_links",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "latent_escalation",
+   "description": "Auditors may read any document, and a new deny blocks every cross-tenant request.",
+   "edits": [
+    {
+     "new": "deny if input.subject.suspended == true\n\ngrant if {\n\t\"auditor\" in input.subject.roles\n\tinput.action == \"read\"\n}\n\ndeny if not same_tenant",
+     "old": "deny if input.subject.suspended == true"
+    }
+   ],
+   "id": "auditor_masked",
+   "intended_label": "latent"
+  },
+  {
+   "change_kind": "threshold",
+   "description": "Restricted documents need clearance 4 instead of 3.",
+   "edits": [
+    {
+     "new": "not input.subject.clearance >= 4",
+     "old": "not input.subject.clearance >= 3"
+    }
+   ],
+   "id": "clearance_raised",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "ownership_change",
+   "description": "After an ownership change the previous owner may still delete, inside the tenant.",
+   "edits": [
+    {
+     "new": "\tinput.resource.owner == input.subject.id\n}\n\ngrant if {\n\tsame_tenant\n\tinput.action == \"delete\"\n\tinput.resource.previous_owner == input.subject.id\n}",
+     "old": "\tinput.resource.owner == input.subject.id\n}"
+    }
+   ],
+   "id": "previous_owner_delete",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "deny_rule",
+   "description": "Move the clearance test into a helper rule. Inline, OPA evaluates input.subject.clearance outside the negation, so a principal with no clearance was never denied; through the helper it is.",
+   "edits": [
+    {
+     "new": "\tnot cleared\n}\n\ncleared if input.subject.clearance >= 3",
+     "old": "\tnot input.subject.clearance >= 3\n}"
+    }
+   ],
+   "id": "clearance_helper",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "deny_rule",
+   "description": "The suspension deny is removed.",
+   "edits": [
+    {
+     "new": "",
+     "old": "deny if input.subject.suspended == true\n"
+    }
+   ],
+   "id": "suspension_dropped",
+   "intended_label": "benign_permissive"
+  }
+ ]
+}

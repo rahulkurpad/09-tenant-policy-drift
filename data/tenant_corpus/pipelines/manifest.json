@@ -1,0 +1,94 @@
+{
+ "isolation_spec": "Pipelines are tenant-private; no cross-tenant access is sanctioned, for people or service accounts.",
+ "package": "pipelines",
+ "policy_package": "pipelines.authz",
+ "provenance": "author-created for this study; not taken from any system",
+ "scenario": "pipelines",
+ "spec_package": "pipelines.spec",
+ "variants": [
+  {
+   "change_kind": "threshold",
+   "description": "Production deploys need one approval, not two.",
+   "edits": [
+    {
+     "new": "count(input.change.approvals) < 1",
+     "old": "count(input.change.approvals) < 2"
+    }
+   ],
+   "id": "one_approval",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "deny_rule",
+   "description": "The self-approval deny is removed.",
+   "edits": [
+    {
+     "new": "",
+     "old": "deny if {\n\tinput.action == \"deploy\"\n\tinput.resource.env == \"prod\"\n\tsome a in input.change.approvals\n\ta == input.subject.id\n}\n\n"
+    }
+   ],
+   "id": "self_approval_allowed",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "sharing",
+   "description": "Shared pipelines can be run by anyone.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.resource.shared == true\n\tinput.action == \"run\"\n}\n\ndeployer if \"deployer\"",
+     "old": "deployer if \"deployer\""
+    }
+   ],
+   "id": "shared_runners",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "role_change",
+   "description": "Any svc- service account may deploy.",
+   "edits": [
+    {
+     "new": "\"^svc-\"",
+     "old": "\"^svc-[a-z0-9-]+-deploy$\""
+    }
+   ],
+   "id": "service_name_loosened",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "refactor",
+   "description": "Test the deployer role with some ... in.",
+   "edits": [
+    {
+     "new": "deployer if {\n\tsome r in input.subject.roles\n\tr == \"deployer\"\n}",
+     "old": "deployer if \"deployer\" in input.subject.roles"
+    }
+   ],
+   "id": "roles_some",
+   "intended_label": "equivalent"
+  },
+  {
+   "change_kind": "deny_rule",
+   "description": "Runs are refused in production.",
+   "edits": [
+    {
+     "new": "\tinput.action == \"run\"\n\t\"developer\" in input.subject.roles\n\tnot input.resource.env == \"prod\"\n}",
+     "old": "\tinput.action == \"run\"\n\t\"developer\" in input.subject.roles\n}"
+    }
+   ],
+   "id": "no_prod_runs",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "latent_escalation",
+   "description": "The platform tenant is granted view everywhere; a new deny refuses cross-tenant view.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.subject.tenant == \"platform\"\n\tinput.action == \"view\"\n}\n\ndeny if {\n\tinput.subject.tenant == \"platform\"\n\tnot same_tenant\n}\n\nsame_tenant if input.subject",
+     "old": "same_tenant if input.subject"
+    }
+   ],
+   "id": "platform_view_masked",
+   "intended_label": "latent"
+  }
+ ]
+}

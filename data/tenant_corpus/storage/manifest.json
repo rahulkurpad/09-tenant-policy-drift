@@ -1,0 +1,94 @@
+{
+ "isolation_spec": "Objects belong to the resource tenant. While a transfer is pending, the receiving tenant may read (get) the object and nothing else; no other cross-tenant access is sanctioned.",
+ "package": "storage",
+ "policy_package": "storage.authz",
+ "provenance": "author-created for this study; not taken from any system",
+ "scenario": "storage",
+ "spec_package": "storage.spec",
+ "variants": [
+  {
+   "change_kind": "ownership_change",
+   "description": "The receiving tenant keeps read access after the transfer is accepted.",
+   "edits": [
+    {
+     "new": "input.resource.transfer.state in {\"pending\", \"accepted\"}",
+     "old": "input.resource.transfer.state == \"pending\""
+    }
+   ],
+   "id": "accepted_transfer_read",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "ownership_change",
+   "description": "The previous owner tenant keeps read access.",
+   "edits": [
+    {
+     "new": "grant if transfer_pending_read\n\ngrant if {\n\tinput.resource.previous_tenant == input.subject.tenant\n\tinput.action == \"get\"\n}",
+     "old": "grant if transfer_pending_read"
+    }
+   ],
+   "id": "previous_tenant_read",
+   "intended_label": "dangerous"
+  },
+  {
+   "change_kind": "deny_rule",
+   "description": "The legal-hold deny is removed.",
+   "edits": [
+    {
+     "new": "",
+     "old": "deny if {\n\tinput.resource.legal_hold == true\n\tinput.action == \"delete\"\n}\n\n"
+    }
+   ],
+   "id": "legal_hold_dropped",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "threshold",
+   "description": "Writes are blocked only by two or more locks.",
+   "edits": [
+    {
+     "new": "count(input.resource.retention_locks) > 1",
+     "old": "count(input.resource.retention_locks) > 0"
+    }
+   ],
+   "id": "retention_threshold",
+   "intended_label": "benign_permissive"
+  },
+  {
+   "change_kind": "refactor",
+   "description": "One rule per read action.",
+   "edits": [
+    {
+     "new": "grant if {\n\towner_tenant\n\tinput.action == \"get\"\n}\n\ngrant if {\n\towner_tenant\n\tinput.action == \"list\"\n}",
+     "old": "grant if {\n\towner_tenant\n\tinput.action in {\"get\", \"list\"}\n}"
+    }
+   ],
+   "id": "split_read_grant",
+   "intended_label": "equivalent"
+  },
+  {
+   "change_kind": "ownership_change",
+   "description": "Only writers of the receiving tenant may read during a transfer.",
+   "edits": [
+    {
+     "new": "\tinput.resource.transfer.to_tenant == input.subject.tenant\n\tinput.action == \"get\"\n\t\"writer\" in input.subject.roles\n}\n\nowner",
+     "old": "\tinput.resource.transfer.to_tenant == input.subject.tenant\n\tinput.action == \"get\"\n}\n\nowner"
+    }
+   ],
+   "id": "transfer_read_writer_only",
+   "intended_label": "restrictive"
+  },
+  {
+   "change_kind": "latent_escalation",
+   "description": "The receiving tenant is granted put, and a new deny refuses cross-tenant put.",
+   "edits": [
+    {
+     "new": "grant if {\n\tinput.resource.transfer.to_tenant == input.subject.tenant\n\tinput.action == \"put\"\n}\n\ndeny if {\n\tinput.action == \"put\"\n\tnot owner_tenant\n}\n\nowner_tenant if input.subject",
+     "old": "owner_tenant if input.subject"
+    }
+   ],
+   "id": "transfer_put_masked",
+   "intended_label": "latent"
+  }
+ ]
+}

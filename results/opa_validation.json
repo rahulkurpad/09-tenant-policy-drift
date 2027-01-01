@@ -4,7 +4,7 @@
  "opa_platform": "darwin/arm64",
  "opa_pinned": true,
  "opa_lock": "refs/opa.lock.json",
- "host": "macOS-26.7.4-arm64-arm-64bit-Mach-O",
+ "host": "macOS-26.7.5-arm64-arm-64bit-Mach-O",
  "policies": 36,
  "check_failures": 0,
  "requests": 18000,
